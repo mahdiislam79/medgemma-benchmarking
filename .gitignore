@@ -1,0 +1,27 @@
+# run records and data live on Google Drive, never in git
+runs/
+manifests/
+mc_cache/
+*.jsonl
+*.jsonl.*
+*.bak
+*.dup_bak
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.dcm
+*.nii
+*.nii.gz
+
+# secrets
+.env
+*token*
+*.key
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.vscode/

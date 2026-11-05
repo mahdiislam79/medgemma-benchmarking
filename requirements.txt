@@ -1,0 +1,12 @@
+# Installed on Colab by the notebooks' first cell. Exact versions used by each session are recorded in runs/<run_name>/config.json.
+# v2 runs used torch 2.11 and transformers 5.21 on an NVIDIA L4.
+transformers
+accelerate
+datasets
+huggingface_hub
+scipy
+numpy
+pandas
+matplotlib
+tqdm
+pillow
