@@ -20,8 +20,8 @@ README.md            this file: how to run and maintain
 CHANGELOG.md         one dated line per code change
 experiments.csv      registry: one row per run (what, which code, status)
 requirements.txt     libraries (exact versions are recorded per session in each run's config.json)
-helpers/             CURRENT helper modules imported by the notebooks
-notebooks/           CURRENT notebooks
+helpers/             CURRENT helper modules imported by the notebooks (now: the v2 versions)
+notebooks/           CURRENT notebooks (now: the two v2 notebooks; week-4 versions to be added)
 docs/                handoffs, proposal notes, plain-language guide link
 archive/2026-11-05_snapshot/
     v1/              exploratory v1 notebooks (never mixed with v2)
@@ -58,11 +58,21 @@ subprocess.run(["git", "-C", REPO, "checkout", "-q", REF], check=True)
 subprocess.run(["git", "-C", REPO, "pull", "-q"], check=False)  # no-op on a tag
 COMMIT = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"]).decode().strip()
 
-# current notebooks import helpers from the Drive folder: copy the repo's versions there
+# current notebooks import helpers from the Drive folder: copy the repo's versions there.
+# A Drive helper that differs from the repo's is NOT overwritten unless OVERWRITE_HELPERS = True (it is backed up first).
+import filecmp, datetime
+OVERWRITE_HELPERS = False
 BASE_DIR = "/content/drive/MyDrive/" + DRIVE_FOLDER
 for f in glob.glob(f"{REPO}/helpers/*.py"):
-    shutil.copy2(f, BASE_DIR)
-print("code commit:", COMMIT, "| helpers copied to", BASE_DIR)
+    dst = os.path.join(BASE_DIR, os.path.basename(f))
+    if not os.path.exists(dst) or filecmp.cmp(f, dst, shallow=False):
+        shutil.copy2(f, dst)
+    elif OVERWRITE_HELPERS:
+        shutil.copy2(dst, dst + ".bak_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")); shutil.copy2(f, dst)
+        print("replaced (backup kept):", dst)
+    else:
+        print("DIFFERS, not replaced:", dst, "-> commit the Drive version to the repo, or set OVERWRITE_HELPERS = True")
+print("code commit:", COMMIT, "| helpers in", BASE_DIR)
 ```
 
 Then run the notebook as usual. Write `COMMIT` into the run's row in `experiments.csv`. After the refactor (below) the notebooks will import from the repo directly and save `COMMIT` in `config.json` themselves.

@@ -3,7 +3,10 @@
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
 ## 2026-11-05
-- Repo created. Snapshot of all notebooks and helpers as they were on Drive, in `archive/2026-11-05_snapshot/` (v1, v2, week4). Current copies in `notebooks/` and `helpers/`.
+- Snapshot added (tag `snapshot-2026-11-05`): v2 notebooks with outputs, and the pre-week-4 `exp_utils.py`, `mc_utils.py`, `audit_utils.py` in `archive/2026-11-05_snapshot/v2/` (byte-identical, sha256 listed in its README). Same files copied to `notebooks/` and `helpers/` as the current working copies. `docs/handoff.md` added.
+- Missing from the snapshot: v1 notebooks and all week-4 files (listed in `archive/2026-11-05_snapshot/README.md`).
+- README first cell no longer overwrites a Drive helper that differs from the repo's (set `OVERWRITE_HELPERS = True` to replace it; a backup is kept).
+- Repo created: README, CHANGELOG, experiments registry, .gitignore, docs.
 
 ## Week 4 (before the repo; summarised from `docs/handoff_week4_addendum.md`)
 - New `week4_utils.py`: record checks (manifest, row audit, determinism, session versions, provenance), pooled contrast and sign-flip test, paired model test, image-dependence DiD, circular evaluation, abstention, risk–coverage, calibration, source-balanced accuracy, subgroup gaps, natural-pair candidates.
