@@ -26,7 +26,7 @@ docs/                handoffs, proposal notes, plain-language guide link
 archive/2026-11-05_snapshot/
     v1/              exploratory v1 notebooks (never mixed with v2)
     v2/              notebooks + helper versions that PRODUCED vqarad_audit_v2 and mcvqa_audit_v2
-    week4/           week-4 analysis notebooks + helpers, exactly as they were
+    week4/           empty: the original week-4 files were never found (rebuilt copies are in notebooks/ and helpers/)
 ```
 
 `archive/` is frozen: files there are never edited. They are the code behind recorded runs.
