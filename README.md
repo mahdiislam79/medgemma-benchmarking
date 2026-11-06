@@ -20,8 +20,8 @@ README.md            this file: how to run and maintain
 CHANGELOG.md         one dated line per code change
 experiments.csv      registry: one row per run (what, which code, status)
 requirements.txt     libraries (exact versions are recorded per session in each run's config.json)
-helpers/             CURRENT helper modules imported by the notebooks (now: the v2 versions)
-notebooks/           CURRENT notebooks (now: the two v2 notebooks; week-4 versions to be added)
+helpers/             CURRENT helper modules imported by the notebooks (week-4 versions)
+notebooks/           CURRENT notebooks (the two week-4 analysis notebooks, rebuilt; see notebooks/README.md)
 docs/                handoffs, proposal notes, plain-language guide link
 archive/2026-11-05_snapshot/
     v1/              exploratory v1 notebooks (never mixed with v2)

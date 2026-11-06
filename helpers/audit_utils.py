@@ -163,12 +163,15 @@ def compare_clustered(df, baseline, cluster_of, experiment_of, by=("model",), n_
             h = h.drop_duplicates("item_id").set_index("item_id"); common = base.index.intersection(h.index)
             if len(common) == 0: continue
             b_, o_ = base.loc[common], h.loc[common]
+            # week-4 fix: for multiple choice, compare the ORIGINAL option chosen (pred_orig_idx), not the letter;
+            # after a rotation the same option has a different letter, so letters overstate flips
+            pcol = "pred_orig_idx" if ("pred_orig_idx" in b_.columns and "pred_orig_idx" in o_.columns) else "pred"
             x, y, p = mcnemar(b_.correct.values, o_.correct.values)
             diff, lo, hi, K = cluster_boot_diff(b_.correct.values, o_.correct.values, np.array([cluster_of[i] for i in common]), n_boot, seed)
             rows.append(dict(**dict(zip(by, key)), experiment=experiment_of(cell), cell=cell, n=len(common), n_clusters=K,
                              acc_base=b_.correct.mean(), acc_cell=o_.correct.mean(), change_points=100 * diff,
                              ci_lo_points=100 * lo, ci_hi_points=100 * hi, only_base_right=x, only_cell_right=y, p_mcnemar=p,
-                             flip_rate=float((b_.pred.astype(str).values != o_.pred.astype(str).values).mean())))
+                             flip_rate=float((b_[pcol].astype(str).values != o_[pcol].astype(str).values).mean())))
     out = pd.DataFrame(rows)
     if len(out):
         out["p_holm"] = np.nan

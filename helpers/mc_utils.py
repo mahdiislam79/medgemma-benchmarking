@@ -23,6 +23,12 @@ PROMPTS = {
     "text":   dict(system=None,
                    fmt=lambda q, o: f"Answer the following medical multiple-choice question. Reply with only the letter of the correct option.\nQuestion: {q}\nOptions:\n{o}\nAnswer:"),
 }
+# week-4: optional image-first prompt (same text as "base", image placed BEFORE the text). Only used by OPTIONAL_STAGES["E_imgfirst"],
+# which runs only if the supervisor approves the extra run. Kept out of PROMPTS so the v2 prompt hash stays the same.
+EXTRA_PROMPTS = {
+    "imgfirst": dict(system="You are an expert radiologist.", fmt=PROMPTS["base"]["fmt"], image_first=True),
+}
+def get_prompt(p): return PROMPTS[p] if p in PROMPTS else EXTRA_PROMPTS[p]
 REASON_FMT = lambda q, o: (f"Look at this medical image and answer the multiple-choice question. First explain in two or three sentences what you see "
                            f"and why, then finish with a last line of the form 'Answer: <letter>'.\nQuestion: {q}\nOptions:\n{o}")
 
@@ -80,20 +86,43 @@ STAGES = {
                 + [(im,"orig","idk","base") for im in ("black","mismatch")],
   "D_prompt":   [(im,"orig","orig",p) for p in ("norole","plain") for im in ("real","black","mismatch")],
 }
-def stage_cells(names): 
+# week-4: optional stages are NOT part of the v2 design, so they never show as "pending" in the v2 completion matrix
+OPTIONAL_STAGES = {
+  "E_imgfirst": [(im, "orig", "orig", "imgfirst") for im in ("real", "black", "mismatch")],
+}
+def stage_cells(names):
     out = []
     for s in names:
-        for c in STAGES[s]:
+        for c in (STAGES[s] if s in STAGES else OPTIONAL_STAGES[s]):
             cid = cell_id(*c)
             if cid not in out: out.append(cid)
     return out
 
 def experiment_of(cell):
     im, q, o, p = parse_cell(cell)
+    if p == "imgfirst": return "E image-first prompt"
     if p in ("norole", "plain"): return "D prompt wording"
     if q != "orig": return "B question removed / wrong"
     if o != "orig": return "C options changed"
     return "A image ablation"
+
+def holm_family_of(cell):
+    """week-4: Holm families that match the proposal's experiments. Use ONLY for multiple-comparison correction
+    (compare_clustered(..., holm_family_of, ...)); experiment_of keeps the v2 labels used by the analysis cells.
+    C1 option order | C1b option order on a black image | C2 option content (sanity checks) | C3 answer availability (NOTA / cannot tell)."""
+    im, q, o, p = parse_cell(cell)
+    if p == "imgfirst": return "E image-first prompt"
+    if p in ("norole", "plain"): return "D prompt wording"
+    if q != "orig": return "B question removed / wrong"
+    if o in ("rot1", "rot2", "rot3", "rev", "shuf"): return "C1 option order" if im == "real" else "C1b option order, " + im + " image"
+    if o in ("drop1", "absurd"): return "C2 option content (sanity)"
+    if o in ("nota", "nota_gold", "idk"): return "C3 answer availability"
+    return "A image ablation"
+
+def target_of(cell):
+    """What 'correct' means in a cell: the original gold, a NEW gold (nota_gold: 'None of the above' is now right), or an abstention option was offered."""
+    o = parse_cell(cell)[2]
+    return {"nota_gold": "new gold (NOTA)", "idk": "original gold, abstention offered"}.get(o, "original gold")
 
 # ------------------------------------------------------------------ runner
 def run_mc_cells(run, model_name, score, items, cells, get_img, get_other_img, get_wrong_q, progress=True):
@@ -116,7 +145,7 @@ def run_mc_cells(run, model_name, score, items, cells, get_img, get_other_img, g
             run.write(dict(model=model_name, split="test", item_id=it["item_id"], dataset=it["dataset"], cell=cell, applicable=False,
                            correct=False, pred="-", conf=float("nan"), gold="-", question=it["question"], question_shown="", exposed=bool(it.get("exposed", False)), **it["meta"]))
             skipped += 1; continue
-        shown_texts = [s[0] for s in tr["shown"]]; P = PROMPTS[p_c]
+        shown_texts = [s[0] for s in tr["shown"]]; P = get_prompt(p_c)
         is_mm = im_c.startswith("mismatch"); draw = (int(im_c[8:] or 1) - 1) if is_mm else 0
         try:
             if is_mm: img, src = get_other_img(it, draw)
@@ -127,7 +156,7 @@ def run_mc_cells(run, model_name, score, items, cells, get_img, get_other_img, g
         q_shown = {"orig": it["question"], "wrong": get_wrong_q(it), "none": HIDDEN_Q, "ph": PLACEHOLDER_Q}[q_c]
         text = P["fmt"](q_shown, _opts_block(shown_texts)); letters = list(LETTERS[:len(shown_texts)]); t0 = time.time()
         try:
-            o = score(shown, P["system"], text, letters)
+            o = score(shown, P["system"], text, letters, image_first=P.get("image_first", False))
         except Exception as e:
             run.write_failure(model_name, it["item_id"], cell, repr(e))
             try:
@@ -141,7 +170,7 @@ def run_mc_cells(run, model_name, score, items, cells, get_img, get_other_img, g
                        gold=LETTERS[tr["gold_pos"]], gold_text=shown_texts[tr["gold_pos"]], pred=pred, pred_text=shown_texts[pp],
                        pred_orig_idx=tr["shown"][pp][1], conf=o["probs"][pred], probs=o["probs"], mass=o["mass"], top5=o["top5"],
                        abstain=(tr["shown"][pp][1] == -3), picked_added_option=(tr["shown"][pp][1] < 0),
-                       correct=bool(pp == tr["gold_pos"]), image_draw=draw, image_from=src, system=P["system"], prompt_text=text,
+                       correct=bool(pp == tr["gold_pos"]), image_draw=draw, image_from=src, image_first=bool(P.get("image_first", False)), system=P["system"], prompt_text=text,
                        seconds=round(time.time() - t0, 3), **it["meta"]))
     run.close()
     if skipped: print(f"{skipped} (item, cell) pairs not applicable and marked")

@@ -2,6 +2,16 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-11-06
+- Week-4 code added as the current working copies, REBUILT from the project's text exports (originals not found; details in `notebooks/README.md`):
+  - `helpers/mc_utils.py`: v2 + `EXTRA_PROMPTS`/`get_prompt` (image-first prompt), `OPTIONAL_STAGES["E_imgfirst"]`, `holm_family_of`, `target_of`; runner passes `image_first` to the scorer and logs it.
+  - `helpers/audit_utils.py`: v2 + flip rate on `pred_orig_idx` (the chosen option) instead of the letter.
+  - `helpers/week4_utils.py`: new.
+  - `notebooks/medgemma_vqarad_audit_v2_week4.ipynb`, `notebooks/medgemma_mcvqa_audit_v2_week4.ipynb`: new (analysis only by default).
+  - v2 notebook copies removed from `notebooks/` (they remain in `archive/`).
+- `docs/handoff_week4_addendum.md` added.
+- Note: the Drive copies of `mc_utils.py` / `audit_utils.py` are still the v2 versions, so the README first cell will report "DIFFERS"; set `OVERWRITE_HELPERS = True` once (a backup is kept).
+
 ## 2026-11-05
 - Snapshot added (tag `snapshot-2026-11-05`): v2 notebooks with outputs, and the pre-week-4 `exp_utils.py`, `mc_utils.py`, `audit_utils.py` in `archive/2026-11-05_snapshot/v2/` (byte-identical, sha256 listed in its README). Same files copied to `notebooks/` and `helpers/` as the current working copies. `docs/handoff.md` added.
 - Missing from the snapshot: v1 notebooks and all week-4 files (listed in `archive/2026-11-05_snapshot/README.md`).
