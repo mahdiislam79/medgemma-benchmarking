@@ -22,7 +22,7 @@
 # `RUN_MODELS = False` = analysis only (CPU).
 
 # %%
-!pip -q install -U transformers accelerate huggingface_hub scipy matplotlib tqdm
+!pip -q install -U transformers accelerate scipy matplotlib tqdm      # huggingface_hub is left to transformers (an explicit upgrade clashes with Colab's datasets)
 
 # %% [markdown]
 # ## 0. Setup
