@@ -2,6 +2,13 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-11-10
+- Week 5: SLAKE and MedXpertQA reproduction notebooks (written by Claude at Mahdi's request; for MedXpertQA this replaces the "user writes the code" rule for this notebook only).
+  - `helpers/repro_utils.py` (new): messages with several labelled images and either layout, message-based first-token scorer and greedy generator, "Final Answer:" parsing, token F1 / recall, SLAKE and MedXpertQA loaders (Hub commit recorded, GitHub cross-check for MedXpertQA), partner images, resumable runners that refuse to mix protocols, completion records, week-5 statistics. No existing helper changed.
+  - `notebooks/slake_repro_week5.ipynb`, `notebooks/medxpertqa_repro_week5.ipynb` (+ `.py` sources in `notebooks/src/`). Paper prompts from the MedGemma technical report Table A7 (image first; no system message for MedGemma). Audit first-token cells on the same items.
+  - Tested end to end on CPU with synthetic data and fake models (both RUN_MODELS modes, resume, protocol guard). Not yet run on real data or a GPU.
+- Finding recorded: the MedGemma paper used image-first prompts for SLAKE, VQA-RAD and MedXpertQA (Table A7).
+
 ## 2026-11-06
 - Week-4 code added as the current working copies, REBUILT from the project's text exports (originals not found; details in `notebooks/README.md`):
   - `helpers/mc_utils.py`: v2 + `EXTRA_PROMPTS`/`get_prompt` (image-first prompt), `OPTIONAL_STAGES["E_imgfirst"]`, `holm_family_of`, `target_of`; runner passes `image_first` to the scorer and logs it.

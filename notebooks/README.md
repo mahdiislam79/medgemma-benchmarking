@@ -4,6 +4,11 @@
 |---|---|---|
 | `medgemma_vqarad_audit_v2_week4.ipynb` | Week-4 analysis of the recorded `vqarad_audit_v2` run: record checks, paired model test, image-dependence DiD, pooled mismatch, abstention, calibration, exposure, natural-pair candidates | `RUN_MODELS = False` (CPU, nothing re-scored) |
 | `medgemma_mcvqa_audit_v2_week4.ipynb` | Week-4 analysis of the recorded `mcvqa_audit_v2` run: revised Holm families, corrected flip rate, paired model test, DiD, circular evaluation, abstention, calibration, source-balanced, subgroup gaps, PMC exposure, record checks; optional `E_imgfirst` stage | `RUN_MODELS = False` (CPU, nothing re-scored) |
+| `slake_repro_week5.ipynb` | Week 5: SLAKE English test (1,061). Paper-style generation (Table A7 prompt) to reproduce 72.3/40.2 token F1, 63.3/33.3 open recall, 87.6/53.0 closed accuracy; audit first-token cells (real / black / 3 mismatched x question-first / image-first) on yes/no questions | `RUN_MODELS = False`; GPU for scoring (a few hours) |
+| `medxpertqa_repro_week5.ipynb` | Week 5: MedXpertQA-MM test (2,000, 1-6 images). Paper-style chain of thought (labelled images first) to reproduce 24.4/22.3; direct generated answers; audit first-token cells incl. no image | `RUN_MODELS = False`; GPU; the long cell runs in chunks (`COT_CHUNK`) |
+
+
+Week-5 notebooks are generated from `notebooks/src/*.py` (jupytext, percent format): edit the `.py`, then `jupytext --to ipynb -o notebooks/<name>.ipynb notebooks/src/<name>.py`. Their default `DRIVE_FOLDER` is `MedGemma/Week5` (put the helpers there with the README first cell).
 
 ## Provenance: REBUILT, not original files
 
