@@ -2,6 +2,11 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-11-11
+- Week 6: `notebooks/slake_rq345_week6.ipynb` (+ `src/`): proxy RQ3 / RQ4 / RQ5 on SLAKE without clinicians. RQ3 natural pairs from SLAKE's own labels (reads slake_repro_week5, read-only); RQ4 "Cannot" offered with real / black / mismatched / no image and a fixed answerability rule (content type KG = knowledge); RQ5 short explanations with black / no image (any visual claim unsupported by definition), plus an evidence-reminder prompt. Two 100-row hand-check sheets with agreement (Cohen's kappa).
+- `helpers/repro_utils.py`: added slake_pairs, pairwise_table, pair_level, needs_image_rule, visual_claim_flags, cohen_kappa (new functions only).
+- Week-5 notebooks: no longer force-upgrade huggingface_hub (clashed with Colab's datasets).
+
 ## 2026-11-10
 - Week 5: SLAKE and MedXpertQA reproduction notebooks (written by Claude at Mahdi's request; for MedXpertQA this replaces the "user writes the code" rule for this notebook only).
   - `helpers/repro_utils.py` (new): messages with several labelled images and either layout, message-based first-token scorer and greedy generator, "Final Answer:" parsing, token F1 / recall, SLAKE and MedXpertQA loaders (Hub commit recorded, GitHub cross-check for MedXpertQA), partner images, resumable runners that refuse to mix protocols, completion records, week-5 statistics. No existing helper changed.

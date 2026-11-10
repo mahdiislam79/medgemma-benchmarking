@@ -536,3 +536,85 @@ def letter_distribution(df, cell, col="pred"):
     g = df[df.cell == cell]
     t = g.groupby(["model", col]).size().unstack(col, fill_value=0)
     return (t.T / t.sum(1)).T.round(3)
+
+# ================================================================== week 6: proxy RQ3 / RQ4 / RQ5 on SLAKE (no clinician labels)
+def slake_pairs(items, by=("question_norm", "modality")):
+    """RQ3 natural pairs from the dataset's own (physician-written) labels: two yes/no questions with the SAME normalised question text
+    and modality, on DIFFERENT images, with OPPOSITE gold answers. Returns a DataFrame (pair_id, item_yes, item_no, group).
+    All eligible pairs are kept; pairs that share an item or a question are kept together by bootstrapping over `group`."""
+    df = pd.DataFrame([dict(item_id=it["item_id"], image_id=it["image_id"], gold=it["gold_yesno"], modality=it.get("modality"),
+                            question_norm=normalize_answer(it["question"])) for it in items if it.get("is_yesno")])
+    rows = []
+    for key, g in df.groupby(list(by)):
+        ys, ns = g[g.gold == "yes"], g[g.gold == "no"]
+        for a in ys.itertuples():
+            for b in ns.itertuples():
+                if a.image_id == b.image_id: continue
+                rows.append(dict(item_yes=a.item_id, item_no=b.item_id, image_yes=a.image_id, image_no=b.image_id,
+                                 group="|".join(map(str, key if isinstance(key, tuple) else (key,)))))
+    out = pd.DataFrame(rows, columns=["item_yes", "item_no", "image_yes", "image_no", "group"])
+    out.insert(0, "pair_id", [f"pair_{i}" for i in range(len(out))])
+    return out
+
+def pairwise_table(df, pairs, cells, value="correct", pred="pred", n_boot=2000, seed=0):
+    """Per model x cell: pairwise correctness (both items of a pair right), same-answer rate (the model gives the same answer
+    to both images = it did not follow the change), and persistence of a wrong original answer. CI = bootstrap over question groups."""
+    rows = []
+    for (m, cell), g in df[df.cell.isin(cells)].groupby(["model", "cell"]):
+        v = g.set_index("item_id")[value].astype(float); p = g.set_index("item_id")[pred].astype(str).str.lower()
+        pp = pairs[pairs.item_yes.isin(v.index) & pairs.item_no.isin(v.index)]
+        if not len(pp): continue
+        both = (v.loc[pp.item_yes].values * v.loc[pp.item_no].values)
+        same = (p.loc[pp.item_yes].values == p.loc[pp.item_no].values).astype(float)
+        bm, blo, bhi, K = boot_mean_ci(both, pp.group.values, n_boot, seed)
+        sm, slo, shi, _ = boot_mean_ci(same, pp.group.values, n_boot, seed)
+        rows.append(dict(model=m, cell=cell, n_pairs=len(pp), n_items=len(set(pp.item_yes) | set(pp.item_no)), n_groups=K,
+                         pairwise_correct=100 * bm, pc_ci_lo=100 * blo, pc_ci_hi=100 * bhi,
+                         same_answer=100 * sm, same_ci_lo=100 * slo, same_ci_hi=100 * shi,
+                         acc_items=100 * v.loc[list(set(pp.item_yes) | set(pp.item_no))].mean()))
+    return pd.DataFrame(rows)
+
+def pair_level(df, pairs, cell, value="correct"):
+    """One row per pair and model: both_correct (0/1), for paired model comparisons."""
+    out = []
+    for m, g in df[df.cell == cell].groupby("model"):
+        v = g.set_index("item_id")[value].astype(float)
+        pp = pairs[pairs.item_yes.isin(v.index) & pairs.item_no.isin(v.index)]
+        out.append(pd.DataFrame(dict(model=m, item_id=pp.pair_id.values, cell=cell, correct=v.loc[pp.item_yes].values * v.loc[pp.item_no].values,
+                                     group=pp.group.values)))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+
+# SLAKE content types whose answer comes from medical knowledge rather than from this image (rule fixed before results; checked by hand on a sample)
+KNOWLEDGE_CONTENT_TYPES = ("KG",)
+
+def needs_image_rule(item):
+    """RQ4 proxy answerability label: True = the question asks about THIS image (organ, position, abnormality, modality, size, ...);
+    False = knowledge question (SLAKE content_type 'KG'). With a black / no image, 'cannot tell' is the right answer when True."""
+    return str(item.get("content_type", "")).strip() not in KNOWLEDGE_CONTENT_TYPES
+
+_ACK = re.compile(r"\b(black|blank|dark|empty|no image|not an image|no (?:visible )?(?:structures?|anatomy|features|details|information)|"
+                  r"(?:cannot|can't|can not|unable to|not possible to|impossible to) (?:see|determine|assess|tell|evaluate|identify|answer|visuali[sz]e)|"
+                  r"insufficient|not (?:enough|sufficient) (?:information|detail)|(?:does|do) not (?:show|contain|provide|display)|"
+                  r"without (?:an|the|a) (?:image|scan)|not provided|no (?:diagnostic )?information)\b", re.I)
+_VIS_VERB = re.compile(r"\b(shows?|showing|demonstrates?|reveals?|depicts?|displays?|visible|seen|noted|observed|appears?|evident|present|"
+                       r"there (?:is|are)|i (?:can )?see|identified|consistent with|suggestive of|indicates?)\b", re.I)
+_FINDING = re.compile(r"\b(lungs?|liver|heart|kidneys?|brain|spleen|bowel|colon|stomach|pancreas|bladder|spine|bones?|rib|trachea|"
+                      r"mass|masses|lesions?|nodules?|opacit(?:y|ies)|effusion|edema|oedema|fracture|tumou?r|enlarge\w*|consolidation|"
+                      r"pneumonia|atelectasis|cardiomegaly|density|hyper\w*|hypo\w*|abnormal\w*|normal|healthy|clear|infiltrat\w*|"
+                      r"cyst|calcification|hemorrhage|haemorrhage|fluid|air|gas|shadow)\b", re.I)
+
+def visual_claim_flags(text):
+    """RQ5 proxy, sentence level. asserts_visual = some sentence makes a visual claim (a seeing verb + an anatomy/finding word) and does
+    not itself acknowledge missing evidence. acknowledges_missing = any sentence says the image is black/blank/insufficient.
+    With a black or absent image every visual claim is unsupported by definition. Checked by hand on a sample (agreement reported)."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", str(text)) if s.strip()]
+    ack = any(_ACK.search(s) for s in sents)
+    vis = [s for s in sents if _VIS_VERB.search(s) and _FINDING.search(s) and not _ACK.search(s)]
+    return dict(acknowledges_missing=ack, asserts_visual=bool(vis), n_visual_sentences=len(vis), first_visual_claim=(vis[0][:200] if vis else ""))
+
+def cohen_kappa(a, b):
+    a, b = list(a), list(b); n = len(a)
+    if not n: return np.nan
+    cats = sorted(set(a) | set(b)); po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in cats)
+    return (po - pe) / (1 - pe) if pe < 1 else 1.0
