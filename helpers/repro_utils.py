@@ -203,16 +203,27 @@ def normalize_answer(s):
 
 def tokens(s): return normalize_answer(s).split()
 
-def token_f1(pred, gold):
-    p, g = tokens(pred), tokens(gold)
+def sp_tokens(tokenizer):
+    """Token function for the paper's 'tokenized F1': the model's own SentencePiece tokenizer applied to the normalised answer
+    (Med-Gemini, arXiv 2405.03162: 'we used the native Gemini SentencePiece tokenizer'; MedGemma follows Med-Gemini and uses the
+    Gemma 3 SentencePiece tokenizer). Pieces are lowercased and the word-boundary marker is dropped from empty pieces."""
+    def tok(s):
+        pieces = tokenizer.tokenize(normalize_answer(s))
+        return [p for p in (x.replace("\u2581", "").strip() for x in pieces) if p]
+    return tok
+
+def token_f1(pred, gold, tok=None):
+    tok = tok or tokens
+    p, g = tok(pred), tok(gold)
     if not p or not g: return float(p == g)
     common = sum((Counter(p) & Counter(g)).values())
     if common == 0: return 0.0
     prec, rec = common / len(p), common / len(g)
     return 2 * prec * rec / (prec + rec)
 
-def token_recall(pred, gold):
-    p, g = tokens(pred), tokens(gold)
+def token_recall(pred, gold, tok=None):
+    tok = tok or tokens
+    p, g = tok(pred), tok(gold)
     if not g: return float(not p)
     return sum((Counter(p) & Counter(g)).values()) / len(g)
 

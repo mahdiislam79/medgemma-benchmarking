@@ -99,8 +99,9 @@ PROTOCOL = dict(dataset="BoKelvin/SLAKE (English test)", models=MODELS, gen_cell
                                     image_first=bool(YN_PROMPTS[p].get("image_first"))) for p in ("base", "imgfirst")},
                 pad_square=PAD_SQUARE, image_size=IMAGE_SIZE, n_draws=N_DRAWS, seed=SEED, decoding="greedy (do_sample=False)",
                 answer_rule="Final Answer text, else last non-empty line; normalised (lowercase, no punctuation/articles)",
-                closed_rule="normalised exact match; yes/no gold -> first word must match", f1_rule="SQuAD token F1 on normalised tokens",
-                recall_rule="share of gold tokens present in the answer")
+                closed_rule="normalised exact match; yes/no gold -> first word must match", f1_rule="token F1 on Gemma SentencePiece tokens of the normalised answers (Med-Gemini definition); whitespace-token F1 also reported",
+                recall_rule="share of gold tokens present in the answer, same two tokenisations",
+                metrics_computed="in the analysis section from the stored answer text (not at run time)")
 PHASH = protocol_hash(PROTOCOL)
 RUN_DIR = os.path.join(BASE_DIR, "runs", RUN_NAME); GEN_PATH = os.path.join(RUN_DIR, "generated.jsonl")
 os.makedirs(RUN_DIR, exist_ok=True)
@@ -128,6 +129,9 @@ assert len(c) == 1061, "count differs from the paper's 1,061: stop and check the
 from huggingface_hub import hf_hub_download
 tr = json.load(open(hf_hub_download(SLAKE_REPO, "train.json", repo_type="dataset", revision=SLAKE_SHA)))
 va = json.load(open(hf_hub_download(SLAKE_REPO, "validation.json", repo_type="dataset", revision=SLAKE_SHA)))
+n_en = {"train": sum(r.get("q_lang") == "en" for r in tr), "validation": sum(r.get("q_lang") == "en" for r in va), "test": len(items)}
+print("English questions per split:", n_en, "| official split used by Med-Gemini/MedGemma: train 4,919, validation 1,053, test 1,061")
+if n_en != {"train": 4919, "validation": 1053, "test": 1061}: print("WARNING: split sizes differ from the official English split: stop and check the source")
 test_imgs = set(c.image_id); print("test images also in train:", len(test_imgs & {r["img_name"] for r in tr}),
                                   "| in validation:", len(test_imgs & {r["img_name"] for r in va}))
 
@@ -230,6 +234,10 @@ save_json(dict(rendered=rendered, prompts_hash=PROMPTS_HASH, protocol_hash=PHASH
 # %%
 # the chat template as text, for one item (needs the processors; CPU is fine)
 from transformers import AutoProcessor
+_toks = {name: AutoProcessor.from_pretrained(mid).tokenizer for name, mid in MODELS.items()}
+SP_TOK = sp_tokens(_toks["medgemma-4b-it"])          # the paper's tokenized F1 uses the model's SentencePiece tokenizer
+for s_ in ["Left lung", "pleural effusion", "Yes", "the liver and spleen."]:
+    a_, b_ = SP_TOK(s_), sp_tokens(_toks["gemma-3-4b-it"])(s_); print(f"{s_!r} -> {a_}"); assert a_ == b_, "the two models tokenise differently: stop"
 for name, mid in MODELS.items():
     proc = AutoProcessor.from_pretrained(mid)
     print("=" * 20, name); print(proc.apply_chat_template(make_build_gen(name)(it0, GEN_CELLS[0])["messages"], add_generation_prompt=True, tokenize=False)[:900])
@@ -338,6 +346,15 @@ models = list(MODELS)
 if len(gen):
     gen["open"] = gen.answer_type == "OPEN"; gen["closed"] = gen.answer_type == "CLOSED"
     gen["correct_f"] = gen.correct.astype(float)
+    # token metrics recomputed here from the stored answers: primary = SentencePiece tokens (paper), _ws = whitespace tokens (check)
+    if "SP_TOK" not in globals():
+        from transformers import AutoProcessor; SP_TOK = sp_tokens(AutoProcessor.from_pretrained(MODELS["medgemma-4b-it"]).tokenizer)
+    strict_ans = gen.output.map(lambda t: parse_final_answer(t) or "")
+    gen["f1_ws"], gen["recall_ws"] = gen.f1, gen.recall
+    gen["f1"] = [token_f1(a, g, SP_TOK) for a, g in zip(gen.answer, gen.gold)]
+    gen["recall"] = [token_recall(a, g, SP_TOK) for a, g in zip(gen.answer, gen.gold)]
+    gen["f1_strict"] = [token_f1(a, g, SP_TOK) for a, g in zip(strict_ans, gen.gold)]
+    gen["recall_strict"] = [token_recall(a, g, SP_TOK) for a, g in zip(strict_ans, gen.gold)]
     rows = []
     for (m, cell), g in gen.groupby(["model", "cell"]):
         cl = lambda h: [cluster_of[i] for i in h.item_id]
@@ -347,6 +364,7 @@ if len(gen):
             rows.append(dict(model=m, cell=cell, metric=metric, n=len(h), n_clusters=K, value=100 * v, ci_lo=100 * lo, ci_hi=100 * hi))
         add("overall_f1", g, "f1"); add("open_recall", g[g.open], "recall"); add("closed_acc", g[g.closed], "correct")
         add("closed_acc_yesno", g[g.closed & g.is_yesno], "correct"); add("closed_acc_other", g[g.closed & ~g.is_yesno], "correct")
+        add("overall_f1_whitespace", g, "f1_ws"); add("open_recall_whitespace", g[g.open], "recall_ws")
         add("overall_f1_strict", g, "f1_strict"); add("open_recall_strict", g[g.open], "recall_strict"); add("closed_acc_strict", g[g.closed], "correct_strict")
         rows.append(dict(model=m, cell=cell, metric="share_with_final_answer", n=len(g), value=100 * g.has_final_answer.mean()))
         rows.append(dict(model=m, cell=cell, metric="share_hit_token_limit", n=len(g), value=100 * g.hit_limit.mean()))
@@ -436,7 +454,7 @@ if len(gen):   # descriptive breakdowns (no tests)
 # | Image | padded and resized to 896 | same (`pad_square`) |
 # | Decoding | temperature 0 | greedy, max 512 new tokens (paper: not stated) |
 # | Answer extraction | not stated | text after "Final Answer:", else last line; strict version also reported |
-# | Token F1 | not defined | SQuAD-style token F1 on normalised text |
+# | Token F1 / recall | "tokenized F1" (Med-Gemini: native SentencePiece tokenizer; normalisation not specified) | Gemma SentencePiece tokens of the normalised answer (lowercase, no punctuation or articles); whitespace version also reported |
 # | Closed accuracy | "closed-ended" (all closed, or yes/no only: unclear) | both reported |
 #
 # SLAKE's training split is in MedGemma's training data, so this checks the setup, not generalisation.
