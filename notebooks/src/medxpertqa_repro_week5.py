@@ -248,18 +248,30 @@ else:
 # ## 5. Smoke test (GPU) into `<RUN_NAME>_smoke`: outputs printed in full, seconds per item, and a cost estimate
 
 # %%
-def load_model(mid):
-    import torch
-    from transformers import AutoProcessor, AutoModelForImageTextToText
-    processor = AutoProcessor.from_pretrained(mid)
-    model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, device_map="auto").eval()
-    return processor, model
-def unload(*objs):
-    for o in objs: del o
+MODEL_GLOBALS = ("model", "processor", "score", "generate", "old", "gen_fn")   # every notebook name that can hold a model
+def unload():
+    """Free the GPU: drop every notebook variable that holds a model, then clear the cache.
+    (week-6 fix: the old unload(model, processor) only deleted its own local names, so the previous model stayed on the GPU.)"""
+    for v in MODEL_GLOBALS: globals().pop(v, None)
     gc.collect()
     try:
         import torch; torch.cuda.empty_cache()
     except Exception: pass
+
+def load_model(mid):
+    import torch
+    from transformers import AutoProcessor, AutoModelForImageTextToText
+    unload()                                   # also clears a model left over from an interrupted cell
+    processor = AutoProcessor.from_pretrained(mid)
+    model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, device_map="auto").eval()
+    off = sorted({str(v) for v in (getattr(model, "hf_device_map", None) or {}).values() if str(v) in ("cpu", "disk")})
+    if off:
+        raise RuntimeError(f"{mid}: part of the model was placed on {off} because GPU memory is full; this makes generation "
+                           "~10x slower. Restart the session (Runtime > Restart session) and run again.")
+    if torch.cuda.is_available():
+        print(f"{mid} on {torch.cuda.get_device_name(0)}: {torch.cuda.memory_allocated() / 1e9:.1f} GB allocated, "
+              f"{torch.cuda.mem_get_info()[0] / 1e9:.1f} GB free")
+    return processor, model
 
 if RUN_MODELS:
     SMOKE_DIR = os.path.join(BASE_DIR, "runs", RUN_NAME + "_smoke"); os.makedirs(SMOKE_DIR, exist_ok=True)
@@ -268,7 +280,7 @@ if RUN_MODELS:
         processor, model = load_model(mid); gen_fn = build_generator(processor, model)
         run_gen_cells(os.path.join(SMOKE_DIR, "generated.jsonl"), name, gen_fn, smoke, GEN_COT[:1] + GEN_DIRECT[:1], make_build_gen(name), parse_gen,
                       COT_MAX_NEW_TOKENS, PHASH, progress=False)
-        unload(model, processor)
+        unload()
     sm = load_jsonl(os.path.join(SMOKE_DIR, "generated.jsonl"))
     for r in sm[sm.cell == GEN_COT[0]].itertuples():
         print(f"--- {r.model} | {r.item_id} ({r.group}, {r.n_images} img) | gold {r.gold} | parsed {r.pred} ({r.pred_source}) | {r.n_new_tokens} tokens, hit limit {r.hit_limit}, {r.seconds}s\n{r.output[-500:]}")
@@ -291,7 +303,7 @@ if RUN_MODELS:
         gen_fn = build_generator(processor, model)
         if RUN_DIRECT: run_gen_cells(GEN_PATH, name, gen_fn, items, GEN_DIRECT, make_build_gen(name), parse_gen, DIRECT_MAX_NEW_TOKENS, PHASH, limit=N_LIMIT)
         if RUN_COT: run_gen_cells(GEN_PATH, name, gen_fn, items, GEN_COT, make_build_gen(name), parse_gen, COT_MAX_NEW_TOKENS, PHASH, limit=COT_CHUNK)
-        unload(model, processor)
+        unload()
 else:
     print("RUN_MODELS = False: nothing scored, config.json untouched")
 

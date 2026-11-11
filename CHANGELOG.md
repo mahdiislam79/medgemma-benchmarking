@@ -3,6 +3,7 @@
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
 ## 2026-11-11
+- Week-5/6 notebooks, section 5-6 `load_model` / `unload`: bug fix. The old `unload(model, processor)` only deleted its local names, so the previous model stayed on the GPU; the second model was then partly placed on CPU by `device_map="auto"` (about 160 s per SLAKE generation instead of ~20 s). `unload()` now drops every notebook variable that holds a model, `load_model` calls it first and stops if any part of the model lands on CPU or disk. Scoring and protocol unchanged (same protocol hash); recorded rows untouched.
 - Week 6: `notebooks/slake_rq345_week6.ipynb` (+ `src/`): proxy RQ3 / RQ4 / RQ5 on SLAKE without clinicians. RQ3 natural pairs from SLAKE's own labels (reads slake_repro_week5, read-only); RQ4 "Cannot" offered with real / black / mismatched / no image and a fixed answerability rule (content type KG = knowledge); RQ5 short explanations with black / no image (any visual claim unsupported by definition), plus an evidence-reminder prompt. Two 100-row hand-check sheets with agreement (Cohen's kappa).
 - `helpers/repro_utils.py`: added slake_pairs, pairwise_table, pair_level, needs_image_rule, visual_claim_flags, cohen_kappa (new functions only).
 - Week-5 notebooks: no longer force-upgrade huggingface_hub (clashed with Colab's datasets).
