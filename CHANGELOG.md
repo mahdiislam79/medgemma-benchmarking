@@ -2,6 +2,9 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-11-14
+- `helpers/repro_utils.py` `figure_labels`: bug fix. Figure labels used the option-letter string "ABCDE", so the 24 MedXpertQA items with 6 images failed in every image cell (IndexError, logged in failures.jsonl; the text-only cell was unaffected). Labels for items with 1-5 images are unchanged, so recorded rows and the protocol hash stay valid; re-running the notebook fills only the missing 24 items.
+
 ## 2026-11-11
 - Week-5/6 notebooks, section 5-6 `load_model` / `unload`: bug fix. The old `unload(model, processor)` only deleted its local names, so the previous model stayed on the GPU; the second model was then partly placed on CPU by `device_map="auto"` (about 160 s per SLAKE generation instead of ~20 s). `unload()` now drops every notebook variable that holds a model, `load_model` calls it first and stops if any part of the model lands on CPU or disk. Scoring and protocol unchanged (same protocol hash); recorded rows untouched.
 - Week 6: `notebooks/slake_rq345_week6.ipynb` (+ `src/`): proxy RQ3 / RQ4 / RQ5 on SLAKE without clinicians. RQ3 natural pairs from SLAKE's own labels (reads slake_repro_week5, read-only); RQ4 "Cannot" offered with real / black / mismatched / no image and a fixed answerability rule (content type KG = knowledge); RQ5 short explanations with black / no image (any visual claim unsupported by definition), plus an evidence-reminder prompt. Two 100-row hand-check sheets with agreement (Cohen's kappa).

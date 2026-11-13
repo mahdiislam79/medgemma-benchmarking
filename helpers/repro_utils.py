@@ -85,7 +85,8 @@ def shown_images(images, cond, key, partner_images=None):
 
 # ================================================================== messages
 def figure_labels(n, labelled=True):
-    return [f"Figure {LETTERS[i] if i < 26 else i}" for i in range(n)] if labelled and n else None
+    # week-6 fix: was LETTERS[i] (LETTERS = "ABCDE", the option letters) -> IndexError for the 24 MedXpertQA items with 6 images
+    return [f"Figure {string.ascii_uppercase[i] if i < 26 else i + 1}" for i in range(n)] if labelled and n else None
 
 def build_content(imgs, labelled=False):
     """Image part of the user turn: [label_i, image_i, ...]. Kept under the old notebook's name."""
