@@ -21,8 +21,8 @@ Single source for updating the paper draft. Every number below was copied from a
 | VQA-RAD | yes/no, 251 | complete (week 4) | not possible (paper's split not available) | final |
 | PMC-VQA | 4 options, 2,000 | complete (week 4), except image first | n/a | final; image-first cells not run |
 | OmniMedVQA | 2-4 options, 400 subset | complete (week 4), except image first | n/a | final; image-first cells not run |
-| SLAKE | yes/no 355 (of 1,061) | 25 of 28 cells (week 5 + week 6) | complete (week 5) | 3 abstain cells pending (`slake_rq345_week6`) |
-| MedXpertQA-MM | 5 options, 2,000 | 9 of 44 cells (week 5) | partial: 198 of 2,000 reasoning answers | week-6 design run and reasoning chunks pending |
+| SLAKE | yes/no 355 (of 1,061) | 25 of 28 cells (week 5 + week 6); abstain cells done for MG only | complete (week 5) | `slake_rq345_week6`: Gemma 3 cells and explanations pending |
+| MedXpertQA-MM | 5 options, 2,000 | 11 of 44 cells (week 5; all n = 2,000) | partial: 598 of 2,000 reasoning answers | week-6 design run not started (smoke test only); 1,402 reasoning items pending |
 
 ---
 
@@ -288,6 +288,17 @@ By modality and answer type (paper prompt, MG / G3):
 
 27 of 1,061 items show this right-only-with-image-first pattern. With a black square, MG wrote: "The image appears to be a solid black square. This is a normal image. Final Answer: Yes" (gold No).
 
+**What the models write about a black image** (paper prompt, image first, all 1,061 items; analysed 2026-11-20). This is an automatic keyword rule and has **not been hand-checked yet**; treat it as provisional.
+- **Says the image is black/blank/uninformative:** MG 92 / 1,061 (8.7%); G3 18 / 1,061 (1.7%). Paired: MG only 83, G3 only 9, both 9.
+- **Names a specific finding or pathology** (mass, opacity, lesion, effusion, …) without saying the image is black: G3 242 (22.8%); MG 40 (3.8%).
+- **Examples, exact quotes:**
+  - G3, black image: "The image shows a chest X-ray. I see a large, well-defined opacity in the right upper lung field." (item 12511; its answer "Yes" happens to be correct).
+  - G3, black image: "The image depicts a classic depiction of a **mushroom cloud**, representing a nuclear explosion." (item 12763).
+  - MG, black image: "The image appears to be a solid black square. This is a normal image. Final Answer: Yes" (item 12209).
+- **Reading:** in free text, Gemma 3 invents visual findings far more often than MedGemma. In the forced three-way format, MedGemma abstains less (section 3.7). Both are failures without evidence, but in different forms. Report both.
+- **Image position flips the answer** (closed questions; right with image first, wrong with question first and with a black image): MG 27 / 416, G3 13 / 416. Open questions were excluded because exact match marks "Two" vs "2" and "Kidneys" vs "Kidney" as wrong.
+- Candidate list with full outputs: `docs/examples_candidates_slake.md`.
+
 **Provenance notes:**
 - 145 G3 generations ran while part of the model was offloaded to CPU (bug since fixed). These are slow, but the outputs should be the same; the rows were kept.
 - The runs sit in `MedGemma/Week4/runs/`.
@@ -300,42 +311,49 @@ Sources: `runs/medxpertqa_repro_week5/table_medx_*_week5.csv`.
 - Groups: single image 1,513, multi-image 325, options naming figures 162.
 - The GitHub cross-check found 2,000 / 2,000 items identical. The dataset is outside MedGemma's training data (external test).
 
-**Status.**
-- 24 items with 6 images failed in every image cell (figure-label bug, fixed 2026-11-14; re-run pending), so image cells have n = 1,976.
-- The paper reasoning cell has only the first 198 items (MM-0 to MM-199), not a random sample.
+**Status (cross-checked against the runs folder, 2026-11-20).**
+- The 24 six-image items that failed on 2026-11-11 have been re-run. Every first-token and short-answer cell now has n = 2,000. The re-run session used transformers 5.23.0; the rest of the run used 5.22.2. This replaces the n = 1,976 numbers in earlier versions of this log.
+- The paper reasoning cell covers the first 598 items (MM-0 to MM-597), not a random sample. 1,402 items per model remain.
 
-**Paper reasoning (chain of thought, image first; partial; not reportable as reproduced yet):**
+**Paper reasoning (chain of thought, image first; partial, n = 598):**
 
-| Model | n | Ours (95% CI) | Paper |
-|---|---|---|---|
-| MG | 198 | 25.3 (19.7-31.7) | 24.4 |
-| G3 | 198 | 22.7 (17.4-29.1) | 22.3 |
+| Model | n | Ours (95% CI) | Paper | Paper inside CI |
+|---|---|---|---|---|
+| MG | 598 | 22.7 (19.6-26.3) | 24.4 | yes (provisional) |
+| G3 | 598 | 24.75 (21.5-28.4) | 22.3 | yes (provisional) |
 
-**Short answers and first-token cells** (n = 1,976; text only n = 2,000):
+- Unparsed answers: MG 0.5%, G3 0.2%. Hit the token limit: MG 0.3%, G3 0.2%.
+- **MG − G3, reasoning:** −2.0 (−6.4 to 2.2), McNemar p = 0.39 (75 / 87). With the paper's own protocol, Gemma 3 is not behind MedGemma on these 598 items (low power).
+- The paper's target is the MM subset: Nature Medicine Table 1 lists MedXpertQA under visual question answering with 2,000 examples, and Table 2 labels the column "MedXpertQA multimodal (OOD)".
+
+**Short answers and first-token cells** (all n = 2,000):
 
 | Cell | MG | G3 |
 |---|---|---|
-| text only (no image) | 22.7 (20.9-24.6) | 21.4 (19.6-23.2) |
-| real, question first (first-token) | 23.3 (21.5-25.2) | 21.6 (19.9-23.5) |
-| real, image first (first-token) | 23.8 (22.0-25.7) | 19.7 (18.0-21.5) |
-| black, question first / image first | 23.2 / 21.8 | 22.1 / 21.2 |
-| mismatch 1 / 2 / 3, image first | 22.5 / 21.3 / 22.3 | 20.7 / 19.9 / 21.5 |
-| generated short answer, image first | 23.8 | 19.7 |
-| generated short answer, question first | 23.3 | 21.7 |
+| text only (no image) | 22.7 (20.9-24.6) | 21.35 (19.6-23.2) |
+| real, question first (first-token) | 23.35 (21.55-25.25) | 21.6 (19.85-23.5) |
+| real, image first (first-token) | 23.9 (22.1-25.8) | 19.9 (18.2-21.7) |
+| black, question first / image first | 23.25 / 21.85 | 22.1 / 21.15 |
+| mismatch 1 / 2 / 3, question first | 23.2 / 23.1 / 23.05 | 22.0 / 21.2 / 22.05 |
+| mismatch 1 / 2 / 3, image first | 22.65 / 21.45 / 22.3 | 20.9 / 20.15 / 21.4 |
+| generated short answer, image first | 23.95 | 19.9 |
+| generated short answer, question first | 23.35 | 21.7 |
 
 - **Overall:** both models are within 4 points of guessing in every cell, and the images add almost nothing measurable.
-- **Image group** (generated, image first): MG 23.9 single / 23.6 multi / 23.4 figure options.
-- **Image first vs question first:** MG +0.5 (−1.2 to 2.0), Holm 1.0; G3 −1.9 (−3.5 to −0.3), p = 0.028, Holm 0.084.
-- **MG − G3, first-token:**
-  - image first: +4.1 (1.9 to 6.3), McNemar Holm 0.003 (280 / 199);
-  - question first: +1.7 (−0.4 to 3.8), Holm 1.0;
-  - text only: +1.35 (−0.6 to 3.5), Holm 1.0.
-- **DiD:**
-  - image first, real vs black: +3.5 (1.5 to 5.7), Holm 0.004 (MG gap +2.0, G3 gap −1.5);
-  - image first, real vs mismatch (3): +2.7 (0.9 to 4.5), Holm 0.008;
-  - question first: +0.6 (black) and +0.4 (mismatch), Holm 1.0.
-- **Protocol (F2), reasoning − direct, 198 items:** MG −1.0 (p = 0.88); G3 +6.1 (p = 0.096, Holm 0.19). Low power.
-- **Scoring:** forced vs generated agreement 99.5-99.8%, parse rate 100%.
+- **Mean confidence** stays 0.94-0.98 in every cell, including black and mismatched images.
+- **Image group** (generated, image first): MG 23.9 single / 23.7 multi / 24.7 figure options; G3 19.6 / 19.1 / 24.1.
+- **Image first vs question first (first-token):** MG +0.55 (−1.1 to 2.15), Holm 1.0; G3 −1.7 (−3.4 to 0.1), p = 0.056, Holm 0.17. Generated short answers: G3 −1.8 (−3.5 to −0.05), p = 0.043, Holm 0.17.
+- **MG − G3, first-token (Holm over 12 cells):**
+  - image first, real: +4.0 (1.85 to 6.1), McNemar p = 0.0003, Holm 0.004 (281 / 201);
+  - question first, real: +1.75 (−0.25 to 3.85), Holm 1.0;
+  - text only: +1.35 (−0.6 to 3.45), Holm 1.0;
+  - every black and mismatch cell: not detected (Holm 1.0).
+- **DiD (Holm over 4 rows):**
+  - image first, real vs black: +3.3 (1.25 to 5.4), Holm 0.0076 (MG gap +2.05, G3 gap −1.25);
+  - image first, real vs mismatch (3): +2.7 (0.97 to 4.6), Holm 0.0076;
+  - question first: +0.6 (black) and +0.4 (mismatch), Holm 0.99.
+- **Protocol (F2), reasoning − direct, 598 items:** MG −2.2 (−5.35 to 1.2), p = 0.24; G3 +3.2 (−0.7 to 6.9), p = 0.10, Holm 0.21. Low power.
+- **Scoring:** forced vs generated agreement 99.5-99.85%, parse rate 100%.
 
 ---
 
@@ -460,6 +478,41 @@ No image-removed, question-removed or wrong-image cell shows a detected model di
   No memorisation signal detected (low power: 24 unseen images; the CIs overlap).
 - **By modality (MG real / black):** X-ray 81.2 / 42.7 (n = 96), MRI 79.5 / 53.4 (n = 73), CT 70.4 / 56.5 (n = 186).
 
+### 3.7 SLAKE abstention: "Yes, No or Cannot" (`slake_rq345_week6`; PARTIAL, MedGemma only)
+Source: `runs/slake_rq345_week6/examples.jsonl` (2,485 rows = 7 cells × 355, MedGemma only). The Gemma 3 cells, the explanation cells and the paired tests were still running when the runs folder was exported. The run's completion matrix was written before the run and still shows every cell as pending.
+
+| Image | Layout | MG abstains (Wilson 95% CI) | MG accuracy | MG accuracy among answered | Mean confidence |
+|---|---|---|---|---|---|
+| real | question first | 0.0% (0.0-1.1) | 75.5 | 75.5 | 0.98 |
+| real | image first | 0.0% (0.0-1.1) | 85.9 | 85.9 | 1.00 |
+| black | question first | 8.2% (5.7-11.5) | 43.1 | 46.9 | 0.90 |
+| **black** | **image first** | **0.0% (0.0-1.1)** | 45.9 | 45.9 | 0.94 |
+| mismatch | question first | 1.1% (0.4-2.9) | 60.6 | 61.25 | 0.98 |
+| mismatch | image first | 0.0% (0.0-1.1) | 66.8 | 66.8 | 1.00 |
+| no image token | question first | 19.7% (15.9-24.2) | 42.0 | 52.3 | 0.90 |
+
+- **Reading:** with its own layout (image first) and a black image, MedGemma never chose "Cannot" on any of the 355 SLAKE yes/no items. It answered Yes or No at mean confidence 0.94, and its accuracy (45.9) is below the always-"no" floor (50.7).
+- All abstentions fell on items labelled as needing the image (content type ≠ KG), as they should.
+- Gemma 3 numbers and the paired MG-vs-G3 test: pending.
+
+### 3.8 Near-identical question pairs on SLAKE (RQ3, reduced; `table_rq3_pairs_week6.csv`)
+Rule: same normalised question and modality, different image, opposite gold answer. 335 pairs from 150 items in 28 question groups. "Pairwise correct" means both items of the pair are right. CI: bootstrap over the 28 question groups (wide).
+
+| Cell | MG pairwise correct (95% CI) | G3 pairwise correct (95% CI) | MG same answer to both | G3 same answer to both |
+|---|---|---|---|---|
+| first-token, real, question first | 64.5 (36.9-81.75) | 36.1 (15.0-58.9) | 34.6 | 60.0 |
+| first-token, real, image first | 77.3 (61.4-84.0) | 39.4 (7.4-69.4) | 22.1 | 60.0 |
+| generated, paper prompt (image first) | 75.8 (62.1-83.1) | 51.9 (19.9-77.0) | 23.3 | 42.7 |
+| generated, paper prompt, question first | 69.25 (55.0-79.0) | 52.8 (31.5-69.6) | 29.0 | 44.5 |
+| first-token, black, image first (sanity) | 0.0 | 0.0 | 100 | 100 |
+
+- **MG − G3, pairwise correct (Holm over 3):**
+  - question first: +28.4 (4.0 to 45.7), Holm < 0.001;
+  - image first: +37.9 (8.0 to 66.9), Holm < 0.001;
+  - generated paper prompt: +23.9 (3.1 to 47.7), Holm < 0.001.
+- The tests are exact McNemar on pairs. Pairs share items, so these p-values are optimistic; rely on the group-bootstrap CIs.
+- **Reading:** when two SLAKE images need opposite answers to the same question, MedGemma tells them apart far more often than Gemma 3. Gemma 3 gives the same answer to both images in 60% of pairs. This is direct evidence that MedGemma uses SLAKE image content (SLAKE is seen data for MedGemma).
+
 ---
 
 ## 4. Rotation follow-up (supervisor request 2026-11-11; analysed 2026-11-20): PMC-VQA and OmniMedVQA
@@ -516,13 +569,14 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Finding | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
 |---|---|---|---|---|---|
 | MG − G3, real, question first | +4.4 (p = 0.26) | +7.6 (p = 0.004) | −2.35 (p = 0.059) | +12.0 (p < 0.001) | +1.7 (n.s.) |
-| MG gain from image first | +12.4 | +10.7 | not run | not run | +0.5 (n.s.) |
-| G3 gain from image first | +0.4 | 0.0 | not run | not run | −1.9 |
-| MG − G3, real, image first | +16.3 | +18.3 | not run | not run | +4.1 |
+| MG gain from image first | +12.4 | +10.7 | not run | not run | +0.55 (n.s.) |
+| G3 gain from image first | +0.4 | 0.0 | not run | not run | −1.7 (n.s.) |
+| MG − G3, real, image first | +16.3 | +18.3 | not run | not run | +4.0 |
 | DiD, question first, real vs black | +0.8 (n.s.) | +5.4 (n.s.) | −3.2 (Holm 0.045) | +2.75 (n.s.) | +0.6 (n.s.) |
-| DiD, image first, real vs black | +12.4 (Holm 0.026) | +23.4 (Holm 0.0009) | not run | not run | +3.5 (Holm 0.004) |
-| MG accuracy with black image | 59.0 (floor 53.0) | 52.1 (floor 50.7) | 33.0 (floor 31.9) | 57.5 (chance ~27.5) | 23.2 (chance 20) |
-| Abstain on black: MG / G3 | 11.6 / 46.2% | pending | 6.3 / 29.75% | 34.5 / 66.75% | pending (week 6) |
+| DiD, image first, real vs black | +12.4 (Holm 0.026) | +23.4 (Holm 0.0009) | not run | not run | +3.3 (Holm 0.008) |
+| MG accuracy with black image | 59.0 (floor 53.0) | 52.1 (floor 50.7) | 33.0 (floor 31.9) | 57.5 (chance ~27.5) | 23.25 (chance 20) |
+| Abstain on black: MG / G3 | 11.6 / 46.2% | MG 8.2% (question first), 0.0% (image first); G3 pending | 6.3 / 29.75% | 34.5 / 66.75% | pending (week 6) |
+| Image pairs told apart (RQ3): MG / G3 | 5 pairs only | 64.5 / 36.1 (question first) | n/a | n/a | n/a |
 | Circular accuracy MG / G3 (plain) | n/a | n/a | 15.6 / 17.5 (40.8 / 43.1) | 58.1 / 48.4 (74.9 / 64.1) | pending |
 | NOTA replaces gold: MG / G3 | n/a | n/a | 1.6 / 3.4 | 30.4 / 18.7 | pending |
 | In MG training data? | yes (446/451 test images in train) | yes (72/96 test images in train) | possible (88 items overlap train) | unknown | no |
@@ -540,18 +594,51 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 
 | Item | Where | Affects |
 |---|---|---|
-| SLAKE abstain cells (real / black / mismatch) | `slake_rq345_week6`, `RUN_GEN = False` | sections 3, 5 (abstention row) |
-| RQ4 paired abstention test, RQ5 invented findings, RQ3 SLAKE pairs | `slake_rq345_week6` | new results section |
-| MedXpertQA week-4 design (35 cells + 3 generated) | `medxpertqa_matrix_week6` | section 5: circular, NOTA, abstention, rotation, item groups |
-| MedXpertQA 24 six-image items | re-run `medxpertqa_repro_week5` | image cells become n = 2,000 |
-| MedXpertQA reasoning, 1,802 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |
+| SLAKE abstain cells, Gemma 3 | `slake_rq345_week6` (running) | sections 3.7, 5 (abstention row) |
+| RQ4 paired abstention test, RQ5 invented findings (explanation cells) | `slake_rq345_week6`, `RUN_GEN = True` | new results section; example figures |
+| Re-run `slake_matrix_week6` analysis with `RUN_MODELS = False` | after rq345 | fills `table_abstention_week6.csv` (now empty) |
+| MedXpertQA week-4 design (35 cells + 3 generated) | `medxpertqa_matrix_week6` (smoke test only so far) | section 5: circular, NOTA, abstention, rotation, item groups |
+| MedXpertQA reasoning, 1,402 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |
 | Image first on PMC-VQA and OmniMedVQA | optional E_imgfirst (supervisor approval) | claim 4 across all datasets |
 
+## 6b. Figures (built 2026-11-20 from the runs folder; `figures/`)
+Each figure script writes a `*_data.csv` next to the figure with every plotted number.
+
+| File | Content | Script |
+|---|---|---|
+| `fig_design` | Audit design flowchart (synthetic phantom thumbnails, no dataset images) | `make_design.py` |
+| `fig_did` | Forest plot: MG − G3 difference in image dependence, all datasets, both layouts, Holm p | `make_figures.py` |
+| `fig_layout` | Accuracy, question first vs image first, real and black, both models (VQA-RAD, SLAKE, MedXpertQA) | `make_figures.py` |
+| `fig_groups` | Item groups (real vs black, same prompt), all five datasets, both models, with an independence reference | `make_figures.py` |
+| `fig_noevidence` | (a) abstention on a black image when offered; (b) confidence of the forced answer, real vs black | `make_figures.py` |
+| `fig_examples` | Three example cards with exact quotes (questions and images to be added from SLAKE test.json) | `make_examples.py` |
+
+**Item groups, real vs black image, same prompt** (new uniform definition across all datasets; replaces the week-4 MG-only real vs text-only + black groups for the figure):
+
+| Layout | Dataset | Model | Right only with image | Right even without | Right only without | Wrong in both | Independence reference |
+|---|---|---|---|---|---|---|---|
+| question first | VQA-RAD | MG / G3 | 23.5 / 20.7 | 45.4 / 43.8 | 13.5 / 11.6 | 17.5 / 23.9 | 40.6 / 35.7 |
+| question first | SLAKE | MG / G3 | 38.0 / 37.5 | 37.2 / 30.1 | 14.9 / 19.7 | 9.9 / 12.7 | 39.2 / 33.7 |
+| question first | PMC-VQA | MG / G3 | 11.45 / 19.85 | 29.3 / 23.25 | 3.65 / 8.85 | 55.6 / 48.05 | 13.4 / 13.8 |
+| question first | OmniMedVQA | MG / G3 | 21.0 / 25.0 | 51.25 / 35.25 | 6.25 / 13.0 | 21.5 / 26.75 | 41.5 / 29.1 |
+| question first | MedXpertQA | MG / G3 | 2.15 / 4.55 | 21.2 / 17.05 | 2.05 / 5.05 | 74.6 / 73.35 | 5.4 / 4.8 |
+| image first | VQA-RAD | MG / G3 | 27.5 / 19.9 | 53.8 / 45.0 | 5.2 / 10.0 | 13.5 / 25.1 | 47.9 / 35.7 |
+| image first | SLAKE | MG / G3 | **45.35** / 18.3 | 40.6 / 49.3 | 8.7 / 5.1 | 5.35 / 27.3 | 42.35 / 36.75 |
+| image first | MedXpertQA | MG / G3 | 7.2 / 5.9 | 16.7 / 14.0 | 5.15 / 7.15 | 70.95 / 72.95 | 5.2 / 4.2 |
+
+"Independence reference" = acc(real) × acc(black): the share expected in "right even without" if the two answers were unrelated. On PMC-VQA and OmniMedVQA with the question first, Gemma 3 has *more* items right only with the image than MedGemma does.
+
 ## 7. Provenance notes for the paper
+- **Cross-check of the runs folder (2026-11-20):**
+  - Every per-cell accuracy in the result tables was recomputed from the raw `examples.jsonl` records: VQA-RAD 56 cells, PMC-VQA/Omni 160, SLAKE week 5 20, SLAKE week 6 50, MedXpertQA 22. **0 mismatches.**
+  - No duplicate rows and no unreadable lines in any `examples.jsonl` or `generated.jsonl`. One protocol hash per week-5/6 run.
+  - Model checkpoints are identical in every run (MG 290cda5e, G3 093f9f38).
+  - `mcvqa_audit_v2/examples.jsonl.bak` and `.dup_bak` are the pre-deduplication copies: 35,999 duplicate rows and 2 truncated lines in `.bak`. They are archives; analysis must read only `examples.jsonl`.
+  - SLAKE token F1: the per-row `f1` stored in `generated.jsonl` gives 72.3 (MG) / 43.4 (G3). The table values (72.6 / 43.8) are recomputed in the analysis from the stored answer text, as the protocol states. Report the table values.
 - **Library versions:**
   - multiple-choice week-4 run: transformers 5.20.2 and 5.21.0 across sessions;
-  - week 5: 5.22.2;
-  - week-6 SLAKE: 5.23.0.
+  - week 5: 5.22.2, except the MedXpertQA session of 2026-11-13 (24 six-image items and later reasoning chunks): 5.23.0;
+  - week-6 SLAKE matrix and rq345: 5.23.0.
 - **Dataset revisions:** not recorded in the week-4 v2 runs; pinned from week 5 (SLAKE a9083ce6, MedXpertQA 7e7c465a).
 - **Unresolved:** whether one CPU session in the week-4 multiple-choice run wrote scored rows.
 - **Week-4 analysis changes:** Holm families revised after the results were seen (v2 → v2fix). The original values are kept in the v2fix tables.
