@@ -24,7 +24,7 @@ def shuffle(im, k=4):
 THUMBS = [("real", real), ("black", np.zeros((N, N))), ("white", np.ones((N, N))), ("noise", rng.random((N, N))),
           ("blur", gaussian_filter(real, 6)), ("patch\nshuffle", shuffle(real)), ("mirror", real[:, ::-1]), ("wrong\nimage ×3", other), ("no\nimage", None)]
 
-fig = plt.figure(figsize=(S.TEXT_W, 2.75)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 46); ax.axis("off")
+fig = plt.figure(figsize=(S.TEXT_W, 2.75), layout="none"); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 46); ax.axis("off")
 
 def box(x, y, w, h, fc="#f6f5f2", ec="#d6d5d0", lw=0.6, r=1.2):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw))
@@ -80,7 +80,7 @@ head(72.8, 41.5, "3  Two models")
 for k, (name, sub, col) in enumerate([("MedGemma 4B", "medical", S.MG), ("Gemma 3 4B", "general base", S.G3)]):
     y0 = 27 - k * 11
     box(72.6, y0, 12.6, 9, fc="white", ec=col, lw=1.2)
-    ax.text(78.9, y0 + 5.6, name, fontsize=6.4, fontweight="bold", color=S.INK, ha="center", va="center")
+    ax.text(78.9, y0 + 5.6, name, fontsize=5.9, fontweight="bold", color=S.INK, ha="center", va="center")
     ax.text(78.9, y0 + 2.6, sub, fontsize=5.6, color=S.INK2, ha="center", va="center")
 ax.text(78.9, 13.2, "same architecture,\ngreedy decoding", fontsize=5.4, color=S.INK2, ha="center", va="top", linespacing=1.0)
 arrow(85.4, 25, 87.0, 25)

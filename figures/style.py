@@ -18,23 +18,37 @@ GROUP_COLORS = {"right only with image": "#1c5cab", "right even without image": 
 
 TEXT_W = 6.0           # inches, MIDL text width
 
+LM_DIR = "/usr/share/texmf/fonts/opentype/public/lm"
+
 def use():
-    fams = {f.name for f in font_manager.fontManager.ttflist}
-    family = "Inter" if "Inter" in fams else "DejaVu Sans"
+    """Latin Modern Roman = the paper's body font (Computer Modern, MIDL/jmlr class), so figure text matches the text.
+    Figures are drawn at their printed size (6.0 in = MIDL text width): include them with width=\\linewidth, no scaling."""
+    import glob, os
+    # use the 8-pt optical size of Latin Modern Roman (the figure text is 7-8.5 pt); give it its own family name so
+    # matplotlib does not mix in the 12- or 17-pt display cuts that share the family name "Latin Modern Roman"
+    for f in glob.glob(os.path.join(LM_DIR, "lmroman8-*.otf")): font_manager.fontManager.addfont(f)
+    import dataclasses
+    fm = font_manager.fontManager
+    fm.ttflist = [dataclasses.replace(e, name="LM Roman 8") if os.path.basename(e.fname).startswith("lmroman8-") else e
+                  for e in fm.ttflist if not (e.name == "Latin Modern Roman" and not os.path.basename(e.fname).startswith("lmroman8-"))]
+    fm._findfont_cached.cache_clear() if hasattr(fm, "_findfont_cached") else None
     mpl.rcParams.update({
-        "font.family": family, "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+        "font.family": ["LM Roman 8", "DejaVu Sans"], "mathtext.fontset": "cm",
+        "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
+        "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
         "axes.edgecolor": MUTED, "axes.linewidth": 0.6, "axes.labelcolor": INK2, "text.color": INK,
         "xtick.color": INK2, "ytick.color": INK2, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
         "xtick.major.size": 2.5, "ytick.major.size": 2.5,
         "axes.spines.top": False, "axes.spines.right": False,
         "axes.grid": False, "grid.color": GRID, "grid.linewidth": 0.5,
-        "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+        "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": None,
+        "figure.constrained_layout.use": True, "figure.constrained_layout.h_pad": 0.02, "figure.constrained_layout.w_pad": 0.02,
         "pdf.fonttype": 42, "ps.fonttype": 42, "legend.frameon": False,
     })
 
 def save(fig, out_dir, name):
     import os
+    w, h = fig.get_size_inches(); assert abs(w - TEXT_W) < 1e-6, f"{name}: width {w} is not the text width"
     os.makedirs(out_dir, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(out_dir, f"{name}.{ext}"))

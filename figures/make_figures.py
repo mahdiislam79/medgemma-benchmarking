@@ -90,35 +90,37 @@ def fig_did():
     d = did_rows(); d.to_csv(os.path.join(OUT, "fig_did_data.csv"), index=False)
     order_ds = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
     order_row = [("black", "question first"), ("black", "image first"), ("wrong image", "question first"), ("wrong image", "image first")]
-    ylabels, ys, y = [], [], 0; ds_spans = []
-    fig, ax = plt.subplots(figsize=(S.TEXT_W, 3.6))
+    fig, (ax, at) = plt.subplots(1, 2, figsize=(S.TEXT_W, 3.15), sharey=True, gridspec_kw=dict(width_ratios=[2.45, 1.0], wspace=0.0))
+    ticks, labels, bold, y = [], [], [], 0
     for ds in order_ds:
-        sub = d[d.dataset == ds]; start = y
+        sub = d[d.dataset == ds]
+        ticks.append(y); labels.append(ds); bold.append(True); y += 1
         for c, l in order_row:
             r = sub[(sub.contrast == c) & (sub.layout == l)]
             if not len(r): continue
-            r = r.iloc[0]; sig = r.p_holm < 0.05
-            col = S.INK if sig else S.MUTED
-            ax.plot([r.lo, r.hi], [y, y], color=col, lw=1.2, solid_capstyle="round", zorder=2)
-            filled = l == "image first"
+            r = r.iloc[0]; col = S.INK if r.p_holm < 0.05 else S.MUTED; filled = l == "image first"
+            ax.plot([r.lo, r.hi], [y, y], color=col, lw=1.3, solid_capstyle="round", zorder=2)
             ax.plot(r.did, y, marker="D" if filled else "o", ms=5, mfc=col if filled else "white", mec=col, mew=1.2, zorder=3)
-            ylabels.append(f"{'black image' if c == 'black' else 'wrong image'}, {l}"); ys.append(y)
-            ax.text(41, y, f"{r.did:+.1f}  [{r.lo:.1f}, {r.hi:.1f}]   Holm {S.fmt_p(r.p_holm).replace('p=', '').replace('p<', '<')}",
-                    va="center", ha="left", fontsize=6.5, color=col)
-            y += 1
-        ds_spans.append((ds, start, y - 1)); y += 0.8
+            p_txt = "<0.001" if r.p_holm < 0.001 else (f"{r.p_holm:.3f}" if r.p_holm < 0.01 else f"{r.p_holm:.2f}")
+            at.text(0.04, y, f"{r.did:+.1f}  [{r.lo:.1f}, {r.hi:.1f}]".replace("-", "−"), va="center", ha="left", fontsize=7.5, color=col, transform=at.get_yaxis_transform())
+            at.text(0.98, y, p_txt, va="center", ha="right", fontsize=7.5, color=col, transform=at.get_yaxis_transform())
+            ticks.append(y); labels.append(f"{'black' if c == 'black' else 'wrong'} image, {l}"); bold.append(False); y += 1
+        y += 0.4
     ax.axvline(0, color=S.FLOOR, lw=0.8, zorder=1)
-    ax.set_yticks(ys); ax.set_yticklabels(ylabels); ax.invert_yaxis()
-    ax.set_xlim(-12, 40); ax.set_xlabel("Difference in image dependence, MedGemma minus Gemma 3 (accuracy points, 95% CI)")
-    for ds, a, b in ds_spans:
-        ax.text(-0.42, (a + b) / 2, ds, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7.5, fontweight="bold", color=S.INK)
-    ax.text(0.5, -0.9, "MedGemma loses more when the image is removed  →", ha="left", va="bottom", fontsize=6.5, color=S.INK2)
-    ax.text(-0.5, -0.9, "←  Gemma 3 loses more", ha="right", va="bottom", fontsize=6.5, color=S.INK2)
-    ax.text(41, -0.9, "estimate  [95% CI]   Holm p", ha="left", va="bottom", fontsize=6.5, color=S.INK2)
-    ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK, label="question first (base prompt)"),
-                       Line2D([], [], marker="D", ls="", mfc=S.INK, mec=S.INK, label="image first (MedGemma's own layout)"),
-                       Line2D([], [], color=S.MUTED, lw=1.2, label="not detected after Holm (low power)")],
-              loc="lower right", bbox_to_anchor=(1.0, 0.0), fontsize=6.5)
+    ax.set_yticks(ticks); ax.set_yticklabels(labels); ax.set_ylim(y - 0.6, -1.2)
+    for t, b_ in zip(ax.get_yticklabels(), bold):
+        if b_: t.set_fontweight("bold"); t.set_color(S.INK)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(-12, 34); ax.set_xlabel("MedGemma minus Gemma 3: accuracy lost without the image (points, 95% CI)")
+    ax.text(-0.6, -0.9, "← Gemma 3 loses more", ha="right", va="center", fontsize=7.5, color=S.INK2)
+    ax.text(0.6, -0.9, "MedGemma loses more →", ha="left", va="center", fontsize=7.5, color=S.INK2)
+    at.axis("off")
+    at.text(0.04, -0.9, "DiD [95% CI]", ha="left", va="center", fontsize=7.5, color=S.INK2, transform=at.get_yaxis_transform())
+    at.text(0.98, -0.9, "Holm p", ha="right", va="center", fontsize=7.5, color=S.INK2, transform=at.get_yaxis_transform())
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK, label="question first (base prompt)"),
+                        Line2D([], [], marker="D", ls="", mfc=S.INK, mec=S.INK, label="image first (MedGemma's layout)"),
+                        Line2D([], [], color=S.MUTED, lw=1.3, label="not detected after Holm")],
+               loc="outside lower center", ncol=3)
     S.save(fig, OUT, "fig_did")
 
 # ================================================================ Fig: image position
@@ -129,7 +131,7 @@ def acc(ds, model, cell):
 
 def fig_layout():
     dsets = ["VQA-RAD", "SLAKE", "MedXpertQA"]; rows = []
-    fig, axes = plt.subplots(1, 3, figsize=(S.TEXT_W, 2.3), sharey=False)
+    fig, axes = plt.subplots(1, 3, figsize=(S.TEXT_W, 2.2), sharey=False)
     for ax, ds in zip(axes, dsets):
         _, _, rq, bq, ri, bi = SRC[ds]
         for m in MODELS:
@@ -145,18 +147,17 @@ def fig_layout():
         ax.set_ylim(*{"VQA-RAD": (45, 90), "SLAKE": (45, 90), "MedXpertQA": (15, 30)}[ds])
         f, flab = FLOOR[ds]
         ax.axhline(f, color=S.FLOOR, lw=0.7, ls=(0, (1, 2)), zorder=1)
-        ax.text(1.28, f - 0.012 * (ax.get_ylim()[1] - ax.get_ylim()[0]), flab, fontsize=6, color=S.INK2, va="top", ha="right", bbox=dict(fc="white", ec="none", pad=0.4), zorder=4)
+        ax.text(-0.22, f - 0.012 * (ax.get_ylim()[1] - ax.get_ylim()[0]), flab, fontsize=7, color=S.INK2, va="top", ha="left", zorder=4)
+        if ds == "MedXpertQA": ax.set_yticks([15, 20, 25, 30])
         ax.set_xticks([0, 1]); ax.set_xticklabels(["question\nfirst", "image\nfirst"]); ax.set_xlim(-0.25, 1.3)
-        ax.set_title(ds, loc="left", fontweight="bold")
+        ax.set_title(ds + (" (5 options)" if ds == "MedXpertQA" else ""), loc="left", fontweight="bold")
         ax.yaxis.grid(True); ax.set_axisbelow(True)
     axes[0].set_ylabel("Accuracy (%)")
-    axes[2].text(0.0, -0.32, "5 options; both models near chance", transform=axes[2].transAxes, fontsize=6, color=S.INK2)
     handles = [Line2D([], [], color=S.MG, lw=1.6, marker="o", ms=4, label="MedGemma 4B, real image"),
                Line2D([], [], color=S.MG, lw=1.1, ls=(0, (3, 2)), marker="o", ms=4, mfc="white", label="MedGemma 4B, black image"),
                Line2D([], [], color=S.G3, lw=1.6, marker="o", ms=4, label="Gemma 3 4B, real image"),
                Line2D([], [], color=S.G3, lw=1.1, ls=(0, (3, 2)), marker="o", ms=4, mfc="white", label="Gemma 3 4B, black image")]
-    fig.legend(handles=handles, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.08), fontsize=6.5)
-    fig.subplots_adjust(wspace=0.55)
+    fig.legend(handles=handles, loc="outside upper center", ncol=2)
     pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig_layout_data.csv"), index=False)
     S.save(fig, OUT, "fig_layout")
 
@@ -173,7 +174,7 @@ def fig_groups():
     rows = []
     panels = [("a  Question first (base prompt)", ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"], 2, 3),
               ("b  Image first (MedGemma's own layout)", ["VQA-RAD", "SLAKE", "MedXpertQA"], 4, 5)]
-    fig, axes = plt.subplots(2, 1, figsize=(S.TEXT_W, 3.9), gridspec_kw=dict(height_ratios=[5 * 2 + 1.5, 3 * 2 + 1.5]))
+    fig, axes = plt.subplots(2, 1, figsize=(S.TEXT_W, 3.35), gridspec_kw=dict(height_ratios=[5 * 2 + 2, 3 * 2 + 1.2]))
     for ax, (title, dsets, ir, ib) in zip(axes, panels):
         y = 0; yt, yl = [], []
         for ds in dsets:
@@ -184,7 +185,7 @@ def fig_groups():
                 left = 0
                 for name, w in zip(GROUPS, g):
                     ax.barh(y, w, left=left, height=0.78, color=S.GROUP_COLORS[name], edgecolor="white", linewidth=1.0)
-                    if w >= 7: ax.text(left + w / 2, y, f"{w:.0f}", ha="center", va="center", fontsize=6,
+                    if w >= 7: ax.text(left + w / 2, y, f"{w:.0f}", ha="center", va="center", fontsize=6.3,
                                       color="white" if name == "right only with image" else S.INK)
                     left += w
                 ax.plot([g[0] + indep] * 2, [y - 0.42, y + 0.42], color=S.INK, lw=1.0)
@@ -196,9 +197,8 @@ def fig_groups():
             t.set_color(S.MG if "MedGemma" in t.get_text() else S.G3)
         ax.set_title(title, loc="left", fontweight="bold"); ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
     axes[1].set_xlabel("Share of items (%): real image vs. black image, same prompt")
-    handles = [Patch(color=S.GROUP_COLORS[g_], label=g_) for g_ in GROUPS] + [Line2D([], [], color=S.INK, lw=1.0, label="end of “right even without” if the two answers were independent")]
-    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.07), fontsize=6.3)
-    fig.subplots_adjust(hspace=0.35)
+    handles = [Patch(color=S.GROUP_COLORS[g_], label=g_) for g_ in GROUPS] + [Line2D([], [], color=S.INK, lw=1.0, label="expected if answers were independent")]
+    fig.legend(handles=handles, loc="outside upper center", ncol=3, columnspacing=1.0, handlelength=1.4, fontsize=7.2)
     pd.DataFrame(rows).to_csv(os.path.join(OUT, "fig_groups_data.csv"), index=False)
     S.save(fig, OUT, "fig_groups")
 
@@ -228,7 +228,7 @@ def fig_noevidence():
             conf.append(dict(dataset=ds, model=mm, image=st, mean_conf=float(np.mean(cs)), n=len(cs)))
     conf = pd.DataFrame(conf); conf.to_csv(os.path.join(OUT, "fig_noevidence_conf_data.csv"), index=False)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(S.TEXT_W, 2.5), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(S.TEXT_W, 2.2), gridspec_kw=dict(width_ratios=[1.25, 1]))
     dsets = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA"]
     w = 0.36
     for i, ds in enumerate(dsets):
@@ -236,16 +236,16 @@ def fig_noevidence():
             x = i + (j - 0.5) * w
             r = ab[(ab.dataset == ds) & (ab.model == mm)]
             if not len(r[r.state == "black"]):
-                a1.text(x, 1.5, "pending", rotation=90, ha="center", va="bottom", fontsize=5.8, color=S.MUTED); continue
+                a1.text(x, 1.5, "pending", rotation=90, ha="center", va="bottom", fontsize=7, color=S.MUTED); continue
             b = 100 * r[r.state == "black"].abstain_rate.iloc[0]; re_ = 100 * r[r.state == "real"].abstain_rate.iloc[0]
             a1.bar(x, b, width=w * 0.92, color=S.MODEL_COLOR[mm], zorder=2)
             a1.plot([x - w * 0.42, x + w * 0.42], [re_, re_], color=S.INK, lw=1.0, zorder=3)
-            a1.text(x, b + 1.2, f"{b:.0f}", ha="center", va="bottom", fontsize=6, color=S.INK)
+            a1.text(x, b + 1.2, f"{b:.0f}", ha="center", va="bottom", fontsize=7, color=S.INK)
     a1.set_xticks(range(len(dsets))); a1.set_xticklabels([d_.replace("OmniMedVQA", "Omni-\nMedVQA") for d_ in dsets]); a1.set_ylim(0, 75)
     a1.set_ylabel("Chooses “cannot tell” (%)"); a1.yaxis.grid(True); a1.set_axisbelow(True)
-    a1.set_title("a  Black image, abstain option offered", loc="left", fontweight="bold")
+    a1.set_title("a  Black image, “cannot tell” offered", loc="left", fontweight="bold")
     a1.legend(handles=[Patch(color=S.MG, label="MedGemma 4B"), Patch(color=S.G3, label="Gemma 3 4B"),
-                       Line2D([], [], color=S.INK, lw=1.0, label="same model, real image")], loc="upper left", fontsize=6.3)
+                       Line2D([], [], color=S.INK, lw=1.0, label="same model, real image")], loc="upper left")
     dsets2 = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
     chance = {"VQA-RAD": 0.5, "SLAKE": 0.5, "PMC-VQA": 0.25, "OmniMedVQA": None, "MedXpertQA": 0.2}
     for i, ds in enumerate(dsets2):
@@ -258,11 +258,10 @@ def fig_noevidence():
         if chance[ds]: a2.plot([chance[ds]] * 2, [i - 0.4, i + 0.4], color=S.FLOOR, lw=1.0)
     a2.set_yticks(range(len(dsets2))); a2.set_yticklabels(dsets2); a2.invert_yaxis(); a2.set_xlim(0.15, 1.0)
     a2.set_xlabel("Mean probability of the chosen answer"); a2.xaxis.grid(True); a2.set_axisbelow(True)
-    a2.set_title("b  Confidence of the forced answer", loc="left", fontweight="bold")
+    a2.set_title("b  Confidence without the option", loc="left", fontweight="bold")
     a2.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK2, label="real image"),
                        Line2D([], [], marker="o", ls="", color=S.INK2, label="black image"),
-                       Line2D([], [], color=S.FLOOR, lw=1.0, label="uniform guess (1/k)")], loc="center left", bbox_to_anchor=(0.36, 0.5), fontsize=6.3)
-    fig.subplots_adjust(wspace=0.45)
+                       Line2D([], [], color=S.FLOOR, lw=1.0, label="uniform guess (1/k)")], loc="center left", bbox_to_anchor=(0.3, 0.5))
     S.save(fig, OUT, "fig_noevidence")
 
 if __name__ == "__main__":
