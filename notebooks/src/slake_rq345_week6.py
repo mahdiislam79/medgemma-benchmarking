@@ -22,7 +22,7 @@
 # %%
 import os, sys, json, re, gc, time, importlib, hashlib
 from getpass import getpass
-DRIVE_FOLDER = "MedGemma/Week5"          # same folder as slake_repro_week5 (its records are read from runs/slake_repro_week5)
+DRIVE_FOLDER = "MedGemma/Week4"          # same folder as slake_repro_week5 and slake_matrix_week6 (its records are read from runs/slake_repro_week5)
 try:
     from google.colab import drive
     drive.mount("/content/drive"); BASE_DIR = "/content/drive/MyDrive/" + DRIVE_FOLDER
