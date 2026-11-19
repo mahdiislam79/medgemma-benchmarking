@@ -92,7 +92,11 @@ by_id = {it["item_id"]: it for it in items}; c = pd.DataFrame(items)
 repro_manifest = os.path.join(BASE_DIR, "manifests", REPRO_RUN + "_manifest.csv")
 if os.path.exists(repro_manifest):
     mc = manifest_check(repro_manifest, items); print({k: mc[k] for k in ("same_item_ids", "n_gold_differs", "n_rebuilt")})
-    assert mc["same_item_ids"] and mc["n_gold_differs"] == 0, "not the same items as slake_repro_week5: stop"
+    gd = mc.get("gold_differs_examples", [])
+    known_none = all(str(by_id[i][mc["gold_column"]]).strip().lower() == "none" for i in gd)
+    assert mc["same_item_ids"] and len(gd) == mc["n_gold_differs"] and known_none, \
+        f"not the same items as slake_repro_week5: stop {gd}"
+    print(f"OK: same items; {mc['n_gold_differs']} gold differences are all the known 'None' read-back artefact")
     MAN_SHA = hashlib.sha256(open(repro_manifest, "rb").read()).hexdigest()
 else:
     MAN_SHA = None; print("WARNING: run slake_repro_week5 first (its manifest is the reference)")
