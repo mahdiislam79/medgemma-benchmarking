@@ -50,3 +50,10 @@ One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fi
 - v2 runs complete: `vqarad_audit_v2` (251 items x 28 cells x 2 models = 14,056) and `mcvqa_audit_v2` (2,400 items x 41 cells x 2 models = 196,440 + 360 inapplicable).
 - MC-VQA `examples.jsonl` repaired: 2 corrupt lines dropped (`.bak`), 35,999 duplicate stage-C rows removed, first row per key kept (`.dup_bak`).
 - Fixes: `RUN_DIR` defined early; zips read with `hf_hub_download` + `zipfile` (RemoteZip failed on HF CDN 503); transformers 5.x uses `dtype=`.
+
+## 2026-11-20
+- `notebooks/mcvqa_imgfirst_week6.ipynb` (new): image-first block for PMC-VQA + OmniMedVQA in a NEW run folder `runs/mcvqa_imgfirst_week6/`
+  (E1 real/black/mismatch x3 image first; E2 "cannot tell" offered, image first; C4 "none of the above" at a random position; generated check).
+  Reads `runs/mcvqa_audit_v2/` only; stops if a planned cell already exists there; checks partners and prompt text against the recorded rows.
+- `helpers/mc_utils.py`: new option mode `nota_gold_pos` and optional stages `E_imgfirst_week6`, `C_nota_pos_week6` (week-4 cells, prompts and prompt hash unchanged).
+- Paper figures restyled (Latin Modern, 6.0 in print width); results log updated after the runs-folder cross-check.

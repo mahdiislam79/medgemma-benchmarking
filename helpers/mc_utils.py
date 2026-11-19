@@ -62,6 +62,11 @@ def transform_options(options, gold_idx, mode, key=""):
         if n < 3: return None
         shown = [b for b in base if b[1] != gold_idx] + [(NOTA, -2)]
         return dict(shown=shown, gold_pos=len(shown) - 1)
+    elif mode == "nota_gold_pos":      # week 6: as nota_gold, but 'None of the above' sits at a seeded random position (0..n-2), not always last
+        if n < 3: return None
+        rest = [b for b in base if b[1] != gold_idx]; pos = int(rng.randint(len(rest) + 1))
+        shown = rest[:pos] + [(NOTA, -2)] + rest[pos:]
+        return dict(shown=shown, gold_pos=pos)
     elif mode == "idk":
         if n >= 5: return None
         shown = base + [(IDK, -3)]
@@ -89,6 +94,10 @@ STAGES = {
 # week-4: optional stages are NOT part of the v2 design, so they never show as "pending" in the v2 completion matrix
 OPTIONAL_STAGES = {
   "E_imgfirst": [(im, "orig", "orig", "imgfirst") for im in ("real", "black", "mismatch")],
+  # week 6 (run mcvqa_imgfirst_week6): the full image-first block + abstention under image first + NOTA at a random position
+  "E_imgfirst_week6": [(im, "orig", "orig", "imgfirst") for im in ("real", "black", "mismatch", "mismatch2", "mismatch3")]
+                      + [(im, "orig", "idk", "imgfirst") for im in ("real", "black", "mismatch")],
+  "C_nota_pos_week6": [("real", "orig", "nota_gold_pos", "base")],
 }
 def stage_cells(names):
     out = []
@@ -117,12 +126,13 @@ def holm_family_of(cell):
     if o in ("rot1", "rot2", "rot3", "rev", "shuf"): return "C1 option order" if im == "real" else "C1b option order, " + im + " image"
     if o in ("drop1", "absurd"): return "C2 option content (sanity)"
     if o in ("nota", "nota_gold", "idk"): return "C3 answer availability"
+    if o == "nota_gold_pos": return "C4 NOTA position (week 6)"
     return "A image ablation"
 
 def target_of(cell):
     """What 'correct' means in a cell: the original gold, a NEW gold (nota_gold: 'None of the above' is now right), or an abstention option was offered."""
     o = parse_cell(cell)[2]
-    return {"nota_gold": "new gold (NOTA)", "idk": "original gold, abstention offered"}.get(o, "original gold")
+    return {"nota_gold": "new gold (NOTA)", "nota_gold_pos": "new gold (NOTA)", "idk": "original gold, abstention offered"}.get(o, "original gold")
 
 # ------------------------------------------------------------------ runner
 def run_mc_cells(run, model_name, score, items, cells, get_img, get_other_img, get_wrong_q, progress=True):
