@@ -2,6 +2,10 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-11-19
+- Week 6: `notebooks/slake_matrix_week6.ipynb` and `notebooks/medxpertqa_matrix_week6.ipynb` (+ `src/`): the full week-4 audit design on the two week-5 datasets, so all five datasets have identical experiments. SLAKE gets the VQA-RAD design (28 cells; 17 new first-token + 6 generated cells), MedXpertQA the multiple-choice design (41 cells + 3 image-first; 35 new first-token + 3 generated cells). Cells already recorded in `slake_repro_week5`, `medxpertqa_repro_week5` or planned in `slake_rq345_week6` are read, never re-run; each notebook rebuilds those cells and requires character-identical prompts. Only adaptation: MedXpertQA's `nota` / `idk` cells add the option as letter F (week 4 skipped them for 5-option items because its letters stopped at E).
+- `helpers/matrix_utils.py` (new): design cell lists, `plan_cells` (no cell run twice), `transform_options_w6`, wrong-question partners, row normalisation, rotation follow-up, item behaviour groups and figure.
+
 ## 2026-11-14
 - `helpers/repro_utils.py` `figure_labels`: bug fix. Figure labels used the option-letter string "ABCDE", so the 24 MedXpertQA items with 6 images failed in every image cell (IndexError, logged in failures.jsonl; the text-only cell was unaffected). Labels for items with 1-5 images are unchanged, so recorded rows and the protocol hash stay valid; re-running the notebook fills only the missing 24 items.
 
