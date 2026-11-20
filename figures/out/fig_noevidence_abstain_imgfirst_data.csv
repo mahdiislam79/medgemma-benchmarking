@@ -1,0 +1,7 @@
+dataset,model,black_image_first_abstain_pct
+OmniMedVQA,gemma-3-4b-it,29.25
+PMC-VQA,gemma-3-4b-it,8.5
+OmniMedVQA,medgemma-4b-it,40.25
+PMC-VQA,medgemma-4b-it,13.200000000000001
+SLAKE,medgemma-4b-it,0.0
+SLAKE,gemma-3-4b-it,0.0

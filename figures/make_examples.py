@@ -21,7 +21,7 @@ for line in open(os.path.join(RUNS, "slake_repro_week5", "generated.jsonl")):
     r = json.loads(line); gen[(r["model"], r["item_id"], r["cell"])] = r
 meta = json.load(open(os.path.join(EX, "examples.json")))
 
-W = S.TEXT_W; CARD_H = 1.28; GAP = 0.06; H = 3 * CARD_H + 2 * GAP
+W = S.TEXT_W; CARD_H = 1.22; GAP = 0.06; H = 3 * CARD_H + 2 * GAP
 fig = plt.figure(figsize=(W, H), layout="none"); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 fig.canvas.draw(); R = fig.canvas.get_renderer()
 
@@ -55,7 +55,7 @@ def card(top, letter, iid):
     ax.text(0.28, top - 0.075, f"“{m['question']}”", fontsize=FS, style="italic", va="top")
     ax.text(W - 0.09, top - 0.075, f"{m['modality']} · gold answer: {r0['gold']} · SLAKE {iid.split('_')[1]}", fontsize=FS, va="top", ha="right", color=S.INK2)
     # images
-    s = 0.78; ix = 0.1; iy = y0 + 0.25
+    s = 0.74; ix = 0.1; iy = y0 + 0.22
     img = plt.imread(os.path.join(EX, f"{iid}.png"))
     ax.imshow(img, extent=(ix, ix + s, iy, iy + s), zorder=3, aspect="auto")
     ax.add_patch(Rectangle((ix + s + 0.07, iy), s, s, fc="black", ec="none", zorder=3))
@@ -63,7 +63,7 @@ def card(top, letter, iid):
     ax.text(ix + s * 1.5 + 0.07, iy - 0.03, "black", fontsize=FS, ha="center", va="top", color=S.INK2)
     ax.set_xlim(0, W); ax.set_ylim(0, H)
     # rows
-    x0 = 1.98; mw = W - x0 - 0.1; y = top - 0.26; rh = 0.335
+    x0 = 1.98; mw = W - x0 - 0.1; y = top - 0.26; rh = 0.325
     for model, cell, cond in ROWS:
         r = gen[(model, iid, cell)]; ok = r["correct"] if r["correct"] is not None else r["exact"]
         ax.add_patch(Rectangle((x0 - 0.08, y - rh + 0.05), 0.035, rh - 0.05, fc=S.MODEL_COLOR[model], ec="none"))
