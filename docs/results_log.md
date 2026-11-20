@@ -735,6 +735,26 @@ Image first lowers ECE for both models: PMC-VQA MedGemma 0.557 → 0.511 and Gem
 
 ---
 
+### 2.5 Layout-by-model test (added 2026-11-20 after the second paper review; `analysis/layout_interaction.py`, `docs/table_layout_interaction_week6.csv`)
+Contrast: (MG image first − MG question first) − (G3 image first − G3 question first), real image, same items. Bootstrap CI clustered by image (10,000), cluster sign-flip p (10,000), Holm over the five datasets.
+
+| Dataset | n (clusters) | MG gain | G3 gain | Layout × model (95% CI) | p | Holm p |
+|---|---|---|---|---|---|---|
+| VQA-RAD | 251 (135 images) | +12.35 | +0.4 | +11.95 (4.1, 20.0) | 0.006 | 0.025 |
+| SLAKE | 355 (48 blocks*) | +10.7 | 0.0 | +10.7 (5.9, 16.1) | <0.001 | <0.001 |
+| PMC-VQA | 2,000 (1,440 images) | +5.85 | +5.45 | +0.4 (−2.3, 3.2) | 0.80 | 1.0 |
+| OmniMedVQA | 400 (398 images) | +5.25 | +4.25 | +1.0 (−4.2, 6.3) | 0.78 | 1.0 |
+| MedXpertQA | 2,000 (items) | +0.55 | −1.7 | +2.25 (0.15, 4.4) | 0.043 | 0.13 |
+
+*SLAKE image ids are not in the run records; items are grouped into 48 blocks of consecutive question ids (each image's questions are consecutive). Re-run with the true 96 image clusters when `slake_matrix_week6` is re-analysed.
+
+- **Answer:** the MedGemma-specific layout gain is detected on VQA-RAD and SLAKE only. On PMC-VQA and OmniMedVQA it is not detected (OmniMedVQA low power); on MedXpertQA not detected after Holm.
+- **Caveat (cross-session):** PMC-VQA/OmniMedVQA question-first cells (transformers 5.20.2/5.21.0, torch 2.11) and image-first cells (5.22.1, torch 2.14.1) come from different sessions; dataset revisions of the first run unrecorded. VQA-RAD, SLAKE and MedXpertQA compare layouts within one environment. Black-image and mismatch accuracy barely change across sessions, so a text-side change is unlikely; an image-preprocessing change is not excluded. **Pending:** re-score question-first real and black cells on PMC-VQA and OmniMedVQA in the image-first environment (new run name) and compare item by item.
+- Abstain option is the last letter in both layouts; mean probability mass on allowed answers ≥ 0.997 in every cell. Instruction text, system prompt and option order identical across layouts.
+- Duplicate rows re-scored in different week-4 sessions (35,999) were bit-identical (`determinism_week4.json`).
+- PMC-VQA overlap items (88): G3 black 28.4% vs 32.3% on the others (no text-side recall); G3's advantage on them accounts for about 0.9 of its 2.35-point lead.
+- MedGemma's training data (Extended Data Table 1) include SLAKE (vision, PT, RL), VQA-RAD (RL) and PMC-OA figures (vision, PT): answer format (yes/no) and training exposure are confounded across our datasets.
+
 ## 3. Week 6 (run 2026-11-19): SLAKE gets the full week-4 VQA-RAD design (`slake_matrix_week6`)
 
 Sources: `runs/slake_matrix_week6/*_week6.csv`.
@@ -999,7 +1019,7 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Item | Where | Affects |
 |---|---|---|
 | RQ5 hand check (100 sampled outputs, two raters) | `rq5_claim_review_week6.csv` (empty) | section 3.9 |
-| Manuscript v3.4 (2026-11-20): PMC-VQA/OmniMedVQA image-first results (section 2.4) and MedXpertQA week-6 matrix (section 2.3) applied; Fig. 3 and 5 use the week-6 MedXpertQA tables (DiD Holm 0.017/0.019, gap Holm 0.013). Still open: MedXpertQA reproduction (week-5 run in progress, 598-item \tbd), rater hand check, echo-layout test | `main.tex`, `figures/make_figures.py` | done except the three open items |
+| Manuscript v3.6 (2026-11-20): v3.5 figures; second-review fixes (claims, layout-by-model test, cross-session caveat, training-exposure confound, abstention mass, overlap, limitations, Appendix H versions). Validation Studies track (14 pages; main text ends p.13). Open: same-session MC control, MedXpertQA reproduction (598-item \\tbd), rater hand check, echo layout, appendices B/C/E/F/G, bibliography checks | `main.tex` | partly done |
 | Re-run `slake_matrix_week6` analysis with `RUN_MODELS = False` | after rq345 | fills `table_abstention_week6.csv` (now empty) |
 | MedXpertQA "cannot tell" with the image first (3 cells) | not in `medxpertqa_matrix_week6`; add if wanted | abstention under both layouts on all datasets |
 | MedXpertQA reasoning, 1,402 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |
