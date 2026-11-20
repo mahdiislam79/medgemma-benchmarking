@@ -17,6 +17,12 @@ medgemma-4b-it,OmniMedVQA,real,400,0.1
 medgemma-4b-it,PMC-VQA,black,2000,0.063
 medgemma-4b-it,PMC-VQA,mismatch,2000,0.055
 medgemma-4b-it,PMC-VQA,real,2000,0.0105
+gemma-3-4b-it,MedXpertQA,black,2000,0.0815
+gemma-3-4b-it,MedXpertQA,mismatch,2000,0.1685
+gemma-3-4b-it,MedXpertQA,real,2000,0.0155
+medgemma-4b-it,MedXpertQA,black,2000,0.0565
+medgemma-4b-it,MedXpertQA,mismatch,2000,0.037
+medgemma-4b-it,MedXpertQA,real,2000,0.0065
 medgemma-4b-it,SLAKE,real,355,0.0
 medgemma-4b-it,SLAKE,black,355,0.08169014084507042
 medgemma-4b-it,SLAKE,mismatch,355,0.011267605633802818

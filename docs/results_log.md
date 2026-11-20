@@ -999,7 +999,7 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Item | Where | Affects |
 |---|---|---|
 | RQ5 hand check (100 sampled outputs, two raters) | `rq5_claim_review_week6.csv` (empty) | section 3.9 |
-| Manuscript: PMC-VQA/OmniMedVQA image-first results, revised claims 4 and 6, NOTA at a random position (section 2.4) | `main.tex`, Fig. 2/3/4/5 | abstract, results 4.2-4.5, discussion, limitations |
+| Manuscript v3.4 (2026-11-20): PMC-VQA/OmniMedVQA image-first results (section 2.4) and MedXpertQA week-6 matrix (section 2.3) applied; Fig. 3 and 5 use the week-6 MedXpertQA tables (DiD Holm 0.017/0.019, gap Holm 0.013). Still open: MedXpertQA reproduction (week-5 run in progress, 598-item \tbd), rater hand check, echo-layout test | `main.tex`, `figures/make_figures.py` | done except the three open items |
 | Re-run `slake_matrix_week6` analysis with `RUN_MODELS = False` | after rq345 | fills `table_abstention_week6.csv` (now empty) |
 | MedXpertQA "cannot tell" with the image first (3 cells) | not in `medxpertqa_matrix_week6`; add if wanted | abstention under both layouts on all datasets |
 | MedXpertQA reasoning, 1,402 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |

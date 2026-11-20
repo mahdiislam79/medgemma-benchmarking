@@ -85,18 +85,19 @@ def did_rows():
         rows.append(dict(dataset=r.dataset, layout="image first" if r.contrast.startswith("image first") else "question first",
                          contrast="black" if "black" in r.contrast else "wrong image", did=r.did_points, lo=r.ci_lo_points, hi=r.ci_hi_points,
                          p=r.p, p_holm=r.p_holm, family=r.dataset + ", 4 rows"))
-    x = pd.read_csv(P("medxpertqa_repro_week5", "table_medx_tests_week5.csv")); x = x[x.family == "F3_did"]
+    x = pd.read_csv(P("medxpertqa_matrix_week6", "table_image_dependence_did_week6.csv"))   # Holm over 9 rows
+    x = x[x.contrast.str.contains("black|mismatch")]
     for _, r in x.iterrows():
-        rows.append(dict(dataset="MedXpertQA", layout="image first" if r.contrast.startswith("imgfirst") else "question first",
-                         contrast="black" if "black" in r.contrast else "wrong image", did=r.diff_points, lo=r.ci_lo_points, hi=r.ci_hi_points,
-                         p=r.p, p_holm=r.p_holm, family="MedXpertQA, 4 rows"))
+        rows.append(dict(dataset="MedXpertQA", layout="image first" if r.contrast.startswith("image first") else "question first",
+                         contrast="black" if "black" in r.contrast else "wrong image", did=r.did_points, lo=r.ci_lo_points, hi=r.ci_hi_points,
+                         p=r.p, p_holm=r.p_holm, family="MedXpertQA, 9 rows"))
     return pd.DataFrame(rows)
 
 def fig_did():
     d = did_rows(); d.to_csv(os.path.join(OUT, "fig_did_data.csv"), index=False)
     order_ds = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
     order_row = [("black", "question first"), ("black", "image first"), ("wrong image", "question first"), ("wrong image", "image first")]
-    fig, (ax, at) = plt.subplots(1, 2, figsize=(S.TEXT_W, 3.0), sharey=True, gridspec_kw=dict(width_ratios=[2.2, 1.0], wspace=0.0))
+    fig, (ax, at) = plt.subplots(1, 2, figsize=(S.TEXT_W, 2.9), sharey=True, gridspec_kw=dict(width_ratios=[2.2, 1.0], wspace=0.0))
     ticks, labels, bold, y = [], [], [], 0
     for ds in order_ds:
         sub = d[d.dataset == ds]
@@ -224,7 +225,8 @@ def fig_noevidence():
     rows = []
     v = pd.read_csv(P("vqarad_audit_v2", "table_abstention_v2fix.csv")); v["dataset"] = "VQA-RAD"
     m = pd.read_csv(P("mcvqa_audit_v2", "table_abstention_v2fix.csv"))
-    ab = pd.concat([v, m])[["model", "dataset", "state", "n", "abstain_rate"]]
+    mx = pd.read_csv(P("medxpertqa_matrix_week6", "table_abstention_week6.csv")); mx["dataset"] = "MedXpertQA"
+    ab = pd.concat([v, m, mx])[["model", "dataset", "state", "n", "abstain_rate"]]
     sl = [json.loads(l) for l in open(P("slake_rq345_week6", "examples.jsonl"))]
     for mm in MODELS:
         for st in ("real", "black", "mismatch"):
@@ -245,9 +247,9 @@ def fig_noevidence():
             conf.append(dict(dataset=ds, model=mm, image=st, mean_conf=float(np.mean(cs)), n=len(cs)))
     conf = pd.DataFrame(conf); conf.to_csv(os.path.join(OUT, "fig_noevidence_conf_data.csv"), index=False)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(S.TEXT_W, 2.15), gridspec_kw=dict(width_ratios=[1.4, 1]))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(S.TEXT_W, 2.15), gridspec_kw=dict(width_ratios=[1.6, 1]))
     MARK = {"medgemma-4b-it": "o", "gemma-3-4b-it": "s"}
-    dsets = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA"]
+    dsets = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
     # image-first black-image abstention: SLAKE from the RQ3-5 run, PMC-VQA / OmniMedVQA from the week-6 run
     w6 = pd.read_csv(P("mcvqa_imgfirst_week6", "table_abstention_week6.csv")); IFB = {}
     for _, r in w6[w6.state == "black, image first"].iterrows(): IFB[(r.dataset, r.model)] = 100 * r.abstain_rate
@@ -267,10 +269,8 @@ def fig_noevidence():
             if (ds, mm) in IFB:
                 a1.bar(xi, IFB[(ds, mm)], width=w * 0.92, color="white", edgecolor=S.MODEL_COLOR[mm], hatch="////", linewidth=1.0, zorder=2)
                 a1.text(xi, IFB[(ds, mm)] + 1.2, f"{IFB[(ds, mm)]:.0f}", ha="center", va="bottom", fontsize=7.2, color=S.INK)
-            elif j == 0:
-                a1.text(i + 0.1, 1.5, "image first: not run", rotation=90, ha="center", va="bottom", fontsize=7, style="italic", color=S.INK2)
     print("max abstention with the real image (a):", round(real_max, 1))
-    a1.set_xticks(range(len(dsets))); a1.set_xticklabels(dsets, fontsize=7.2); a1.set_ylim(0, 88)
+    a1.set_xticks(range(len(dsets))); a1.set_xticklabels(["VQA-\nRAD", "SLAKE", "PMC-\nVQA", "Omni-\nMedVQA", "MedX-\npertQA"], fontsize=7.2); a1.set_ylim(0, 88)
     a1.set_ylabel("“Cannot tell” (%)"); a1.yaxis.grid(True); a1.set_axisbelow(True)
     a1.set_title("a  “Cannot tell” with a black image", loc="left", fontweight="bold", fontsize=8)
     dsets2 = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
@@ -283,7 +283,7 @@ def fig_noevidence():
             a2.plot(c["black"], y, marker=MARK[mm], ms=4.6, mfc=col, mec=col, ls="", zorder=3)
     a2.set_yticks(range(len(dsets2))); a2.set_yticklabels(dsets2, fontsize=7.2); a2.invert_yaxis(); a2.set_xlim(0.88, 1.0)
     a2.set_xticks([0.9, 0.95, 1.0]); a2.set_xlabel("Mean probability of the chosen answer", fontsize=7.5); a2.xaxis.grid(True); a2.set_axisbelow(True)
-    a2.set_title("b  Confidence without the option", loc="left", fontweight="bold", fontsize=8)
+    a2.set_title("b  Confidence of the answer", loc="left", fontweight="bold", fontsize=8)
     fig.legend(handles=[Patch(color=S.MG, label="MedGemma 4B"), Patch(color=S.G3, label="Gemma 3 4B"),
                         Patch(fc=S.INK2, label="(a) question first (solid)"), Patch(fc="white", ec=S.INK2, hatch="////", label="(a) image first (hatched)"),
                         Line2D([], [], marker="D", ls="", mfc="white", mec=S.INK, ms=4.6, label="(a) real image, same model"),
