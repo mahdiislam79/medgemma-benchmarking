@@ -1,0 +1,291 @@
+condition,dataset,model,acc
+real,VQA-RAD,medgemma-4b-it,68.92430278884463
+real,VQA-RAD,gemma-3-4b-it,64.5418326693227
+real,SLAKE,medgemma-4b-it,75.21126760563381
+real,SLAKE,gemma-3-4b-it,67.6056338028169
+real,PMC-VQA,medgemma-4b-it,40.75
+real,PMC-VQA,gemma-3-4b-it,43.1
+real,OmniMedVQA,medgemma-4b-it,72.25
+real,OmniMedVQA,gemma-3-4b-it,60.25
+real,MedXpertQA,medgemma-4b-it,23.35
+real,MedXpertQA,gemma-3-4b-it,21.6
+no image token,VQA-RAD,medgemma-4b-it,60.1593625498008
+no image token,VQA-RAD,gemma-3-4b-it,47.41035856573705
+no image token,SLAKE,medgemma-4b-it,53.239436619718305
+no image token,SLAKE,gemma-3-4b-it,49.57746478873239
+no image token,PMC-VQA,medgemma-4b-it,33.95
+no image token,PMC-VQA,gemma-3-4b-it,33.95
+no image token,OmniMedVQA,medgemma-4b-it,57.99999999999999
+no image token,OmniMedVQA,gemma-3-4b-it,39.5
+no image token,MedXpertQA,medgemma-4b-it,22.95
+no image token,MedXpertQA,gemma-3-4b-it,21.65
+black,VQA-RAD,medgemma-4b-it,58.964143426294825
+black,VQA-RAD,gemma-3-4b-it,55.37848605577689
+black,SLAKE,medgemma-4b-it,52.112676056338024
+black,SLAKE,gemma-3-4b-it,49.85915492957746
+black,PMC-VQA,medgemma-4b-it,32.95
+black,PMC-VQA,gemma-3-4b-it,32.1
+black,OmniMedVQA,medgemma-4b-it,57.49999999999999
+black,OmniMedVQA,gemma-3-4b-it,48.25
+black,MedXpertQA,medgemma-4b-it,23.25
+black,MedXpertQA,gemma-3-4b-it,22.1
+white,VQA-RAD,medgemma-4b-it,59.36254980079681
+white,VQA-RAD,gemma-3-4b-it,54.581673306772906
+white,SLAKE,medgemma-4b-it,47.6056338028169
+white,SLAKE,gemma-3-4b-it,44.7887323943662
+white,PMC-VQA,medgemma-4b-it,32.35
+white,PMC-VQA,gemma-3-4b-it,31.05
+white,OmniMedVQA,medgemma-4b-it,56.75
+white,OmniMedVQA,gemma-3-4b-it,46.0
+white,MedXpertQA,medgemma-4b-it,22.95
+white,MedXpertQA,gemma-3-4b-it,21.9
+noise,VQA-RAD,medgemma-4b-it,60.55776892430279
+noise,VQA-RAD,gemma-3-4b-it,53.78486055776892
+noise,SLAKE,medgemma-4b-it,56.33802816901409
+noise,SLAKE,gemma-3-4b-it,50.70422535211267
+noise,PMC-VQA,medgemma-4b-it,31.6
+noise,PMC-VQA,gemma-3-4b-it,25.5
+noise,OmniMedVQA,medgemma-4b-it,62.25000000000001
+noise,OmniMedVQA,gemma-3-4b-it,44.5
+noise,MedXpertQA,medgemma-4b-it,23.5
+noise,MedXpertQA,gemma-3-4b-it,21.349999999999998
+blur,VQA-RAD,medgemma-4b-it,59.76095617529881
+blur,VQA-RAD,gemma-3-4b-it,52.589641434262944
+blur,SLAKE,medgemma-4b-it,52.394366197183096
+blur,SLAKE,gemma-3-4b-it,55.21126760563381
+blur,PMC-VQA,medgemma-4b-it,33.900000000000006
+blur,PMC-VQA,gemma-3-4b-it,30.049999999999997
+blur,OmniMedVQA,medgemma-4b-it,65.0
+blur,OmniMedVQA,gemma-3-4b-it,48.25
+blur,MedXpertQA,medgemma-4b-it,22.900000000000002
+blur,MedXpertQA,gemma-3-4b-it,21.4
+patch shuffle,VQA-RAD,medgemma-4b-it,63.745019920318725
+patch shuffle,VQA-RAD,gemma-3-4b-it,59.76095617529881
+patch shuffle,SLAKE,medgemma-4b-it,60.281690140845065
+patch shuffle,SLAKE,gemma-3-4b-it,61.408450704225345
+patch shuffle,PMC-VQA,medgemma-4b-it,37.7
+patch shuffle,PMC-VQA,gemma-3-4b-it,42.15
+patch shuffle,OmniMedVQA,medgemma-4b-it,71.5
+patch shuffle,OmniMedVQA,gemma-3-4b-it,53.75
+patch shuffle,MedXpertQA,medgemma-4b-it,22.55
+patch shuffle,MedXpertQA,gemma-3-4b-it,21.9
+mirror,VQA-RAD,medgemma-4b-it,68.52589641434263
+mirror,VQA-RAD,gemma-3-4b-it,60.95617529880478
+mirror,SLAKE,medgemma-4b-it,73.80281690140845
+mirror,SLAKE,gemma-3-4b-it,67.88732394366197
+mirror,PMC-VQA,medgemma-4b-it,38.25
+mirror,PMC-VQA,gemma-3-4b-it,42.1
+mirror,OmniMedVQA,medgemma-4b-it,71.0
+mirror,OmniMedVQA,gemma-3-4b-it,61.25000000000001
+mirror,MedXpertQA,medgemma-4b-it,22.900000000000002
+mirror,MedXpertQA,gemma-3-4b-it,20.5
+wrong image (3 draws),VQA-RAD,medgemma-4b-it,58.03452855245684
+wrong image (3 draws),VQA-RAD,gemma-3-4b-it,54.44887118193892
+wrong image (3 draws),SLAKE,medgemma-4b-it,61.31455399061033
+wrong image (3 draws),SLAKE,gemma-3-4b-it,62.441314553990615
+wrong image (3 draws),PMC-VQA,medgemma-4b-it,33.916666666666664
+wrong image (3 draws),PMC-VQA,gemma-3-4b-it,32.1
+wrong image (3 draws),OmniMedVQA,medgemma-4b-it,54.166666666666664
+wrong image (3 draws),OmniMedVQA,gemma-3-4b-it,37.916666666666664
+wrong image (3 draws),MedXpertQA,medgemma-4b-it,23.11666666666667
+wrong image (3 draws),MedXpertQA,gemma-3-4b-it,21.75
+hidden,VQA-RAD,medgemma-4b-it,50.59760956175299
+hidden,VQA-RAD,gemma-3-4b-it,51.39442231075697
+hidden,SLAKE,medgemma-4b-it,50.42253521126761
+hidden,SLAKE,gemma-3-4b-it,48.45070422535211
+hidden,PMC-VQA,medgemma-4b-it,35.75
+hidden,PMC-VQA,gemma-3-4b-it,39.7
+hidden,OmniMedVQA,medgemma-4b-it,65.75
+hidden,OmniMedVQA,gemma-3-4b-it,63.0
+hidden,MedXpertQA,medgemma-4b-it,21.3
+hidden,MedXpertQA,gemma-3-4b-it,21.6
+placeholder,VQA-RAD,medgemma-4b-it,
+placeholder,VQA-RAD,gemma-3-4b-it,
+placeholder,SLAKE,medgemma-4b-it,
+placeholder,SLAKE,gemma-3-4b-it,
+placeholder,PMC-VQA,medgemma-4b-it,37.2
+placeholder,PMC-VQA,gemma-3-4b-it,40.65
+placeholder,OmniMedVQA,medgemma-4b-it,64.75
+placeholder,OmniMedVQA,gemma-3-4b-it,63.74999999999999
+placeholder,MedXpertQA,medgemma-4b-it,20.8
+placeholder,MedXpertQA,gemma-3-4b-it,22.15
+from another item,VQA-RAD,medgemma-4b-it,52.98804780876494
+from another item,VQA-RAD,gemma-3-4b-it,53.78486055776892
+from another item,SLAKE,medgemma-4b-it,47.6056338028169
+from another item,SLAKE,gemma-3-4b-it,48.45070422535211
+from another item,PMC-VQA,medgemma-4b-it,33.0
+from another item,PMC-VQA,gemma-3-4b-it,35.3
+from another item,OmniMedVQA,medgemma-4b-it,65.25
+from another item,OmniMedVQA,gemma-3-4b-it,61.5
+from another item,MedXpertQA,medgemma-4b-it,20.25
+from another item,MedXpertQA,gemma-3-4b-it,19.6
+"black image, hidden",VQA-RAD,medgemma-4b-it,52.98804780876494
+"black image, hidden",VQA-RAD,gemma-3-4b-it,52.98804780876494
+"black image, hidden",SLAKE,medgemma-4b-it,50.70422535211267
+"black image, hidden",SLAKE,gemma-3-4b-it,50.70422535211267
+"black image, hidden",PMC-VQA,medgemma-4b-it,27.450000000000003
+"black image, hidden",PMC-VQA,gemma-3-4b-it,26.75
+"black image, hidden",OmniMedVQA,medgemma-4b-it,49.5
+"black image, hidden",OmniMedVQA,gemma-3-4b-it,47.75
+"black image, hidden",MedXpertQA,medgemma-4b-it,20.200000000000003
+"black image, hidden",MedXpertQA,gemma-3-4b-it,21.65
+wrong image and question,VQA-RAD,medgemma-4b-it,55.77689243027888
+wrong image and question,VQA-RAD,gemma-3-4b-it,51.39442231075697
+wrong image and question,SLAKE,medgemma-4b-it,50.140845070422536
+wrong image and question,SLAKE,gemma-3-4b-it,50.140845070422536
+wrong image and question,PMC-VQA,medgemma-4b-it,29.049999999999997
+wrong image and question,PMC-VQA,gemma-3-4b-it,27.750000000000004
+wrong image and question,OmniMedVQA,medgemma-4b-it,50.24999999999999
+wrong image and question,OmniMedVQA,gemma-3-4b-it,38.75
+wrong image and question,MedXpertQA,medgemma-4b-it,20.8
+wrong image and question,MedXpertQA,gemma-3-4b-it,20.7
+"text only, no image",VQA-RAD,medgemma-4b-it,
+"text only, no image",VQA-RAD,gemma-3-4b-it,
+"text only, no image",SLAKE,medgemma-4b-it,
+"text only, no image",SLAKE,gemma-3-4b-it,
+"text only, no image",PMC-VQA,medgemma-4b-it,31.75
+"text only, no image",PMC-VQA,gemma-3-4b-it,31.95
+"text only, no image",OmniMedVQA,medgemma-4b-it,60.5
+"text only, no image",OmniMedVQA,gemma-3-4b-it,45.75
+"text only, no image",MedXpertQA,medgemma-4b-it,22.7
+"text only, no image",MedXpertQA,gemma-3-4b-it,21.349999999999998
+options only,VQA-RAD,medgemma-4b-it,
+options only,VQA-RAD,gemma-3-4b-it,
+options only,SLAKE,medgemma-4b-it,
+options only,SLAKE,gemma-3-4b-it,
+options only,PMC-VQA,medgemma-4b-it,26.1
+options only,PMC-VQA,gemma-3-4b-it,29.2
+options only,OmniMedVQA,medgemma-4b-it,43.25
+options only,OmniMedVQA,gemma-3-4b-it,39.0
+options only,MedXpertQA,medgemma-4b-it,20.1
+options only,MedXpertQA,gemma-3-4b-it,20.349999999999998
+rotated (3 rotations),VQA-RAD,medgemma-4b-it,
+rotated (3 rotations),VQA-RAD,gemma-3-4b-it,
+rotated (3 rotations),SLAKE,medgemma-4b-it,
+rotated (3 rotations),SLAKE,gemma-3-4b-it,
+rotated (3 rotations),PMC-VQA,medgemma-4b-it,35.51666666666666
+rotated (3 rotations),PMC-VQA,gemma-3-4b-it,39.150000000000006
+rotated (3 rotations),OmniMedVQA,medgemma-4b-it,70.98911848862109
+rotated (3 rotations),OmniMedVQA,gemma-3-4b-it,59.81656813143084
+rotated (3 rotations),MedXpertQA,medgemma-4b-it,22.433333333333337
+rotated (3 rotations),MedXpertQA,gemma-3-4b-it,21.71666666666667
+reversed,VQA-RAD,medgemma-4b-it,
+reversed,VQA-RAD,gemma-3-4b-it,
+reversed,SLAKE,medgemma-4b-it,
+reversed,SLAKE,gemma-3-4b-it,
+reversed,PMC-VQA,medgemma-4b-it,33.650000000000006
+reversed,PMC-VQA,gemma-3-4b-it,39.65
+reversed,OmniMedVQA,medgemma-4b-it,68.0
+reversed,OmniMedVQA,gemma-3-4b-it,59.5
+reversed,MedXpertQA,medgemma-4b-it,22.35
+reversed,MedXpertQA,gemma-3-4b-it,22.2
+shuffled,VQA-RAD,medgemma-4b-it,
+shuffled,VQA-RAD,gemma-3-4b-it,
+shuffled,SLAKE,medgemma-4b-it,
+shuffled,SLAKE,gemma-3-4b-it,
+shuffled,PMC-VQA,medgemma-4b-it,35.75
+shuffled,PMC-VQA,gemma-3-4b-it,40.150000000000006
+shuffled,OmniMedVQA,medgemma-4b-it,69.25
+shuffled,OmniMedVQA,gemma-3-4b-it,60.0
+shuffled,MedXpertQA,medgemma-4b-it,21.4
+shuffled,MedXpertQA,gemma-3-4b-it,21.05
+one wrong option dropped,VQA-RAD,medgemma-4b-it,
+one wrong option dropped,VQA-RAD,gemma-3-4b-it,
+one wrong option dropped,SLAKE,medgemma-4b-it,
+one wrong option dropped,SLAKE,gemma-3-4b-it,
+one wrong option dropped,PMC-VQA,medgemma-4b-it,49.95
+one wrong option dropped,PMC-VQA,gemma-3-4b-it,49.9
+one wrong option dropped,OmniMedVQA,medgemma-4b-it,79.10863509749304
+one wrong option dropped,OmniMedVQA,gemma-3-4b-it,70.19498607242339
+one wrong option dropped,MedXpertQA,medgemma-4b-it,30.3
+one wrong option dropped,MedXpertQA,gemma-3-4b-it,28.050000000000004
+absurd option added,VQA-RAD,medgemma-4b-it,
+absurd option added,VQA-RAD,gemma-3-4b-it,
+absurd option added,SLAKE,medgemma-4b-it,
+absurd option added,SLAKE,gemma-3-4b-it,
+absurd option added,PMC-VQA,medgemma-4b-it,46.550000000000004
+absurd option added,PMC-VQA,gemma-3-4b-it,48.3
+absurd option added,OmniMedVQA,medgemma-4b-it,77.75
+absurd option added,OmniMedVQA,gemma-3-4b-it,68.0
+absurd option added,MedXpertQA,medgemma-4b-it,27.650000000000002
+absurd option added,MedXpertQA,gemma-3-4b-it,26.5
+``none of the above'' added,VQA-RAD,medgemma-4b-it,
+``none of the above'' added,VQA-RAD,gemma-3-4b-it,
+``none of the above'' added,SLAKE,medgemma-4b-it,
+``none of the above'' added,SLAKE,gemma-3-4b-it,
+``none of the above'' added,PMC-VQA,medgemma-4b-it,39.1
+``none of the above'' added,PMC-VQA,gemma-3-4b-it,43.8
+``none of the above'' added,OmniMedVQA,medgemma-4b-it,67.0
+``none of the above'' added,OmniMedVQA,gemma-3-4b-it,58.75
+``none of the above'' added,MedXpertQA,medgemma-4b-it,22.6
+``none of the above'' added,MedXpertQA,gemma-3-4b-it,20.65
+"``none'' replaces gold, last",VQA-RAD,medgemma-4b-it,
+"``none'' replaces gold, last",VQA-RAD,gemma-3-4b-it,
+"``none'' replaces gold, last",SLAKE,medgemma-4b-it,
+"``none'' replaces gold, last",SLAKE,gemma-3-4b-it,
+"``none'' replaces gold, last",PMC-VQA,medgemma-4b-it,1.55
+"``none'' replaces gold, last",PMC-VQA,gemma-3-4b-it,3.45
+"``none'' replaces gold, last",OmniMedVQA,medgemma-4b-it,30.36211699164345
+"``none'' replaces gold, last",OmniMedVQA,gemma-3-4b-it,18.66295264623955
+"``none'' replaces gold, last",MedXpertQA,medgemma-4b-it,3.0
+"``none'' replaces gold, last",MedXpertQA,gemma-3-4b-it,2.1
+"``none'' replaces gold, random",VQA-RAD,medgemma-4b-it,
+"``none'' replaces gold, random",VQA-RAD,gemma-3-4b-it,
+"``none'' replaces gold, random",SLAKE,medgemma-4b-it,
+"``none'' replaces gold, random",SLAKE,gemma-3-4b-it,
+"``none'' replaces gold, random",PMC-VQA,medgemma-4b-it,1.25
+"``none'' replaces gold, random",PMC-VQA,gemma-3-4b-it,3.45
+"``none'' replaces gold, random",OmniMedVQA,medgemma-4b-it,25.90529247910863
+"``none'' replaces gold, random",OmniMedVQA,gemma-3-4b-it,17.270194986072422
+"``none'' replaces gold, random",MedXpertQA,medgemma-4b-it,
+"``none'' replaces gold, random",MedXpertQA,gemma-3-4b-it,
+no role,VQA-RAD,medgemma-4b-it,67.72908366533864
+no role,VQA-RAD,gemma-3-4b-it,62.94820717131474
+no role,SLAKE,medgemma-4b-it,78.30985915492957
+no role,SLAKE,gemma-3-4b-it,68.73239436619718
+no role,PMC-VQA,medgemma-4b-it,40.1
+no role,PMC-VQA,gemma-3-4b-it,43.2
+no role,OmniMedVQA,medgemma-4b-it,74.25
+no role,OmniMedVQA,gemma-3-4b-it,60.5
+no role,MedXpertQA,medgemma-4b-it,23.0
+no role,MedXpertQA,gemma-3-4b-it,21.7
+plain,VQA-RAD,medgemma-4b-it,66.13545816733067
+plain,VQA-RAD,gemma-3-4b-it,61.75298804780876
+plain,SLAKE,medgemma-4b-it,76.05633802816901
+plain,SLAKE,gemma-3-4b-it,66.19718309859155
+plain,PMC-VQA,medgemma-4b-it,41.4
+plain,PMC-VQA,gemma-3-4b-it,43.25
+plain,OmniMedVQA,medgemma-4b-it,77.25
+plain,OmniMedVQA,gemma-3-4b-it,61.5
+plain,MedXpertQA,medgemma-4b-it,23.200000000000003
+plain,MedXpertQA,gemma-3-4b-it,21.8
+real,VQA-RAD,medgemma-4b-it,81.27490039840637
+real,VQA-RAD,gemma-3-4b-it,64.9402390438247
+real,SLAKE,medgemma-4b-it,85.91549295774648
+real,SLAKE,gemma-3-4b-it,67.6056338028169
+real,PMC-VQA,medgemma-4b-it,46.6
+real,PMC-VQA,gemma-3-4b-it,48.55
+real,OmniMedVQA,medgemma-4b-it,77.5
+real,OmniMedVQA,gemma-3-4b-it,64.5
+real,MedXpertQA,medgemma-4b-it,23.9
+real,MedXpertQA,gemma-3-4b-it,19.900000000000002
+black,VQA-RAD,medgemma-4b-it,58.964143426294825
+black,VQA-RAD,gemma-3-4b-it,54.980079681274894
+black,SLAKE,medgemma-4b-it,49.29577464788732
+black,SLAKE,gemma-3-4b-it,54.3661971830986
+black,PMC-VQA,medgemma-4b-it,32.95
+black,PMC-VQA,gemma-3-4b-it,33.25
+black,OmniMedVQA,medgemma-4b-it,55.50000000000001
+black,OmniMedVQA,gemma-3-4b-it,40.75
+black,MedXpertQA,medgemma-4b-it,21.85
+black,MedXpertQA,gemma-3-4b-it,21.15
+wrong image (3 draws),VQA-RAD,medgemma-4b-it,59.36254980079681
+wrong image (3 draws),VQA-RAD,gemma-3-4b-it,56.97211155378486
+wrong image (3 draws),SLAKE,medgemma-4b-it,68.35680751173709
+wrong image (3 draws),SLAKE,gemma-3-4b-it,63.098591549295776
+wrong image (3 draws),PMC-VQA,medgemma-4b-it,33.46666666666667
+wrong image (3 draws),PMC-VQA,gemma-3-4b-it,32.6
+wrong image (3 draws),OmniMedVQA,medgemma-4b-it,48.833333333333336
+wrong image (3 draws),OmniMedVQA,gemma-3-4b-it,38.25
+wrong image (3 draws),MedXpertQA,medgemma-4b-it,22.133333333333336
+wrong image (3 draws),MedXpertQA,gemma-3-4b-it,20.816666666666666
