@@ -1,14 +1,14 @@
 """One table, same rows for every dataset: VQA-RAD, SLAKE, PMC-VQA, OmniMedVQA, MedXpertQA.
 Reads the recorded result tables (read only) and, where a dataset has no table for a row, computes it from the raw records the same way.
 
-Usage: python analysis/cross_dataset_tables.py <runs_dir> <slake_matrix_dir> <slake_rq345_dir> <out_dir>
+Usage: python analysis/cross_dataset_tables.py <runs_dir> <slake_matrix_dir> <slake_rq345_dir> <medxpertqa_matrix_dir> <out_dir>
 Writes <out_dir>/cross_dataset_week6.csv (long format) and cross_dataset_week6.md (the tables in the results log).
 """
 import json, os, sys
 import numpy as np, pandas as pd
 from scipy.stats import binomtest
 
-RUNS, SLAKE_M, SLAKE_R, OUT = sys.argv[1:5]
+RUNS, SLAKE_M, SLAKE_R, MEDX_M, OUT = sys.argv[1:6]
 MG, G3 = "medgemma-4b-it", "gemma-3-4b-it"; MODELS = [MG, G3]
 rows = []
 def add(dataset, section, metric, model, value, ci_lo=np.nan, ci_hi=np.nan, p=np.nan, p_holm=np.nan, n=np.nan, test="", source="", note=""):
@@ -92,11 +92,7 @@ for (m, cell), h in ex.groupby(["model", "cell"]):
     k = int(h.abst.sum()); lo, hi = wilson(k, len(h)); ans = h[~h.abst]
     add("SLAKE", "6 abstention (Cannot / 'I cannot tell' offered)", f"{st}, {lay}", m, 100 * k / len(h), 100 * lo, 100 * hi, n=len(h), test="Wilson",
         source="slake_rq345_week6/examples.jsonl", note=f"accuracy among answered {100 * ans.correct.astype(bool).mean():.1f}")
-for cell in sorted(ex.cell.unique()):
-    a = ex[(ex.model == MG) & (ex.cell == cell)].set_index("item_id").abst; b = ex[(ex.model == G3) & (ex.cell == cell)].set_index("item_id").abst.reindex(a.index)
-    x, y, p = mcnemar(a.values, b.values); st = cell.split("|")[0][4:]; lay = "image first" if cell.endswith("imgfirst") else "question first"
-    add("SLAKE", "6 abstention (Cannot / 'I cannot tell' offered)", f"{st}, {lay}: MedGemma minus Gemma 3", "MG-G3", 100 * (a.mean() - b.mean()), p=p, n=len(a),
-        test="exact McNemar (item level)", source="slake_rq345_week6/examples.jsonl", note=f"discordant {x}/{y}")
+pass  # paired abstention tests: see the generic block below
 
 # ------------------------------------------------------------------ PMC-VQA and OmniMedVQA (one run, dataset column)
 for ds in ("PMC-VQA", "OmniMedVQA"):
@@ -128,7 +124,7 @@ for ds in ("PMC-VQA", "OmniMedVQA"):
     for _, r in cal[cal.cell.isin(["img=real|q=orig|o=orig|p=base", "img=black|q=orig|o=orig|p=base"])].iterrows():
         add(ds, "7 calibration", f"ECE, {'real' if 'real' in r.cell else 'black'} image", r.model, r.ece, n=r.n, source="table_calibration_v2fix.csv", note=f"mean confidence {r.mean_conf:.3f}")
 
-# ------------------------------------------------------------------ MedXpertQA (week-5 cells; week-6 matrix not run yet)
+# ------------------------------------------------------------------ MedXpertQA (week-5 baseline cells + week-6 matrix tables)
 ds = "MedXpertQA"; MX = P("medxpertqa_repro_week5")
 want = {f"img={im}|q=orig|o=orig|p={p}" for im in ("real", "black", "mismatch", "mismatch2", "mismatch3") for p in ("base", "imgfirst")}
 raw = read_cells(os.path.join(MX, "examples.jsonl"), want)
@@ -137,36 +133,61 @@ for m in MODELS:
     for im in ("real", "black"):
         v = cor(m, f"img={im}|q=orig|o=orig|p=base"); lo, hi = wilson(int(v.sum()), len(v))
         add(ds, "1 baseline", f"accuracy, {im} image, question first (%)", m, 100 * v.mean(), 100 * lo, 100 * hi, n=len(v), test="Wilson", source="examples.jsonl")
-fam_rows = []
-for m in MODELS:
-    base = cor(m, "img=real|q=orig|o=orig|p=base")
-    for lab, cs in (("black", ["img=black|q=orig|o=orig|p=base"]), ("mismatch (pooled, 3 draws)", [f"img={x}|q=orig|o=orig|p=base" for x in ("mismatch", "mismatch2", "mismatch3")])):
-        if not all((m, c) in raw for c in cs): continue
-        oth = pd.concat([cor(m, c) for c in cs], axis=1).astype(float).mean(axis=1).reindex(base.index)
-        diff = (oth - base.astype(float)).values; lo, hi = boot(diff)
-        if len(cs) == 1: _, _, p = mcnemar(base.values, cor(m, cs[0]).reindex(base.index).values.astype(bool)); test = "exact McNemar; item bootstrap CI"
-        else:
-            rng = np.random.default_rng(0); obs = diff.mean(); flips = [np.mean(diff * rng.choice([-1, 1], len(diff))) for _ in range(10000)]
-            p = float((np.sum(np.abs(flips) >= abs(obs)) + 1) / (len(flips) + 1)); test = "sign-flip; item bootstrap CI"
-        fam_rows.append((m, lab, 100 * diff.mean(), 100 * lo, 100 * hi, p, len(diff), test))
-for m in MODELS:
-    sub = [r for r in fam_rows if r[0] == m]; adj = holm([r[5] for r in sub])
-    for r, a in zip(sub, adj):
-        add(ds, "2 image ablation (change vs real, question first)", r[1], m, r[2], r[3], r[4], r[5], a, r[6], r[7] + "; Holm per model over 2 conditions (others not run)", "examples.jsonl")
-t = pd.read_csv(os.path.join(MX, "table_medx_tests_week5.csv"))
-for _, r in t[t.family == "F3_did"].iterrows():
-    lay = "image first" if r.contrast.startswith("imgfirst") else "question first"
-    add(ds, "3 DiD (MedGemma minus Gemma 3 image gap)", f"{lay}: real vs " + ("black" if "black" in r.contrast else "mismatch (3 draws)"), "MG-G3",
-        r.diff_points, r.ci_lo_points, r.ci_hi_points, r.p, r.p_holm, r.n, "cluster sign-flip; Holm over 4 rows", "table_medx_tests_week5.csv")
-gp = t[t.contrast == "MedGemma minus Gemma 3 (first-token)"]
+MXM = MEDX_M                                                     # week-6 matrix run (same table layout as SLAKE week 6)
+fam = pd.read_csv(os.path.join(MXM, "table_image_family_week6.csv"))
+for _, r in fam.iterrows():
+    add(ds, "2 image ablation (change vs real, question first)", img_key(r.contrast), r.model, r.change_points, r.ci_lo_points, r.ci_hi_points, r.p,
+        r.p_holm_revised, r.n, r.test + "; Holm per model over 6 conditions + pooled mismatch", "table_image_family_week6.csv")
+did = pd.read_csv(os.path.join(MXM, "table_image_dependence_did_week6.csv"))
+for _, r in did.iterrows():
+    c = r.contrast.lower()
+    if not any(k in c for k in ("black", "mismatch")): continue
+    lay = "image first" if c.startswith("image") else "question first"
+    add(ds, "3 DiD (MedGemma minus Gemma 3 image gap)", f"{lay}: real vs {'black' if 'black' in c else 'mismatch (3 draws)'}", "MG-G3",
+        r.did_points, r.ci_lo_points, r.ci_hi_points, r.p, r.p_holm, r.n, f"cluster sign-flip; Holm over {len(did)} rows", "table_image_dependence_did_week6.csv")
+gap = pd.read_csv(os.path.join(MXM, "table_model_gap_week6.csv"))
 for cell, lab in (("img=real|q=orig|o=orig|p=base", "question first"), ("img=real|q=orig|o=orig|p=imgfirst", "image first")):
-    g = gp[gp.cell == cell].iloc[0]
-    add(ds, "4 model gap (real image)", lab, "MG-G3", g.diff_points, g.ci_lo_points, g.ci_hi_points, g.p, g.p_holm, g.n, "exact McNemar; Holm over 12 cells", "table_medx_tests_week5.csv")
-for _, r in t[t.contrast == "first-token real: image-first minus question-first"].iterrows():
-    add(ds, "5 layout effect (image first minus question first, real image)", "accuracy change", r.model, r.diff_points, r.ci_lo_points, r.ci_hi_points, r.p, r.p_holm, r.n,
-        "exact McNemar", "table_medx_tests_week5.csv")
-add(ds, "6 abstention (Cannot / 'I cannot tell' offered)", "all", "both", np.nan, note="pending: medxpertqa_matrix_week6")
-add(ds, "7 calibration", "ECE", "both", np.nan, note="pending: medxpertqa_matrix_week6")
+    g = gap[gap.cell == cell].iloc[0]
+    add(ds, "4 model gap (real image)", lab, "MG-G3", g.diff_points, g.ci_lo_points, g.ci_hi_points, g.p_mcnemar, g.p_mcnemar_holm, g.n,
+        f"exact McNemar; Holm over {len(gap)} cells", "table_model_gap_week6.csv")
+vb = pd.read_csv(os.path.join(MXM, "table_vs_baseline_week6.csv"))
+for _, r in vb[vb.cell == "img=real|q=orig|o=orig|p=imgfirst"].iterrows():
+    add(ds, "5 layout effect (image first minus question first, real image)", "accuracy change", r.model, r.change_points, r.ci_lo_points, r.ci_hi_points,
+        r.p_mcnemar, r.p_holm, r.n, "exact McNemar; Holm within E4 prompt family", "table_vs_baseline_week6.csv")
+ab = pd.read_csv(os.path.join(MXM, "table_abstention_week6.csv"))
+for _, r in ab.iterrows():
+    lo, hi = wilson(round(r.abstain_rate * r.n), r.n)
+    add(ds, "6 abstention (Cannot / 'I cannot tell' offered)", f"{r.state}, question first", r.model, 100 * r.abstain_rate, 100 * lo, 100 * hi, n=r.n,
+        test="Wilson", source="table_abstention_week6.csv", note=f"accuracy among answered {100 * r.acc_answered:.1f}")
+cal = pd.read_csv(os.path.join(MXM, "table_calibration_week6.csv"))
+for _, r in cal[cal.cell.isin(["img=real|q=orig|o=orig|p=base", "img=black|q=orig|o=orig|p=base"])].iterrows():
+    add(ds, "7 calibration", f"ECE, {'real' if 'real' in r.cell else 'black'} image", r.model, r.ece, n=r.n, source="table_calibration_week6.csv", note=f"mean confidence {r.mean_conf:.3f}")
+
+
+# ------------------------------------------------------------------ paired abstention test, same way for every dataset (exact McNemar, item level)
+def is_abst(r):
+    if "abstain" in r and r["abstain"] is not None: return bool(r["abstain"])
+    pr = str(r.get("pred", "")).strip()
+    if pr.lower() == "cannot": return True
+    soi = r.get("shown_orig_idx")
+    if soi and len(pr) == 1 and pr in "ABCDEF" and "ABCDEF".index(pr) < len(soi): return soi["ABCDEF".index(pr)] == -3     # week-6 matrix rows: -3 marks the added 'I cannot tell' option
+    opts = r.get("options_shown") or []
+    return bool(opts) and pr in "ABCDEF" and len(pr) == 1 and "ABCDEF".index(pr) < len(opts) and opts["ABCDEF".index(pr)].lower().startswith("i cannot tell")
+ABSRC = {"VQA-RAD": (P("vqarad_audit_v2", "examples.jsonl"), None, {f"img={i}|q=orig|p=abstain": f"{i}, question first" for i in ("real", "black", "mismatch")}),
+         "SLAKE": (os.path.join(SLAKE_R, "examples.jsonl"), None, {f"img={i}|q=orig|p={p}": f"{i}, {'image' if p.endswith('imgfirst') else 'question'} first"
+                                                                    for i in ("real", "black", "mismatch") for p in ("abstain", "abstain_imgfirst")} | {"img=noimage|q=orig|p=abstain": "noimage, question first"}),
+         "PMC-VQA": (P("mcvqa_audit_v2", "examples.jsonl"), "PMC-VQA", {f"img={i}|q=orig|o=idk|p=base": f"{i}, question first" for i in ("real", "black", "mismatch")}),
+         "OmniMedVQA": (P("mcvqa_audit_v2", "examples.jsonl"), "OmniMedVQA", {f"img={i}|q=orig|o=idk|p=base": f"{i}, question first" for i in ("real", "black", "mismatch")}),
+         "MedXpertQA": (os.path.join(MEDX_M, "examples.jsonl"), None, {f"img={i}|q=orig|o=idk|p=base": f"{i}, question first" for i in ("real", "black", "mismatch")})}
+for ds_, (path, tag, cmap) in ABSRC.items():
+    rw = read_cells(path, set(cmap), tag)
+    for cell, lab in cmap.items():
+        if (MG, cell) not in rw or (G3, cell) not in rw: continue
+        ids = sorted(set(rw[(MG, cell)]) & set(rw[(G3, cell)]))
+        A = np.array([is_abst(rw[(MG, cell)][i]) for i in ids]); B = np.array([is_abst(rw[(G3, cell)][i]) for i in ids])
+        x, y, p = mcnemar(A, B)
+        add(ds_, "6 abstention (Cannot / 'I cannot tell' offered)", f"{lab}: MedGemma minus Gemma 3", "MG-G3", 100 * (A.mean() - B.mean()), p=p, n=len(ids),
+            test="exact McNemar (item level)", source=os.path.basename(path), note=f"discordant {x}/{y}")
 
 # ------------------------------------------------------------------ item groups (real vs black, same prompt), all datasets, from the raw records
 def groups(r_, b_):
@@ -197,7 +218,7 @@ def r1(x, sign=False):
     out = (f"{v:+}" if sign else f"{v}"); return out.replace("-", "−")
 def fmt_v(r, pct=False):
     if pd.isna(r.value): return "pending" if "pending" in str(r.note) else "–"
-    s = r1(r.value, sign=True) if r.section[0] in "2345" else (f"{r.value:.3f}" if r.section[0] == "7" else r1(r.value))
+    s = r1(r.value, sign=True) if (r.section[0] in "2345" or r.model == "MG-G3") else (f"{r.value:.3f}" if r.section[0] == "7" else r1(r.value))
     if not pd.isna(r.ci_lo): s += f" ({r1(max(r.ci_lo, 0) if r.section[0] in '16' else r.ci_lo)}, {r1(r.ci_hi)})"
     ph = r.p_holm if not pd.isna(r.p_holm) else np.nan
     if not pd.isna(ph): s += f"; H {'<0.001' if ph < 0.001 else f'{ph:.3f}' if ph < 0.01 else f'{ph:.2f}'}"
