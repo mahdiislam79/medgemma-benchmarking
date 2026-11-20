@@ -76,7 +76,7 @@ def card(ax, letter, item_id, rows):
         ax.text(23.8, y - 2.3, "\n".join(textwrap.wrap("“" + excerpt(r["output"]) + "”", 118)), fontsize=5.5, va="top", color=S.INK2, linespacing=1.05)
         y -= 9.1
 
-fig, axes = plt.subplots(len(CARDS), 1, figsize=(S.TEXT_W, 1.3 * len(CARDS)), layout="none")
+fig, axes = plt.subplots(len(CARDS), 1, figsize=(S.TEXT_W, 1.2 * len(CARDS)), layout="none")
 for ax, (letter, iid, rows) in zip(axes, CARDS): card(ax, letter, iid, rows)
 fig.subplots_adjust(hspace=0.06, left=0, right=1, top=1, bottom=0)
 S.save(fig, OUT, "fig_examples")

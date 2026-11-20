@@ -20,3 +20,6 @@ medgemma-4b-it,PMC-VQA,real,2000,0.0105
 medgemma-4b-it,SLAKE,real,355,0.0
 medgemma-4b-it,SLAKE,black,355,0.08169014084507042
 medgemma-4b-it,SLAKE,mismatch,355,0.011267605633802818
+gemma-3-4b-it,SLAKE,real,355,0.014084507042253521
+gemma-3-4b-it,SLAKE,black,355,0.7690140845070422
+gemma-3-4b-it,SLAKE,mismatch,355,0.03943661971830986

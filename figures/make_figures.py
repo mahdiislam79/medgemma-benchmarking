@@ -131,7 +131,7 @@ def acc(ds, model, cell):
 
 def fig_layout():
     dsets = ["VQA-RAD", "SLAKE", "MedXpertQA"]; rows = []
-    fig, axes = plt.subplots(1, 3, figsize=(S.TEXT_W, 2.2), sharey=False)
+    fig, axes = plt.subplots(1, 3, figsize=(S.TEXT_W, 2.0), sharey=False)
     for ax, ds in zip(axes, dsets):
         _, _, rq, bq, ri, bi = SRC[ds]
         for m in MODELS:
@@ -241,11 +241,11 @@ def fig_noevidence():
             a1.bar(x, b, width=w * 0.92, color=S.MODEL_COLOR[mm], zorder=2)
             a1.plot([x - w * 0.42, x + w * 0.42], [re_, re_], color=S.INK, lw=1.0, zorder=3)
             a1.text(x, b + 1.2, f"{b:.0f}", ha="center", va="bottom", fontsize=7, color=S.INK)
-    a1.set_xticks(range(len(dsets))); a1.set_xticklabels([d_.replace("OmniMedVQA", "Omni-\nMedVQA") for d_ in dsets]); a1.set_ylim(0, 75)
+    a1.set_xticks(range(len(dsets))); a1.set_xticklabels([d_.replace("OmniMedVQA", "Omni-\nMedVQA") for d_ in dsets]); a1.set_ylim(0, 85)
     a1.set_ylabel("Chooses “cannot tell” (%)"); a1.yaxis.grid(True); a1.set_axisbelow(True)
-    a1.set_title("a  Black image, “cannot tell” offered", loc="left", fontweight="bold")
-    a1.legend(handles=[Patch(color=S.MG, label="MedGemma 4B"), Patch(color=S.G3, label="Gemma 3 4B"),
-                       Line2D([], [], color=S.INK, lw=1.0, label="same model, real image")], loc="upper left")
+    a1.set_title("a  Black image, abstain option offered", loc="left", fontweight="bold")
+    fig.legend(handles=[Patch(color=S.MG, label="MedGemma 4B"), Patch(color=S.G3, label="Gemma 3 4B"),
+                        Line2D([], [], color=S.INK, lw=1.0, label="(a) same model, real image")], loc="outside lower center", ncol=3)
     dsets2 = ["VQA-RAD", "SLAKE", "PMC-VQA", "OmniMedVQA", "MedXpertQA"]
     chance = {"VQA-RAD": 0.5, "SLAKE": 0.5, "PMC-VQA": 0.25, "OmniMedVQA": None, "MedXpertQA": 0.2}
     for i, ds in enumerate(dsets2):
