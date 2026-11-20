@@ -99,14 +99,23 @@ PMC-VQA,"2 image ablation (change vs real, question first)","mismatch (pooled, 3
 PMC-VQA,3 DiD (MedGemma minus Gemma 3 image gap),question first: real vs black,MG-G3,-3.2,-5.58551074542942,-0.6056333364256385,0.0148985101489851,0.0446955304469553,2000.0,cluster sign-flip; Holm over 4 rows (both datasets),table_image_dependence_did_v2fix.csv,
 PMC-VQA,3 DiD (MedGemma minus Gemma 3 image gap),question first: real vs mismatch (3 draws),MG-G3,-4.166666666666668,-6.22873559722008,-2.0797339937871087,0.0001999800019998,0.0007999200079992,2000.0,cluster sign-flip; Holm over 4 rows (both datasets),table_image_dependence_did_v2fix.csv,
 PMC-VQA,4 model gap (real image),question first,MG-G3,-2.35,-4.761904761904762,0.1002594514455151,0.058801252338396,,2000.0,exact McNemar; image-clustered CI,table_model_paired_v2fix.csv,
-PMC-VQA,4 model gap (real image),image first,MG-G3,,,,,,,,,pending: mcvqa_imgfirst_week6
-PMC-VQA,"5 layout effect (image first minus question first, real image)",accuracy change,both,,,,,,,,,pending: mcvqa_imgfirst_week6
+PMC-VQA,4 model gap (real image),image first,MG-G3,-1.95,-4.228290573215234,0.30016889086469,0.097770073844348,0.117602504676792,2000.0,exact McNemar; Holm over 4 cells (2 datasets x 2 layouts),mcvqa_imgfirst_week6/table_model_gap_week6.csv,
+PMC-VQA,"5 layout effect (image first minus question first, real image)",accuracy change,gemma-3-4b-it,5.45,3.130548830203556,7.596473173992348,1.6273591697837516e-06,4.882077509351255e-06,2000.0,exact McNemar; Holm over 12 layout tests (2 models x 3 images x 2 datasets),mcvqa_imgfirst_week6/table_layout_effect_week6.csv,
+PMC-VQA,"5 layout effect (image first minus question first, real image)",accuracy change,medgemma-4b-it,5.8500000000000005,3.851998272981547,7.881954419765496,4.136625632289002e-09,1.2409876896867006e-08,2000.0,exact McNemar; Holm over 12 layout tests (2 models x 3 images x 2 datasets),mcvqa_imgfirst_week6/table_layout_effect_week6.csv,
+PMC-VQA,3 DiD (MedGemma minus Gemma 3 image gap),image first: real vs black,MG-G3,-1.65,-4.313989239965597,1.104768591396596,0.2572742725727427,0.2572742725727427,2000.0,"cluster sign-flip; Holm over 4 rows (this dataset, both layouts)",mcvqa_imgfirst_week6/table_image_dependence_did_week6.csv,
+PMC-VQA,3 DiD (MedGemma minus Gemma 3 image gap),image first: real vs mismatch (3 draws),MG-G3,-2.8166666666666664,-5.25733163209796,-0.4338294316903157,0.0162983701629837,0.0446955304469553,2000.0,"cluster sign-flip; Holm over 4 rows (this dataset, both layouts)",mcvqa_imgfirst_week6/table_image_dependence_did_week6.csv,
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"black, question first",gemma-3-4b-it,29.75,27.786781900464124,31.790861362356644,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 31.6
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question first",gemma-3-4b-it,19.25,17.581665994968155,21.036236737463394,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 31.8
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"real, question first",gemma-3-4b-it,1.95,1.4297175281702397,2.654517473239054,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 42.8
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"black, question first",medgemma-4b-it,6.3,5.316673334532161,7.450882743752671,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 33.7
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question first",medgemma-4b-it,5.5,4.5834634589357055,6.5871600075099455,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 34.4
 PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"real, question first",medgemma-4b-it,1.05,0.6877834619459129,1.5999023511443038,,,2000.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 40.1
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first",gemma-3-4b-it,8.5,7.355890462538318,9.803230298304259,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 33.4
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first",gemma-3-4b-it,23.599999999999998,21.790719089644703,25.51050471966238,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 33.4
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first",gemma-3-4b-it,2.85,2.206241252564079,3.6745429371642913,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 49.0
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first",medgemma-4b-it,13.200000000000001,11.786793224508623,14.754306630889133,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 34.4
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first",medgemma-4b-it,8.75,7.589342255659657,10.068819946382659,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 33.5
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first",medgemma-4b-it,1.3,0.888683405424848,1.898043848865112,,,2000.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 46.9
 PMC-VQA,7 calibration,"ECE, black image",gemma-3-4b-it,0.6540502052754161,,,,,2000.0,,table_calibration_v2fix.csv,mean confidence 0.975
 PMC-VQA,7 calibration,"ECE, real image",gemma-3-4b-it,0.5506731749176976,,,,,2000.0,,table_calibration_v2fix.csv,mean confidence 0.982
 PMC-VQA,7 calibration,"ECE, black image",medgemma-4b-it,0.6236647652536628,,,,,2000.0,,table_calibration_v2fix.csv,mean confidence 0.953
@@ -132,14 +141,23 @@ OmniMedVQA,"2 image ablation (change vs real, question first)","mismatch (pooled
 OmniMedVQA,3 DiD (MedGemma minus Gemma 3 image gap),question first: real vs black,MG-G3,2.75,-4.0,9.384466556108338,0.4423557644235576,0.4423557644235576,400.0,cluster sign-flip; Holm over 4 rows (both datasets),table_image_dependence_did_v2fix.csv,
 OmniMedVQA,3 DiD (MedGemma minus Gemma 3 image gap),question first: real vs mismatch (3 draws),MG-G3,-4.25,-9.559434746467163,0.7500942211055266,0.106989301069893,0.213978602139786,400.0,cluster sign-flip; Holm over 4 rows (both datasets),table_image_dependence_did_v2fix.csv,
 OmniMedVQA,4 model gap (real image),question first,MG-G3,12.0,6.532663316582915,17.33858971474286,3.0921923883829104e-05,,400.0,exact McNemar; image-clustered CI,table_model_paired_v2fix.csv,
-OmniMedVQA,4 model gap (real image),image first,MG-G3,,,,,,,,,pending: mcvqa_imgfirst_week6
-OmniMedVQA,"5 layout effect (image first minus question first, real image)",accuracy change,both,,,,,,,,,pending: mcvqa_imgfirst_week6
+OmniMedVQA,4 model gap (real image),image first,MG-G3,13.0,7.769423558897243,18.75117481203007,4.099291097200166e-06,8.198582194400332e-06,400.0,exact McNemar; Holm over 4 cells (2 datasets x 2 layouts),mcvqa_imgfirst_week6/table_model_gap_week6.csv,
+OmniMedVQA,"5 layout effect (image first minus question first, real image)",accuracy change,gemma-3-4b-it,4.25,0.5,8.25,0.0498001142947286,0.0996002285894572,400.0,exact McNemar; Holm over 12 layout tests (2 models x 3 images x 2 datasets),mcvqa_imgfirst_week6/table_layout_effect_week6.csv,
+OmniMedVQA,"5 layout effect (image first minus question first, real image)",accuracy change,medgemma-4b-it,5.25,1.246805250555204,9.273182957393484,0.0186177514331946,0.0558532542995839,400.0,exact McNemar; Holm over 12 layout tests (2 models x 3 images x 2 datasets),mcvqa_imgfirst_week6/table_layout_effect_week6.csv,
+OmniMedVQA,3 DiD (MedGemma minus Gemma 3 image gap),image first: real vs black,MG-G3,-1.7500000000000002,-8.020050125313283,4.738450748129674,0.640935906409359,1.0,400.0,"cluster sign-flip; Holm over 4 rows (this dataset, both layouts)",mcvqa_imgfirst_week6/table_image_dependence_did_week6.csv,
+OmniMedVQA,3 DiD (MedGemma minus Gemma 3 image gap),image first: real vs mismatch (3 draws),MG-G3,2.416666666666666,-2.902336819642436,8.063679343308392,0.4020597940205979,1.0,400.0,"cluster sign-flip; Holm over 4 rows (this dataset, both layouts)",mcvqa_imgfirst_week6/table_image_dependence_did_week6.csv,
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"black, question first",gemma-3-4b-it,66.75,61.99304437921472,71.18828216069598,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 53.4
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question first",gemma-3-4b-it,37.75,33.137080611490546,42.59597908320163,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 36.1
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"real, question first",gemma-3-4b-it,9.75,7.2144716850948125,13.051295883179485,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 61.8
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"black, question first",medgemma-4b-it,34.5,30.008703653936987,39.28618820465311,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 68.7
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question first",medgemma-4b-it,26.25,22.178609789075818,30.77324063940901,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 59.3
 OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"real, question first",medgemma-4b-it,10.0,7.429885168964503,13.331126079009954,,,400.0,Wilson,table_abstention_v2fix.csv,accuracy among answered 75.3
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first",gemma-3-4b-it,29.25,25.006128808159918,33.888645776726825,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 46.3
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first",gemma-3-4b-it,50.24999999999999,45.37104387832727,55.124199801372875,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 38.7
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first",gemma-3-4b-it,11.5,8.73324779242209,14.999225533753322,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 65.3
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first",medgemma-4b-it,40.25,35.55882638828042,45.12667010341335,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 66.5
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first",medgemma-4b-it,40.5,35.8017113551682,45.379028816225734,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 56.3
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first",medgemma-4b-it,7.75,5.513258958646753,10.790559172026265,,,400.0,Wilson,mcvqa_imgfirst_week6/table_abstention_week6.csv,accuracy among answered 80.2
 OmniMedVQA,7 calibration,"ECE, black image",gemma-3-4b-it,0.4778842635452744,,,,,400.0,,table_calibration_v2fix.csv,mean confidence 0.960
 OmniMedVQA,7 calibration,"ECE, real image",gemma-3-4b-it,0.3841107184439895,,,,,400.0,,table_calibration_v2fix.csv,mean confidence 0.987
 OmniMedVQA,7 calibration,"ECE, black image",medgemma-4b-it,0.3875739677250381,,,,,400.0,,table_calibration_v2fix.csv,mean confidence 0.962
@@ -199,6 +217,12 @@ OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question f
 MedXpertQA,6 abstention (Cannot / 'I cannot tell' offered),"real, question first: MedGemma minus Gemma 3",MG-G3,-0.9000000000000001,,,0.0029350556433200836,,2000.0,exact McNemar (item level),examples.jsonl,discordant 8/26
 MedXpertQA,6 abstention (Cannot / 'I cannot tell' offered),"black, question first: MedGemma minus Gemma 3",MG-G3,-2.5,,,9.848038166935363e-06,,2000.0,exact McNemar (item level),examples.jsonl,discordant 38/88
 MedXpertQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, question first: MedGemma minus Gemma 3",MG-G3,-13.15,,,6.469794081770595e-59,,2000.0,exact McNemar (item level),examples.jsonl,discordant 23/286
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first: MedGemma minus Gemma 3",MG-G3,-1.5500000000000003,,,6.530630444913366e-05,,2000.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 14/45
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first: MedGemma minus Gemma 3",MG-G3,4.7,,,1.4137064360330731e-09,,2000.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 168/74
+PMC-VQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first: MedGemma minus Gemma 3",MG-G3,-14.85,,,8.243857606006163e-56,,2000.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 50/347
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"real, image first: MedGemma minus Gemma 3",MG-G3,-3.7500000000000004,,,0.09118649056701154,,400.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 27/42
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"black, image first: MedGemma minus Gemma 3",MG-G3,11.000000000000004,,,2.7607869966245203e-05,,400.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 76/32
+OmniMedVQA,6 abstention (Cannot / 'I cannot tell' offered),"mismatch, image first: MedGemma minus Gemma 3",MG-G3,-9.749999999999993,,,0.0002718177522028417,,400.0,exact McNemar (item level),mcvqa_imgfirst_week6/examples.jsonl,discordant 36/75
 VQA-RAD,"8 item groups (real vs black, same prompt; % of items)",question first: right only with image,medgemma-4b-it,23.50597609561753,,,,,251.0,,examples.jsonl,
 VQA-RAD,"8 item groups (real vs black, same prompt; % of items)",question first: right even without image,medgemma-4b-it,45.41832669322709,,,,,251.0,,examples.jsonl,
 VQA-RAD,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,medgemma-4b-it,13.545816733067728,,,,,251.0,,examples.jsonl,
@@ -244,21 +268,41 @@ PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first:
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,medgemma-4b-it,3.65,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: wrong in both,medgemma-4b-it,55.60000000000001,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: independence reference,medgemma-4b-it,13.427125,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only with image,medgemma-4b-it,20.95,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right even without image,medgemma-4b-it,25.650000000000002,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only without image,medgemma-4b-it,7.3,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: wrong in both,medgemma-4b-it,46.1,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: independence reference,medgemma-4b-it,15.354700000000001,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only with image,gemma-3-4b-it,19.85,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: right even without image,gemma-3-4b-it,23.25,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,gemma-3-4b-it,8.85,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: wrong in both,gemma-3-4b-it,48.05,,,,,2000.0,,examples.jsonl,
 PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",question first: independence reference,gemma-3-4b-it,13.8351,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only with image,gemma-3-4b-it,25.4,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right even without image,gemma-3-4b-it,23.150000000000002,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only without image,gemma-3-4b-it,10.100000000000001,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: wrong in both,gemma-3-4b-it,41.349999999999994,,,,,2000.0,,examples.jsonl,
+PMC-VQA,"8 item groups (real vs black, same prompt; % of items)",image first: independence reference,gemma-3-4b-it,16.142875,,,,,2000.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only with image,medgemma-4b-it,21.0,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right even without image,medgemma-4b-it,51.24999999999999,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,medgemma-4b-it,6.25,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: wrong in both,medgemma-4b-it,21.5,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: independence reference,medgemma-4b-it,41.543749999999996,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only with image,medgemma-4b-it,28.249999999999996,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right even without image,medgemma-4b-it,49.25,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only without image,medgemma-4b-it,6.25,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: wrong in both,medgemma-4b-it,16.25,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: independence reference,medgemma-4b-it,43.0125,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only with image,gemma-3-4b-it,25.0,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right even without image,gemma-3-4b-it,35.25,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,gemma-3-4b-it,13.0,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: wrong in both,gemma-3-4b-it,26.75,,,,,400.0,,examples.jsonl,
 OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",question first: independence reference,gemma-3-4b-it,29.070625,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only with image,gemma-3-4b-it,32.0,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right even without image,gemma-3-4b-it,32.5,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: right only without image,gemma-3-4b-it,8.25,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: wrong in both,gemma-3-4b-it,27.250000000000004,,,,,400.0,,examples.jsonl,
+OmniMedVQA,"8 item groups (real vs black, same prompt; % of items)",image first: independence reference,gemma-3-4b-it,26.283749999999998,,,,,400.0,,examples.jsonl,
 MedXpertQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only with image,medgemma-4b-it,2.15,,,,,2000.0,,examples.jsonl,
 MedXpertQA,"8 item groups (real vs black, same prompt; % of items)",question first: right even without image,medgemma-4b-it,21.2,,,,,2000.0,,examples.jsonl,
 MedXpertQA,"8 item groups (real vs black, same prompt; % of items)",question first: right only without image,medgemma-4b-it,2.0500000000000003,,,,,2000.0,,examples.jsonl,

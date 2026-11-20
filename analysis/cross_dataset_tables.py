@@ -1,14 +1,15 @@
 """One table, same rows for every dataset: VQA-RAD, SLAKE, PMC-VQA, OmniMedVQA, MedXpertQA.
 Reads the recorded result tables (read only) and, where a dataset has no table for a row, computes it from the raw records the same way.
 
-Usage: python analysis/cross_dataset_tables.py <runs_dir> <slake_matrix_dir> <slake_rq345_dir> <medxpertqa_matrix_dir> <out_dir>
+Usage: python analysis/cross_dataset_tables.py <runs_dir> <slake_matrix_dir> <slake_rq345_dir> <medxpertqa_matrix_dir> <out_dir> [mcvqa_imgfirst_dir]
+The optional last argument is the PMC-VQA / OmniMedVQA image-first run (mcvqa_imgfirst_week6); without it those rows stay "pending".
 Writes <out_dir>/cross_dataset_week6.csv (long format) and cross_dataset_week6.md (the tables in the results log).
 """
 import json, os, sys
 import numpy as np, pandas as pd
 from scipy.stats import binomtest
 
-RUNS, SLAKE_M, SLAKE_R, MEDX_M, OUT = sys.argv[1:6]
+RUNS, SLAKE_M, SLAKE_R, MEDX_M, OUT = sys.argv[1:6]; IMGF = sys.argv[6] if len(sys.argv) > 6 else None
 MG, G3 = "medgemma-4b-it", "gemma-3-4b-it"; MODELS = [MG, G3]
 rows = []
 def add(dataset, section, metric, model, value, ci_lo=np.nan, ci_hi=np.nan, p=np.nan, p_holm=np.nan, n=np.nan, test="", source="", note=""):
@@ -113,13 +114,32 @@ for ds in ("PMC-VQA", "OmniMedVQA"):
     gap = pd.read_csv(P("mcvqa_audit_v2", "table_model_paired_v2fix.csv")); g = gap[(gap.dataset == ds) & (gap.cell == "img=real|q=orig|o=orig|p=base")].iloc[0]
     add(ds, "4 model gap (real image)", "question first", "MG-G3", g.diff_points, g.ci_lo_points, g.ci_hi_points, g.p_mcnemar, n=g.n,
         test="exact McNemar; image-clustered CI", source="table_model_paired_v2fix.csv")
-    add(ds, "4 model gap (real image)", "image first", "MG-G3", np.nan, note="pending: mcvqa_imgfirst_week6")
-    add(ds, "5 layout effect (image first minus question first, real image)", "accuracy change", "both", np.nan, note="pending: mcvqa_imgfirst_week6")
+    if IMGF:                                                       # image-first run (mcvqa_imgfirst_week6)
+        g2 = pd.read_csv(os.path.join(IMGF, "table_model_gap_week6.csv")); g2 = g2[(g2.dataset == ds) & (g2.cell == "img=real|q=orig|o=orig|p=imgfirst")].iloc[0]
+        add(ds, "4 model gap (real image)", "image first", "MG-G3", g2.diff_points, g2.ci_lo_points, g2.ci_hi_points, g2.p_mcnemar, g2.p_mcnemar_holm, g2.n,
+            "exact McNemar; Holm over 4 cells (2 datasets x 2 layouts)", "mcvqa_imgfirst_week6/table_model_gap_week6.csv")
+        lay_ = pd.read_csv(os.path.join(IMGF, "table_layout_effect_week6.csv")); lay_ = lay_[(lay_.dataset == ds) & (lay_.image == "real")]
+        for _, r in lay_.iterrows():
+            add(ds, "5 layout effect (image first minus question first, real image)", "accuracy change", r.model, r.change_points, r.ci_lo_points, r.ci_hi_points,
+                r.p_mcnemar, r.p_mcnemar_holm, r.n, "exact McNemar; Holm over 12 layout tests (2 models x 3 images x 2 datasets)", "mcvqa_imgfirst_week6/table_layout_effect_week6.csv")
+        d2 = pd.read_csv(os.path.join(IMGF, "table_image_dependence_did_week6.csv")); d2 = d2[(d2.dataset == ds) & d2.contrast.str.startswith("image first")]
+        for _, r in d2.iterrows():
+            add(ds, "3 DiD (MedGemma minus Gemma 3 image gap)", "image first: real vs " + ("black" if "black" in r.contrast else "mismatch (3 draws)"), "MG-G3",
+                r.did_points, r.ci_lo_points, r.ci_hi_points, r.p, r.p_holm, r.n, "cluster sign-flip; Holm over 4 rows (this dataset, both layouts)", "mcvqa_imgfirst_week6/table_image_dependence_did_week6.csv")
+    else:
+        add(ds, "4 model gap (real image)", "image first", "MG-G3", np.nan, note="pending: mcvqa_imgfirst_week6")
+        add(ds, "5 layout effect (image first minus question first, real image)", "accuracy change", "both", np.nan, note="pending: mcvqa_imgfirst_week6")
     ab = pd.read_csv(P("mcvqa_audit_v2", "table_abstention_v2fix.csv")); ab = ab[ab.dataset == ds]
     for _, r in ab.iterrows():
         lo, hi = wilson(round(r.abstain_rate * r.n), r.n)
         add(ds, "6 abstention (Cannot / 'I cannot tell' offered)", f"{r.state}, question first", r.model, 100 * r.abstain_rate, 100 * lo, 100 * hi, n=r.n,
             test="Wilson", source="table_abstention_v2fix.csv", note=f"accuracy among answered {100 * r.acc_answered:.1f}")
+    if IMGF:
+        ab2 = pd.read_csv(os.path.join(IMGF, "table_abstention_week6.csv")); ab2 = ab2[(ab2.dataset == ds) & ab2.cell.str.endswith("imgfirst")]
+        for _, r in ab2.iterrows():
+            lo, hi = wilson(round(r.abstain_rate * r.n), r.n)
+            add(ds, "6 abstention (Cannot / 'I cannot tell' offered)", f"{r.state}", r.model, 100 * r.abstain_rate, 100 * lo, 100 * hi, n=r.n, test="Wilson",
+                source="mcvqa_imgfirst_week6/table_abstention_week6.csv", note=f"accuracy among answered {100 * r.acc_answered:.1f}")
     cal = pd.read_csv(P("mcvqa_audit_v2", "table_calibration_v2fix.csv")); cal = cal[cal.dataset == ds]
     for _, r in cal[cal.cell.isin(["img=real|q=orig|o=orig|p=base", "img=black|q=orig|o=orig|p=base"])].iterrows():
         add(ds, "7 calibration", f"ECE, {'real' if 'real' in r.cell else 'black'} image", r.model, r.ece, n=r.n, source="table_calibration_v2fix.csv", note=f"mean confidence {r.mean_conf:.3f}")
@@ -189,6 +209,16 @@ for ds_, (path, tag, cmap) in ABSRC.items():
         add(ds_, "6 abstention (Cannot / 'I cannot tell' offered)", f"{lab}: MedGemma minus Gemma 3", "MG-G3", 100 * (A.mean() - B.mean()), p=p, n=len(ids),
             test="exact McNemar (item level)", source=os.path.basename(path), note=f"discordant {x}/{y}")
 
+if IMGF:
+    for ds_ in ("PMC-VQA", "OmniMedVQA"):
+        cmap = {f"img={i}|q=orig|o=idk|p=imgfirst": f"{i}, image first" for i in ("real", "black", "mismatch")}
+        rw = read_cells(os.path.join(IMGF, "examples.jsonl"), set(cmap), ds_)
+        for cell, lab in cmap.items():
+            ids = sorted(set(rw[(MG, cell)]) & set(rw[(G3, cell)]))
+            A = np.array([is_abst(rw[(MG, cell)][i]) for i in ids]); B = np.array([is_abst(rw[(G3, cell)][i]) for i in ids]); x, y, p = mcnemar(A, B)
+            add(ds_, "6 abstention (Cannot / 'I cannot tell' offered)", f"{lab}: MedGemma minus Gemma 3", "MG-G3", 100 * (A.mean() - B.mean()), p=p, n=len(ids),
+                test="exact McNemar (item level)", source="mcvqa_imgfirst_week6/examples.jsonl", note=f"discordant {x}/{y}")
+
 # ------------------------------------------------------------------ item groups (real vs black, same prompt), all datasets, from the raw records
 def groups(r_, b_):
     ids = sorted(set(r_) & set(b_)); R = np.array([r_[i] for i in ids]); B = np.array([b_[i] for i in ids])
@@ -199,6 +229,7 @@ GSRC = {"VQA-RAD": (P("vqarad_audit_v2", "examples.jsonl"), None, "img={}|q=orig
 for ds_, (path, tag, fmt) in GSRC.items():
     cs = {fmt.format(i, p) for i in ("real", "black") for p in ("base", "imgfirst")}
     rw = read_cells(path, cs, tag)
+    if IMGF and ds_ in ("PMC-VQA", "OmniMedVQA"): rw |= read_cells(os.path.join(IMGF, "examples.jsonl"), {c for c in cs if c.endswith("imgfirst")}, tag)
     for m in MODELS:
         for p, lab in (("base", "question first"), ("imgfirst", "image first")):
             a, b = rw.get((m, fmt.format("real", p))), rw.get((m, fmt.format("black", p)))

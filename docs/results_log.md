@@ -19,8 +19,8 @@ Single source for updating the paper draft. Every number below was copied from a
 | Dataset | Format, n | Week-4 design | Paper reproduction | Status |
 |---|---|---|---|---|
 | VQA-RAD | yes/no, 251 | complete (week 4) | not possible (paper's split not available) | final |
-| PMC-VQA | 4 options, 2,000 | complete (week 4), except image first | n/a | final; image-first cells not run |
-| OmniMedVQA | 2-4 options, 400 subset | complete (week 4), except image first | n/a | final; image-first cells not run |
+| PMC-VQA | 4 options, 2,000 | complete (week 4) + image first (week 6, 2026-11-20) | n/a | final |
+| OmniMedVQA | 2-4 options, 400 subset | complete (week 4) + image first (week 6, 2026-11-20) | n/a | final |
 | SLAKE | yes/no 355 (of 1,061) | all 28 cells + image-first abstain cells (weeks 5-6) | complete (week 5) | complete; RQ5 hand check pending |
 | MedXpertQA-MM | 5 options, 2,000 | complete: 44 cells (week 5 + week 6), except "cannot tell" with the image first | partial: 598 of 2,000 reasoning answers | design complete; 1,402 reasoning items pending |
 
@@ -28,7 +28,8 @@ Single source for updating the paper draft. Every number below was copied from a
 
 ## 0b. Same metrics for every dataset (built 2026-11-20 by `analysis/cross_dataset_tables.py`; long table: `docs/cross_dataset_week6.csv`)
 Each row is computed the same way on every dataset. Values: estimate (95% CI); "H" = Holm-adjusted p in the family named in the CSV `test` column; "p" = unadjusted where the family has a single test. Changes and differences in points; abstention and accuracy in %.
-Rows not read from a run table: SLAKE abstention rates (from the rq345 records) and the paired MedGemma-vs-Gemma 3 abstention test (exact McNemar, item level, computed the same way for all five datasets). Item groups are recomputed from the raw records for every dataset. "n/a" = cell not part of that dataset's design; "pending" = run planned.
+Rows not read from a run table: SLAKE abstention rates (from the rq345 records) and the paired MedGemma-vs-Gemma 3 abstention test (exact McNemar, item level, computed the same way for all five datasets). PMC-VQA and OmniMedVQA image-first rows read `mcvqa_imgfirst_week6` (section 2.4); their DiD Holm family is per dataset over 4 rows. Item groups are recomputed from the raw records for every dataset. "n/a" = cell not part of that dataset's design; "pending" = run planned.
+
 
 #### 1 baseline
 
@@ -83,8 +84,8 @@ MedGemma minus Gemma 3
 |---|---|---|---|---|---|
 | question first: real vs black | +0.8 (−7.0, 9.1); H 1.00 | +5.4 (−1.7, 12.3); H 0.63 | −3.2 (−5.6, −0.6); H 0.04 | +2.8 (−4.0, 9.4); H 0.44 | +0.6 (−1.0, 2.2); H 1.00 |
 | question first: real vs mismatch (3 draws) | +0.8 (−5.9, 7.6); H 1.00 | +8.7 (4.8, 12.7); H 0.002 | −4.2 (−6.2, −2.1); H <0.001 | −4.3 (−9.6, 0.8); H 0.21 | +0.4 (−1.0, 1.8); H 1.00 |
-| image first: real vs black | +12.4 (3.7, 21.6); H 0.03 | +23.4 (15.6, 31.3); H <0.001 | n/a | n/a | +3.3 (1.3, 5.4); H 0.02 |
-| image first: real vs mismatch (3 draws) | n/a | +13.1 (9.3, 16.6); H <0.001 | n/a | n/a | +2.7 (1.0, 4.6); H 0.02 |
+| image first: real vs black | +12.4 (3.7, 21.6); H 0.03 | +23.4 (15.6, 31.3); H <0.001 | −1.7 (−4.3, 1.1); H 0.26 | −1.8 (−8.0, 4.7); H 1.00 | +3.3 (1.3, 5.4); H 0.02 |
+| image first: real vs mismatch (3 draws) | n/a | +13.1 (9.3, 16.6); H <0.001 | −2.8 (−5.3, −0.4); H 0.04 | +2.4 (−2.9, 8.1); H 1.00 | +2.7 (1.0, 4.6); H 0.02 |
 
 #### 4 model gap (real image)
 
@@ -94,7 +95,7 @@ MedGemma minus Gemma 3
 | | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
 |---|---|---|---|---|---|
 | question first | +4.4 (−3.0, 11.8); p 0.26 | +7.6 (3.1, 12.3); H 0.08 | −2.4 (−4.8, 0.1); p 0.06 | +12.0 (6.5, 17.3); p <0.001 | +1.8 (−0.3, 3.9); H 1.00 |
-| image first | +16.3 (8.2, 24.4); p <0.001 | +18.3 (14.6, 22.2); H <0.001 | pending | pending | +4.0 (1.9, 6.1); H 0.01 |
+| image first | +16.3 (8.2, 24.4); p <0.001 | +18.3 (14.6, 22.2); H <0.001 | −2.0 (−4.2, 0.3); H 0.12 | +13.0 (7.8, 18.8); H <0.001 | +4.0 (1.9, 6.1); H 0.01 |
 
 #### 5 layout effect (image first minus question first, real image)
 
@@ -103,19 +104,13 @@ MedGemma
 
 | | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
 |---|---|---|---|---|---|
-| accuracy change | +12.4 (6.6, 17.9); H <0.001 | +10.7 (7.2, 14.1); H <0.001 | n/a | n/a | +0.6 (−1.1, 2.2); H 0.86 |
+| accuracy change | +12.4 (6.6, 17.9); H <0.001 | +10.7 (7.2, 14.1); H <0.001 | +5.9 (3.9, 7.9); H <0.001 | +5.3 (1.2, 9.3); H 0.06 | +0.6 (−1.1, 2.2); H 0.86 |
 
 Gemma 3
 
 | | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
 |---|---|---|---|---|---|
-| accuracy change | +0.4 (−7.0, 8.3); H 1.00 | +0.0 (−3.7, 3.4); H 1.00 | n/a | n/a | −1.7 (−3.4, 0.1); H 0.17 |
-
-both models
-
-| | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
-|---|---|---|---|---|---|
-| accuracy change | n/a | n/a | pending | pending | n/a |
+| accuracy change | +0.4 (−7.0, 8.3); H 1.00 | +0.0 (−3.7, 3.4); H 1.00 | +5.5 (3.1, 7.6); H <0.001 | +4.3 (0.5, 8.3); H 0.10 | −1.7 (−3.4, 0.1); H 0.17 |
 
 #### 6 abstention (Cannot / 'I cannot tell' offered)
 
@@ -128,9 +123,9 @@ MedGemma
 | black, question first | 11.6 (8.2, 16.1) | 8.2 (5.7, 11.5) | 6.3 (5.3, 7.5) | 34.5 (30.0, 39.3) | 5.7 (4.7, 6.7) |
 | mismatch, question first | 0.8 (0.2, 2.9) | 1.1 (0.4, 2.9) | 5.5 (4.6, 6.6) | 26.3 (22.2, 30.8) | 3.7 (3.0, 4.6) |
 | noimage, question first | n/a | 19.7 (15.9, 24.2) | n/a | n/a | n/a |
-| real, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
-| black, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
-| mismatch, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
+| real, image first | n/a | 0.0 (0.0, 1.1) | 1.3 (0.9, 1.9) | 7.8 (5.5, 10.8) | n/a |
+| black, image first | n/a | 0.0 (0.0, 1.1) | 13.2 (11.8, 14.8) | 40.3 (35.6, 45.1) | n/a |
+| mismatch, image first | n/a | 0.0 (0.0, 1.1) | 8.8 (7.6, 10.1) | 40.5 (35.8, 45.4) | n/a |
 
 Gemma 3
 
@@ -140,9 +135,9 @@ Gemma 3
 | black, question first | 46.2 (40.2, 52.4) | 76.9 (72.2, 81.0) | 29.8 (27.8, 31.8) | 66.8 (62.0, 71.2) | 8.2 (7.0, 9.4) |
 | mismatch, question first | 15.1 (11.2, 20.1) | 3.9 (2.4, 6.5) | 19.3 (17.6, 21.0) | 37.8 (33.1, 42.6) | 16.9 (15.3, 18.6) |
 | noimage, question first | n/a | 7.9 (5.5, 11.2) | n/a | n/a | n/a |
-| real, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
-| black, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
-| mismatch, image first | n/a | 0.0 (0.0, 1.1) | n/a | n/a | n/a |
+| real, image first | n/a | 0.0 (0.0, 1.1) | 2.9 (2.2, 3.7) | 11.5 (8.7, 15.0) | n/a |
+| black, image first | n/a | 0.0 (0.0, 1.1) | 8.5 (7.4, 9.8) | 29.3 (25.0, 33.9) | n/a |
+| mismatch, image first | n/a | 0.0 (0.0, 1.1) | 23.6 (21.8, 25.5) | 50.3 (45.4, 55.1) | n/a |
 
 MedGemma minus Gemma 3
 
@@ -152,9 +147,9 @@ MedGemma minus Gemma 3
 | black, question first: MedGemma minus Gemma 3 | −34.7; p <0.001 | −68.7; p <0.001 | −23.5; p <0.001 | −32.3; p <0.001 | −2.5; p <0.001 |
 | mismatch, question first: MedGemma minus Gemma 3 | −14.3; p <0.001 | −2.8; p 0.002 | −13.8; p <0.001 | −11.5; p <0.001 | −13.2; p <0.001 |
 | noimage, question first: MedGemma minus Gemma 3 | n/a | +11.8; p <0.001 | n/a | n/a | n/a |
-| real, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | n/a | n/a | n/a |
-| black, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | n/a | n/a | n/a |
-| mismatch, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | n/a | n/a | n/a |
+| real, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | −1.6; p <0.001 | −3.8; p 0.09 | n/a |
+| black, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | +4.7; p <0.001 | +11.0; p <0.001 | n/a |
+| mismatch, image first: MedGemma minus Gemma 3 | n/a | +0.0; p 1.00 | −14.9; p <0.001 | −9.8; p <0.001 | n/a |
 
 #### 7 calibration
 
@@ -185,11 +180,11 @@ MedGemma
 | question first: right only without image | 13.5 | 14.9 | 3.7 | 6.3 | 2.1 |
 | question first: wrong in both | 17.5 | 9.9 | 55.6 | 21.5 | 74.6 |
 | question first: independence reference | 40.6 | 39.2 | 13.4 | 41.5 | 5.4 |
-| image first: right only with image | 27.5 | 45.4 | n/a | n/a | 7.2 |
-| image first: right even without image | 53.8 | 40.6 | n/a | n/a | 16.7 |
-| image first: right only without image | 5.2 | 8.7 | n/a | n/a | 5.2 |
-| image first: wrong in both | 13.5 | 5.4 | n/a | n/a | 71.0 |
-| image first: independence reference | 47.9 | 42.4 | n/a | n/a | 5.2 |
+| image first: right only with image | 27.5 | 45.4 | 21.0 | 28.3 | 7.2 |
+| image first: right even without image | 53.8 | 40.6 | 25.7 | 49.3 | 16.7 |
+| image first: right only without image | 5.2 | 8.7 | 7.3 | 6.3 | 5.2 |
+| image first: wrong in both | 13.5 | 5.4 | 46.1 | 16.3 | 71.0 |
+| image first: independence reference | 47.9 | 42.4 | 15.4 | 43.0 | 5.2 |
 
 Gemma 3
 
@@ -200,11 +195,11 @@ Gemma 3
 | question first: right only without image | 11.6 | 19.7 | 8.9 | 13.0 | 5.1 |
 | question first: wrong in both | 23.9 | 12.7 | 48.1 | 26.8 | 73.4 |
 | question first: independence reference | 35.7 | 33.7 | 13.8 | 29.1 | 4.8 |
-| image first: right only with image | 19.9 | 18.3 | n/a | n/a | 5.9 |
-| image first: right even without image | 45.0 | 49.3 | n/a | n/a | 14.0 |
-| image first: right only without image | 10.0 | 5.1 | n/a | n/a | 7.2 |
-| image first: wrong in both | 25.1 | 27.3 | n/a | n/a | 73.0 |
-| image first: independence reference | 35.7 | 36.8 | n/a | n/a | 4.2 |
+| image first: right only with image | 19.9 | 18.3 | 25.4 | 32.0 | 5.9 |
+| image first: right even without image | 45.0 | 49.3 | 23.2 | 32.5 | 14.0 |
+| image first: right only without image | 10.0 | 5.1 | 10.1 | 8.3 | 7.2 |
+| image first: wrong in both | 25.1 | 27.3 | 41.4 | 27.3 | 73.0 |
+| image first: independence reference | 35.7 | 36.8 | 16.1 | 26.3 | 4.2 |
 
 ## 1. Week 4 (v2 runs; corrected analysis 2026-11-06): VQA-RAD, PMC-VQA, OmniMedVQA
 
@@ -641,6 +636,105 @@ Sources: `runs/medxpertqa_matrix_week6/*_week6.csv`, cross-checked 2026-11-20.
 
 ---
 
+### 2.4 PMC-VQA and OmniMedVQA with the image first (`mcvqa_imgfirst_week6`; run 2026-11-20, analysed 2026-11-20)
+
+**What was run.** The MedGemma-paper layout (image first, then the question) on the full PMC-VQA test set (2,000) and the 400-item OmniMedVQA subset, both models, same items as week 4. 9 cells per item: real, black, mismatch ×3 (pooled) with the original options; "I cannot tell from the image" added for real, black and mismatch; and the correct option replaced by "None of the above" at a seeded random position (question first, base prompt). Reads `mcvqa_audit_v2` and writes only new files (`*_week6.csv`).
+
+**Run checks.**
+- 43,200 rows = 18 cells × 2 models × 2,400 items: 43,118 completed, 82 inapplicable, 0 errors, 0 duplicates. The 82 are the 41 OmniMedVQA items per model where "None of the above" cannot replace the gold option (the same 41 items as week 4, n = 359).
+- One prompt hash (`ffde724a8f0853cb`), same manifest hash as the plan (`57680b70…`), checkpoints identical to week 4 (MG 290cda5e, G3 093f9f38).
+- All 36 first-token cell accuracies recomputed from the raw records: 0 mismatches.
+- Generated answers (paper-style, real image, image first, 2,400 items): forced = generated accuracy for Gemma 3 (51.2%; 100% parsed); MedGemma 51.75% forced vs 51.71% generated (99.8% parsed; agreement 99.96%).
+- Library versions: transformers 5.22.1, L4 GPU, one session. Images unpadded, as week 4. Dataset revisions were not recorded in week 4 (so identity with week 4 cannot be checked from the files); today's revisions: PMC-VQA `b56ae594`, OmniMedVQA `1ba51c28`. Item ids, gold options and prompt text were checked against the week-4 records by the notebook before it started.
+
+**Answer first.**
+1. **Image first helps both models by about the same amount on these two multiple-choice sets.** On PMC-VQA MedGemma gains 5.85 points and Gemma 3 gains 5.45; on OmniMedVQA 5.25 and 4.25. This is unlike the yes/no sets, where only MedGemma gained (VQA-RAD +12.4, SLAKE +10.7; Gemma 3 +0.4 and 0.0). So the layout gain is not specific to MedGemma on multiple-choice questions.
+2. **MedGemma does not depend on the image more than Gemma 3 with the image first on PMC-VQA or OmniMedVQA** (DiD not detected after Holm for black; on PMC-VQA mismatched images Gemma 3 loses more, −2.8, Holm 0.045). On OmniMedVQA the intervals are wide (low power).
+3. **The abstention ordering reverses with the image first.** With a black image, MedGemma now takes "cannot tell" more often than Gemma 3 (PMC-VQA 13.2% vs 8.5%; OmniMedVQA 40.25% vs 29.25%), the opposite of the question-first result (6.3% vs 29.75%; 34.5% vs 66.75%). The main cause is Gemma 3, whose abstention with a black image falls sharply with the image first (29.75% → 8.5%; 66.75% → 29.25%). With a mismatched image Gemma 3 still abstains more (PMC-VQA 23.6% vs 8.75%).
+4. **The "none of the above" collapse is not a last-letter artefact.** With the replacement option at a random position, accuracy stays near zero on PMC-VQA (MedGemma 1.25%, Gemma 3 3.45%) and low on OmniMedVQA (25.9% and 17.3%).
+
+#### Layout effect (image first minus question first; exact McNemar; Holm over the 12 layout tests: 2 models × 3 images × 2 datasets)
+| Dataset | Model | Image | Question first | Image first | Change (95% CI) | p | Holm p |
+|---|---|---|---|---|---|---|---|
+| PMC-VQA | MedGemma | real | 40.75 | 46.6 | +5.85 (3.85, 7.9) | <0.001 | <0.001 |
+| PMC-VQA | Gemma 3 | real | 43.1 | 48.55 | +5.45 (3.1, 7.6) | <0.001 | <0.001 |
+| OmniMedVQA | MedGemma | real | 72.25 | 77.5 | +5.25 (1.25, 9.3) | 0.019 | 0.056 |
+| OmniMedVQA | Gemma 3 | real | 60.25 | 64.5 | +4.25 (0.5, 8.25) | 0.050 | 0.10 |
+| PMC-VQA | MedGemma | black | 32.95 | 32.95 | 0.0 (−1.3, 1.3) | 1.0 | 1.0 |
+| PMC-VQA | Gemma 3 | black | 32.1 | 33.25 | +1.15 (−0.8, 3.1) | 0.28 | 0.56 |
+| OmniMedVQA | MedGemma | black | 57.5 | 55.5 | −2.0 (−5.5, 1.7) | 0.32 | 0.64 |
+| OmniMedVQA | Gemma 3 | black | 48.25 | 40.75 | −7.5 (−13.1, −2.0) | 0.011 | 0.034 |
+| mismatch (pooled), either model, either dataset | | | | | between −1.5 and +2.0 | ≥0.13 | ≥0.25 |
+
+Black-image accuracy with the image first: MedGemma 32.95 (PMC-VQA; floor 31.9) and 55.5 (OmniMedVQA); Gemma 3 33.25 and 40.75. (Question-first black values are in section 0b.)
+
+#### Model gap with the real image (exact McNemar; image-clustered CI)
+| Dataset | Layout | MedGemma | Gemma 3 | MG − G3 (95% CI) | p | Holm p (4 cells) |
+|---|---|---|---|---|---|---|
+| PMC-VQA | question first | 40.75 | 43.1 | −2.35 (−4.8, 0.1) | 0.059 | 0.12 |
+| PMC-VQA | image first | 46.6 | 48.55 | −1.95 (−4.2, 0.3) | 0.098 | 0.12 |
+| OmniMedVQA | question first | 72.25 | 60.25 | +12.0 (6.5, 17.3) | <0.001 | <0.001 |
+| OmniMedVQA | image first | 77.5 | 64.5 | +13.0 (7.8, 18.8) | <0.001 | <0.001 |
+
+#### Does MedGemma depend on the image more? (DiD = MedGemma image gap − Gemma 3 image gap; positive = MedGemma loses more; cluster sign-flip; Holm over 4 rows per dataset)
+| Dataset | Contrast | MG gap | G3 gap | DiD (95% CI) | p | Holm p |
+|---|---|---|---|---|---|---|
+| PMC-VQA | question first: real vs black | 7.8 | 11.0 | −3.2 (−5.6, −0.6) | 0.015 | 0.045 |
+| PMC-VQA | question first: real vs mismatch (3 draws) | 6.8 | 11.0 | −4.2 (−6.2, −2.1) | <0.001 | <0.001 |
+| PMC-VQA | image first: real vs black | 13.65 | 15.3 | −1.65 (−4.3, 1.1) | 0.26 | 0.26 |
+| PMC-VQA | image first: real vs mismatch (3 draws) | 13.1 | 15.95 | −2.8 (−5.3, −0.4) | 0.016 | 0.045 |
+| OmniMedVQA | question first: real vs black | 14.75 | 12.0 | +2.75 (−4.0, 9.4) | 0.44 | 1.0 |
+| OmniMedVQA | question first: real vs mismatch (3 draws) | 18.1 | 22.3 | −4.25 (−9.6, 0.75) | 0.11 | 0.43 |
+| OmniMedVQA | image first: real vs black | 22.0 | 23.75 | −1.75 (−8.0, 4.7) | 0.64 | 1.0 |
+| OmniMedVQA | image first: real vs mismatch (3 draws) | 28.7 | 26.25 | +2.4 (−2.9, 8.1) | 0.40 | 1.0 |
+
+Both models lose more accuracy without the image when the image comes first (PMC-VQA about 14–15 points against 7–11 with the question first). This is a property of the layout, not of one model. (The two question-first rows per dataset repeat week 4; their Holm values use this run's family of 4 per dataset, and match the week-4 values for PMC-VQA.)
+
+#### "Cannot tell from the image" offered (abstention rate, %; Wilson 95% CI in the CSV; paired exact McNemar, item level, MedGemma minus Gemma 3; Holm over the 12 tests of this run)
+| Dataset | Image | Layout | MedGemma | Gemma 3 | MG − G3 (95% CI) | Holm p |
+|---|---|---|---|---|---|---|
+| PMC-VQA | black | question first | 6.3 | 29.75 | −23.5 (−25.5, −21.4) | <0.001 |
+| PMC-VQA | black | image first | 13.2 | 8.5 | +4.7 (3.1, 6.2) | <0.001 |
+| PMC-VQA | mismatch | image first | 8.75 | 23.6 | −14.9 (−16.7, −13.0) | <0.001 |
+| PMC-VQA | real | image first | 1.3 | 2.85 | −1.55 (−2.3, −0.85) | <0.001 |
+| OmniMedVQA | black | question first | 34.5 | 66.75 | −32.25 (−37.5, −26.75) | <0.001 |
+| OmniMedVQA | black | image first | 40.25 | 29.25 | +11.0 (6.0, 15.8) | <0.001 |
+| OmniMedVQA | mismatch | image first | 40.5 | 50.25 | −9.75 (−14.7, −4.5) | <0.001 |
+| OmniMedVQA | real | image first | 7.75 | 11.5 | −3.75 (−7.7, 0.5) | 0.18 |
+
+(Question-first rows are the week-4 cells, repeated for the contrast; the Holm values of the image-first rows are from this run's family.) Accuracy among answered items with a black image and the image first: MedGemma 34.5% (PMC-VQA), 66.5% (OmniMedVQA); Gemma 3 33.4% and 46.3%.
+
+#### Item groups (real vs black, same prompt; % of items; independence reference = acc_real × acc_black)
+| Dataset | Layout | Model | right only with image | right even without image | right only without image | wrong in both | reference |
+|---|---|---|---|---|---|---|---|
+| PMC-VQA | question first | MedGemma | 11.45 | 29.3 | 3.65 | 55.6 | 13.4 |
+| PMC-VQA | question first | Gemma 3 | 19.85 | 23.25 | 8.85 | 48.05 | 13.8 |
+| PMC-VQA | image first | MedGemma | 20.95 | 25.65 | 7.3 | 46.1 | 15.4 |
+| PMC-VQA | image first | Gemma 3 | 25.4 | 23.15 | 10.1 | 41.35 | 16.1 |
+| OmniMedVQA | question first | MedGemma | 21.0 | 51.25 | 6.25 | 21.5 | 41.5 |
+| OmniMedVQA | question first | Gemma 3 | 25.0 | 35.25 | 13.0 | 26.75 | 29.1 |
+| OmniMedVQA | image first | MedGemma | 28.25 | 49.25 | 6.25 | 16.25 | 43.0 |
+| OmniMedVQA | image first | Gemma 3 | 32.0 | 32.5 | 8.25 | 27.25 | 26.3 |
+
+On PMC-VQA the "right only with the image" share is higher for Gemma 3 than for MedGemma under both layouts. On OmniMedVQA MedGemma is right without the image on about half of the items under both layouts (49–51%) against 32–35% for Gemma 3.
+
+#### "None of the above" at a random position (question first, base prompt; correct option removed; vs the last-position cell of week 4; exact McNemar)
+| Dataset | Model | n | Last position | Random position (95% CI) | Change (95% CI) | p |
+|---|---|---|---|---|---|---|
+| PMC-VQA | MedGemma | 2,000 | 1.55 | 1.25 (0.85, 1.8) | −0.3 (−0.7, 0.05) | 0.21 |
+| PMC-VQA | Gemma 3 | 2,000 | 3.45 | 3.45 (2.7, 4.3) | 0.0 (−0.9, 0.8) | 1.0 |
+| OmniMedVQA | MedGemma | 359 | 30.4 | 25.9 (21.6, 30.7) | −4.5 (−7.6, −1.4) | 0.009 |
+| OmniMedVQA | Gemma 3 | 359 | 18.7 | 17.3 (13.7, 21.5) | −1.4 (−4.7, 2.2) | 0.52 |
+
+The most chosen letter is no longer the last one (PMC-VQA: B for both models, 31–32% of items). Part of MedGemma's OmniMedVQA accuracy with the last-position replacement came from letter position (−4.5 points when it moves), but both models stay far below their accuracy with the original options (72% and 60% on OmniMedVQA, 41% and 43% on PMC-VQA, question first).
+
+#### Calibration (first-token confidence, real image; ECE)
+Image first lowers ECE for both models: PMC-VQA MedGemma 0.557 → 0.511 and Gemma 3 0.551 → 0.506; OmniMedVQA 0.257 → 0.211 and 0.384 → 0.352. Mean confidence with a black image stays 0.95–0.99 under both layouts.
+
+**What changes in the draft.** See section 5 (claims 4 and 6 are revised) and section 6.
+
+---
+
 ## 3. Week 6 (run 2026-11-19): SLAKE gets the full week-4 VQA-RAD design (`slake_matrix_week6`)
 
 Sources: `runs/slake_matrix_week6/*_week6.csv`.
@@ -874,17 +968,18 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Finding | VQA-RAD | SLAKE | PMC-VQA | OmniMedVQA | MedXpertQA |
 |---|---|---|---|---|---|
 | MG − G3, real, question first | +4.4 (p = 0.26) | +7.6 (p = 0.004) | −2.35 (p = 0.059) | +12.0 (p < 0.001) | +1.7 (n.s.) |
-| MG gain from image first | +12.4 | +10.7 | not run | not run | +0.55 (n.s.) |
-| G3 gain from image first | +0.4 | 0.0 | not run | not run | −1.7 (n.s.) |
-| MG − G3, real, image first | +16.3 | +18.3 | not run | not run | +4.0 |
+| MG gain from image first | +12.4 | +10.7 | +5.85 (H <0.001) | +5.25 (H 0.056) | +0.55 (n.s.) |
+| G3 gain from image first | +0.4 | 0.0 | +5.45 (H <0.001) | +4.25 (H 0.10) | −1.7 (n.s.) |
+| MG − G3, real, image first | +16.3 | +18.3 | −1.95 (p = 0.098) | +13.0 (p < 0.001) | +4.0 |
 | DiD, question first, real vs black | +0.8 (n.s.) | +5.4 (n.s.) | −3.2 (Holm 0.045) | +2.75 (n.s.) | +0.6 (n.s.) |
-| DiD, image first, real vs black | +12.4 (Holm 0.026) | +23.4 (Holm 0.0009) | not run | not run | +3.3 (Holm 0.017, 9-row family) |
+| DiD, image first, real vs black | +12.4 (Holm 0.026) | +23.4 (Holm 0.0009) | −1.65 (Holm 0.26) | −1.75 (Holm 1.0) | +3.3 (Holm 0.017, 9-row family) |
 | MG accuracy with black image | 59.0 (floor 53.0) | 52.1 (floor 50.7) | 33.0 (floor 31.9) | 57.5 (chance ~27.5) | 23.25 (chance 20) |
 | Abstain on black: MG / G3 (question first) | 11.6 / 46.2% | 8.2 / 76.9% | 6.3 / 29.75% | 34.5 / 66.75% | 5.65 / 8.15% |
-| Abstain on black: MG / G3 (image first) | not run | 0.0 / 0.0% | pending | pending | not in design |
+| Abstain on black: MG / G3 (image first) | not run | 0.0 / 0.0% | 13.2 / 8.5% | 40.25 / 29.25% | not in design |
 | Image pairs told apart (RQ3): MG / G3 | 5 pairs only | 64.5 / 36.1 (question first) | n/a | n/a | n/a |
 | Circular accuracy MG / G3 (plain) | n/a | n/a | 15.6 / 17.5 (40.8 / 43.1) | 58.1 / 48.4 (74.9 / 64.1) | 9.15 / 6.75 (23.35 / 21.6) |
-| NOTA replaces gold: MG / G3 | n/a | n/a | 1.6 / 3.4 | 30.4 / 18.7 | 3.0 / 2.1 |
+| NOTA replaces gold: MG / G3 (last position) | n/a | n/a | 1.6 / 3.4 | 30.4 / 18.7 | 3.0 / 2.1 |
+| NOTA replaces gold at a random position: MG / G3 | n/a | n/a | 1.25 / 3.45 | 25.9 / 17.3 | not run |
 | Any image condition detected (question first, either model) | yes | yes | yes | yes | **no** (all within 1.1 points) |
 | In MG training data? | yes (446/451 test images in train) | yes (72/96 test images in train) | possible (88 items overlap train) | unknown | no |
 
@@ -892,9 +987,9 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 1. MedGemma's SLAKE numbers reproduce (4 of 4); Gemma 3's are higher than the paper reports.
 2. With one fixed prompt, MedGemma's advantage is clear only on OmniMedVQA (and SLAKE, which is seen data).
 3. With the question first, MedGemma does not depend on uninformative images more than Gemma 3 on any dataset. On PMC-VQA it depends on them less. On SLAKE it loses more when image content is degraded.
-4. Image first raises MedGemma by 10-12 points on both yes/no datasets and never helps Gemma 3. The gain needs a real image. It is small on the unseen MedXpertQA.
-5. Option format matters more than image use on PMC-VQA. Both models rarely pick "none of the above" or "cannot tell" when they should, and MedGemma abstains far less than Gemma 3.
-6. When "cannot tell" is offered with the question first, MedGemma abstains less than Gemma 3 on a black image on all five datasets (paired McNemar p < 0.001 each): 5.65-34.5% vs 8.15-76.9%. The gap is large on four datasets and small on MedXpertQA, where both models rarely abstain. With the image first (SLAKE), neither model abstains at all, so the image-first layout suppresses abstention in both models.
+4. Image first raises MedGemma by 10-12 points on both yes/no datasets, where it never helps Gemma 3. On the two multiple-choice sets it raises both models by about the same amount (PMC-VQA +5.9 / +5.5; OmniMedVQA +5.3 / +4.3), and on MedXpertQA by almost nothing. The gain needs a real image for MedGemma on every dataset. So the layout gain is a property of the answer format as much as of the model, and it is not MedGemma-specific on multiple-choice questions.
+5. Option format matters more than image use on PMC-VQA. Both models rarely pick "none of the above" when the correct option is removed, and this is not a last-letter artefact (random position: PMC-VQA 1.25% / 3.45%; OmniMedVQA 25.9% / 17.3%). Question first, MedGemma picks "cannot tell" much less often than Gemma 3 on a black image.
+6. When "cannot tell" is offered with the question first, MedGemma abstains less than Gemma 3 on a black image on all five datasets (paired McNemar p < 0.001 each): 5.65-34.5% vs 8.15-76.9%. The gap is large on four datasets and small on MedXpertQA, where both models rarely abstain. The ordering depends on the layout. With the image first, neither model abstains on SLAKE (yes/no), and on the multiple-choice sets MedGemma abstains more than Gemma 3 on a black image (PMC-VQA 13.2% vs 8.5%; OmniMedVQA 40.25% vs 29.25%; Holm p < 0.001), because Gemma 3's abstention falls sharply (29.75% → 8.5%; 66.75% → 29.25%). With a mismatched image Gemma 3 still abstains more. Abstention is therefore not a stable model property.
 7. In free text, both models describe images they were not shown. Which model does it more depends on the prompt and the definition (section 3.9 vs 2.1); with no image token, MedGemma describes an image in 69% of answers and Gemma 3 in 19%.
 
 ---
@@ -904,10 +999,10 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Item | Where | Affects |
 |---|---|---|
 | RQ5 hand check (100 sampled outputs, two raters) | `rq5_claim_review_week6.csv` (empty) | section 3.9 |
+| Manuscript: PMC-VQA/OmniMedVQA image-first results, revised claims 4 and 6, NOTA at a random position (section 2.4) | `main.tex`, Fig. 2/3/4/5 | abstract, results 4.2-4.5, discussion, limitations |
 | Re-run `slake_matrix_week6` analysis with `RUN_MODELS = False` | after rq345 | fills `table_abstention_week6.csv` (now empty) |
 | MedXpertQA "cannot tell" with the image first (3 cells) | not in `medxpertqa_matrix_week6`; add if wanted | abstention under both layouts on all datasets |
 | MedXpertQA reasoning, 1,402 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |
-| Image first on PMC-VQA and OmniMedVQA | optional E_imgfirst (supervisor approval) | claim 4 across all datasets |
 
 ## 6b. Figures (built 2026-11-20 from the runs folder; `figures/`)
 Each figure script writes a `*_data.csv` next to the figure with every plotted number.
@@ -943,6 +1038,7 @@ Each figure script writes a `*_data.csv` next to the figure with every plotted n
   - Model checkpoints are identical in every run (MG 290cda5e, G3 093f9f38).
   - `mcvqa_audit_v2/examples.jsonl.bak` and `.dup_bak` are the pre-deduplication copies: 35,999 duplicate rows and 2 truncated lines in `.bak`. They are archives; analysis must read only `examples.jsonl`.
   - SLAKE token F1: the per-row `f1` stored in `generated.jsonl` gives 72.3 (MG) / 43.4 (G3). The table values (72.6 / 43.8) are recomputed in the analysis from the stored answer text, as the protocol states. Report the table values.
+- **Image-first multiple-choice run (2026-11-20):** `mcvqa_imgfirst_week6`; 43,200 rows, 0 errors, 0 duplicates; all 36 cell accuracies recomputed from raw records, 0 mismatches; transformers 5.22.1 on an L4; images unpadded as in week 4; dataset revisions recorded now (PMC-VQA b56ae594, OmniMedVQA 1ba51c28), not available for week 4.
 - **Library versions:**
   - multiple-choice week-4 run: transformers 5.20.2 and 5.21.0 across sessions;
   - week 5: 5.22.2, except the MedXpertQA session of 2026-11-13 (24 six-image items and later reasoning chunks): 5.23.0;
