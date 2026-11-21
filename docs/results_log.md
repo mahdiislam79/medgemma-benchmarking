@@ -22,7 +22,7 @@ Single source for updating the paper draft. Every number below was copied from a
 | PMC-VQA | 4 options, 2,000 | complete (week 4) + image first (week 6, 2026-11-20) | n/a | final |
 | OmniMedVQA | 2-4 options, 400 subset | complete (week 4) + image first (week 6, 2026-11-20) | n/a | final |
 | SLAKE | yes/no 355 (of 1,061) | all 28 cells + image-first abstain cells (weeks 5-6) | complete (week 5) | complete; RQ5 hand check pending |
-| MedXpertQA-MM | 5 options, 2,000 | complete: 44 cells (week 5 + week 6), except "cannot tell" with the image first | partial: 598 of 2,000 reasoning answers | design complete; 1,402 reasoning items pending |
+| MedXpertQA-MM | 5 options, 2,000 | complete: 44 cells (week 5 + week 6), except "cannot tell" with the image first | complete: 2,000 reasoning answers per model (2026-11-21) | complete |
 
 ---
 
@@ -488,17 +488,18 @@ Sources: `runs/medxpertqa_repro_week5/table_medx_*_week5.csv`.
 
 **Status (cross-checked against the runs folder, 2026-11-20).**
 - The 24 six-image items that failed on 2026-11-11 have been re-run. Every first-token and short-answer cell now has n = 2,000. The re-run session used transformers 5.23.0; the rest of the run used 5.22.2. This replaces the n = 1,976 numbers in earlier versions of this log.
-- The paper reasoning cell covers the first 598 items (MM-0 to MM-597), not a random sample. 1,402 items per model remain.
+- The paper reasoning cell is complete (2,000 items per model; checked 2026-11-21 from `completion_matrix_week5.csv`: 28,000 completed rows per model, none pending). Sessions: transformers 5.22.2 (2026-11-11), 5.23.0 (2026-11-13, 2026-11-20). Model and dataset revisions unchanged (`provenance_check_week5.json`). 480 first-token and 100 generation errors (IndexError on the six-image items) are in `failures.jsonl` / `generated.jsonl.failures`; all were retried and completed. The earlier 598-item numbers (MG 22.7, G3 24.75, gap −2.0) are superseded.
 
-**Paper reasoning (chain of thought, image first; partial, n = 598):**
+**Paper reasoning (chain of thought, image first; complete, n = 2,000):**
 
 | Model | n | Ours (95% CI) | Paper | Paper inside CI |
 |---|---|---|---|---|
-| MG | 598 | 22.7 (19.6-26.3) | 24.4 | yes (provisional) |
-| G3 | 598 | 24.75 (21.5-28.4) | 22.3 | yes (provisional) |
+| MG | 2,000 | 24.1 (22.3-26.0) | 24.4 | yes |
+| G3 | 2,000 | 22.35 (20.6-24.2) | 22.3 | yes |
 
-- Unparsed answers: MG 0.5%, G3 0.2%. Hit the token limit: MG 0.3%, G3 0.2%.
-- **MG − G3, reasoning:** −2.0 (−6.4 to 2.2), McNemar p = 0.39 (75 / 87). With the paper's own protocol, Gemma 3 is not behind MedGemma on these 598 items (low power).
+- Unparsed answers (counted wrong): MG 1.15%, G3 0.25%. Hit the 1,024-token limit: MG 1.0%, G3 0.1%. Lenient parse: MG 24.2, G3 22.35.
+- **MG − G3, reasoning:** +1.75 (−0.45 to 4.0), exact McNemar p = 0.14, Holm 1.0 over the 14-row F4 family (288 / 253). Published gap +2.1. Not detected (low power).
+- **By group (reasoning):** MG 24.0 single (1,513) / 26.2 multi (325) / 21.0 figure options (162; 6.2% unparsed, 4.9% at the token limit); G3 22.3 / 23.4 / 21.0.
 - The paper's target is the MM subset: Nature Medicine Table 1 lists MedXpertQA under visual question answering with 2,000 examples, and Table 2 labels the column "MedXpertQA multimodal (OOD)".
 
 **Short answers and first-token cells** (all n = 2,000):
@@ -527,7 +528,7 @@ Sources: `runs/medxpertqa_repro_week5/table_medx_*_week5.csv`.
   - image first, real vs black: +3.3 (1.25 to 5.4), Holm 0.0076 (MG gap +2.05, G3 gap −1.25);
   - image first, real vs mismatch (3): +2.7 (0.97 to 4.6), Holm 0.0076;
   - question first: +0.6 (black) and +0.4 (mismatch), Holm 0.99.
-- **Protocol (F2), reasoning − direct, 598 items:** MG −2.2 (−5.35 to 1.2), p = 0.24; G3 +3.2 (−0.7 to 6.9), p = 0.10, Holm 0.21. Low power.
+- **Protocol (F2), reasoning − direct short answer, image first, 2,000 items:** MG +0.15 (−1.65 to 1.9), p = 0.92; G3 +2.45 (0.45 to 4.3), p = 0.016, Holm 0.031. The report's step-by-step prompt (different system message and wording as well as reasoning) helps Gemma 3 but not MedGemma, so the model gap shrinks from +4.05 (direct, Holm 0.004) to +1.75 (reasoning).
 - **Scoring:** forced vs generated agreement 99.5-99.85%, parse rate 100%.
 
 ### 2.3 MedXpertQA-MM: full week-4 design (`medxpertqa_matrix_week6`; complete 2026-11-20)
@@ -1019,10 +1020,10 @@ Pooled over rot1-3; image-clustered bootstrap CI.
 | Item | Where | Affects |
 |---|---|---|
 | RQ5 hand check (100 sampled outputs, two raters) | `rq5_claim_review_week6.csv` (empty) | section 3.9 |
-| Manuscript v3.6 (2026-11-20): v3.5 figures; second-review fixes (claims, layout-by-model test, cross-session caveat, training-exposure confound, abstention mass, overlap, limitations, Appendix H versions). Validation Studies track (14 pages; main text ends p.13). Open: same-session MC control, MedXpertQA reproduction (598-item \\tbd), rater hand check, echo layout, appendices B/C/E/F/G, bibliography checks | `main.tex` | partly done |
+| Manuscript v3.6 (2026-11-20): v3.5 figures; second-review fixes (claims, layout-by-model test, cross-session caveat, training-exposure confound, abstention mass, overlap, limitations, Appendix H versions). Validation Studies track (14 pages; main text ends p.13). Open: same-session MC control, rater hand check, echo layout, appendices B/C/E/F/G, bibliography checks | `main.tex` | partly done |
 | Re-run `slake_matrix_week6` analysis with `RUN_MODELS = False` | after rq345 | fills `table_abstention_week6.csv` (now empty) |
 | MedXpertQA "cannot tell" with the image first (3 cells) | not in `medxpertqa_matrix_week6`; add if wanted | abstention under both layouts on all datasets |
-| MedXpertQA reasoning, 1,402 items per model | `medxpertqa_repro_week5` chunks | reproduction claim |
+| Manuscript v3.8 (2026-11-21): MedXpertQA reproduction on all 2,000 items (sec. 4.1; reproduction table, text and provenance in the appendices); authors and new title from the user's upload. Main text still ends p.13 | `main.tex` | done |
 
 ## 6b. Figures (built 2026-11-20 from the runs folder; `figures/`)
 Each figure script writes a `*_data.csv` next to the figure with every plotted number.
