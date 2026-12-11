@@ -3,6 +3,7 @@
 | Notebook | What it does | Default |
 |---|---|---|
 | `medgemma_vqarad_audit_v2_week4.ipynb` | Week-4 analysis of the recorded `vqarad_audit_v2` run: record checks, paired model test, image-dependence DiD, pooled mismatch, abstention, calibration, exposure, natural-pair candidates | `RUN_MODELS = False` (CPU, nothing re-scored) |
+| `imgfirst_complete_week10.ipynb` | Week 10 (GPU): runs every recorded question-first cell again with the image first on all six datasets, with an anchor check against the recorded runs, completion records and both-layout tables. Needs `repro_utils.py`, `matrix_utils.py`, `week7_utils.py` from the Drive folder (not yet in `helpers/`). Its own CSVs on Drive are incomplete; use `results/week10/`. | `PARTS` lists the datasets for a session; resumable |
 | `medgemma_mcvqa_audit_v2_week4.ipynb` | Week-4 analysis of the recorded `mcvqa_audit_v2` run: revised Holm families, corrected flip rate, paired model test, DiD, circular evaluation, abstention, calibration, source-balanced, subgroup gaps, PMC exposure, record checks; optional `E_imgfirst` stage | `RUN_MODELS = False` (CPU, nothing re-scored) |
 
 ## Provenance: REBUILT, not original files

@@ -1,0 +1,13 @@
+dataset,model,measure,n,qf,imgf,change,gained,lost,p,p_holm_over_12
+PMC-VQA,medgemma-4b-it,"circular, real",2000,15.55,24.05,8.5,253,83,0.0,0.0
+PMC-VQA,medgemma-4b-it,NOTA replaces correct,2000,1.55,3.85,2.3,64,18,0.0,0.0
+PMC-VQA,gemma-3-4b-it,"circular, real",2000,17.45,26.1,8.65,238,65,0.0,0.0
+PMC-VQA,gemma-3-4b-it,NOTA replaces correct,2000,3.45,8.2,4.75,136,41,0.0,0.0
+OmniMedVQA,medgemma-4b-it,"circular, real",351,58.1197,69.2308,11.1111,53,14,0.0,0.0
+OmniMedVQA,medgemma-4b-it,NOTA replaces correct,359,30.3621,49.8607,19.4986,90,20,0.0,0.0
+OmniMedVQA,gemma-3-4b-it,"circular, real",351,48.433,54.9858,6.5527,43,20,0.0052,0.0258
+OmniMedVQA,gemma-3-4b-it,NOTA replaces correct,359,18.663,34.5404,15.8774,80,23,0.0,0.0
+MedXpertQA,medgemma-4b-it,"circular, real",2000,9.15,9.55,0.4,64,56,0.523,1.0
+MedXpertQA,medgemma-4b-it,NOTA replaces correct,2000,3.0,3.9,0.9,39,21,0.0273,0.1094
+MedXpertQA,gemma-3-4b-it,"circular, real",2000,6.75,6.8,0.05,53,52,1.0,1.0
+MedXpertQA,gemma-3-4b-it,NOTA replaces correct,2000,2.1,2.75,0.65,36,23,0.1175,0.3524

@@ -1,0 +1,73 @@
+dataset,layout,image,model,measure,n,pct
+PMC-VQA,QF,real,gemma-3-4b-it,circular accuracy,2000,17.45
+PMC-VQA,QF,real,medgemma-4b-it,circular accuracy,2000,15.55
+PMC-VQA,QF,black,gemma-3-4b-it,circular accuracy,2000,7.55
+PMC-VQA,QF,black,medgemma-4b-it,circular accuracy,2000,9.9
+PMC-VQA,QF,real,gemma-3-4b-it,correct option replaced by NOTA,2000,3.45
+PMC-VQA,QF,real,medgemma-4b-it,correct option replaced by NOTA,2000,1.55
+PMC-VQA,QF,real,gemma-3-4b-it,NOTA added as a wrong option,2000,43.8
+PMC-VQA,QF,real,medgemma-4b-it,NOTA added as a wrong option,2000,39.1
+PMC-VQA,QF,real,gemma-3-4b-it,one wrong option dropped,2000,49.9
+PMC-VQA,QF,real,medgemma-4b-it,one wrong option dropped,2000,49.95
+PMC-VQA,QF,real,gemma-3-4b-it,absurd option added,2000,48.3
+PMC-VQA,QF,real,medgemma-4b-it,absurd option added,2000,46.55
+PMC-VQA,IF,real,gemma-3-4b-it,circular accuracy,2000,26.1
+PMC-VQA,IF,real,medgemma-4b-it,circular accuracy,2000,24.05
+PMC-VQA,IF,black,gemma-3-4b-it,circular accuracy,2000,8.0
+PMC-VQA,IF,black,medgemma-4b-it,circular accuracy,2000,8.5
+PMC-VQA,IF,real,gemma-3-4b-it,correct option replaced by NOTA,2000,8.2
+PMC-VQA,IF,real,medgemma-4b-it,correct option replaced by NOTA,2000,3.85
+PMC-VQA,IF,real,gemma-3-4b-it,NOTA added as a wrong option,2000,48.6
+PMC-VQA,IF,real,medgemma-4b-it,NOTA added as a wrong option,2000,46.3
+PMC-VQA,IF,real,gemma-3-4b-it,one wrong option dropped,2000,55.15
+PMC-VQA,IF,real,medgemma-4b-it,one wrong option dropped,2000,54.8
+PMC-VQA,IF,real,gemma-3-4b-it,absurd option added,2000,53.75
+PMC-VQA,IF,real,medgemma-4b-it,absurd option added,2000,52.3
+OmniMedVQA,QF,real,gemma-3-4b-it,circular accuracy,351,48.433
+OmniMedVQA,QF,real,medgemma-4b-it,circular accuracy,351,58.12
+OmniMedVQA,QF,black,gemma-3-4b-it,circular accuracy,351,20.513
+OmniMedVQA,QF,black,medgemma-4b-it,circular accuracy,351,37.892
+OmniMedVQA,QF,real,gemma-3-4b-it,correct option replaced by NOTA,359,18.663
+OmniMedVQA,QF,real,medgemma-4b-it,correct option replaced by NOTA,359,30.362
+OmniMedVQA,QF,real,gemma-3-4b-it,NOTA added as a wrong option,400,58.75
+OmniMedVQA,QF,real,medgemma-4b-it,NOTA added as a wrong option,400,67.0
+OmniMedVQA,QF,real,gemma-3-4b-it,one wrong option dropped,359,70.195
+OmniMedVQA,QF,real,medgemma-4b-it,one wrong option dropped,359,79.109
+OmniMedVQA,QF,real,gemma-3-4b-it,absurd option added,400,68.0
+OmniMedVQA,QF,real,medgemma-4b-it,absurd option added,400,77.75
+OmniMedVQA,IF,real,gemma-3-4b-it,circular accuracy,351,54.986
+OmniMedVQA,IF,real,medgemma-4b-it,circular accuracy,351,69.231
+OmniMedVQA,IF,black,gemma-3-4b-it,circular accuracy,351,23.647
+OmniMedVQA,IF,black,medgemma-4b-it,circular accuracy,351,33.333
+OmniMedVQA,IF,real,gemma-3-4b-it,correct option replaced by NOTA,359,34.54
+OmniMedVQA,IF,real,medgemma-4b-it,correct option replaced by NOTA,359,49.861
+OmniMedVQA,IF,real,gemma-3-4b-it,NOTA added as a wrong option,400,61.75
+OmniMedVQA,IF,real,medgemma-4b-it,NOTA added as a wrong option,400,73.25
+OmniMedVQA,IF,real,gemma-3-4b-it,one wrong option dropped,359,72.702
+OmniMedVQA,IF,real,medgemma-4b-it,one wrong option dropped,359,82.73
+OmniMedVQA,IF,real,gemma-3-4b-it,absurd option added,400,75.5
+OmniMedVQA,IF,real,medgemma-4b-it,absurd option added,400,83.0
+MedXpertQA,QF,real,gemma-3-4b-it,circular accuracy,2000,6.75
+MedXpertQA,QF,real,medgemma-4b-it,circular accuracy,2000,9.15
+MedXpertQA,QF,black,gemma-3-4b-it,circular accuracy,2000,7.1
+MedXpertQA,QF,black,medgemma-4b-it,circular accuracy,2000,9.1
+MedXpertQA,QF,real,gemma-3-4b-it,correct option replaced by NOTA,2000,2.1
+MedXpertQA,QF,real,medgemma-4b-it,correct option replaced by NOTA,2000,3.0
+MedXpertQA,QF,real,gemma-3-4b-it,NOTA added as a wrong option,2000,20.65
+MedXpertQA,QF,real,medgemma-4b-it,NOTA added as a wrong option,2000,22.6
+MedXpertQA,QF,real,gemma-3-4b-it,one wrong option dropped,2000,28.05
+MedXpertQA,QF,real,medgemma-4b-it,one wrong option dropped,2000,30.3
+MedXpertQA,QF,real,gemma-3-4b-it,absurd option added,2000,26.5
+MedXpertQA,QF,real,medgemma-4b-it,absurd option added,2000,27.65
+MedXpertQA,IF,real,gemma-3-4b-it,circular accuracy,2000,6.8
+MedXpertQA,IF,real,medgemma-4b-it,circular accuracy,2000,9.55
+MedXpertQA,IF,black,gemma-3-4b-it,circular accuracy,2000,6.2
+MedXpertQA,IF,black,medgemma-4b-it,circular accuracy,2000,7.9
+MedXpertQA,IF,real,gemma-3-4b-it,correct option replaced by NOTA,2000,2.75
+MedXpertQA,IF,real,medgemma-4b-it,correct option replaced by NOTA,2000,3.9
+MedXpertQA,IF,real,gemma-3-4b-it,NOTA added as a wrong option,2000,19.65
+MedXpertQA,IF,real,medgemma-4b-it,NOTA added as a wrong option,2000,24.0
+MedXpertQA,IF,real,gemma-3-4b-it,one wrong option dropped,2000,25.4
+MedXpertQA,IF,real,medgemma-4b-it,one wrong option dropped,2000,29.7
+MedXpertQA,IF,real,gemma-3-4b-it,absurd option added,2000,25.55
+MedXpertQA,IF,real,medgemma-4b-it,absurd option added,2000,27.9
