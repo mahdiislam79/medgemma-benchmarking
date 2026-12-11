@@ -2,6 +2,12 @@
 
 One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fixes_week4.md`.
 
+## 2026-12-11
+- Week-10 image-first completion added: `notebooks/imgfirst_complete_week10.ipynb` (outputs stripped; the copy with outputs stays on Drive). It mirrors every recorded question-first cell with the image first on all six datasets (runs `*_imgfirst_week10` on Drive; 291,204 records). It imports helpers that are not yet in `helpers/` (`repro_utils`, `matrix_utils`, `week7_utils`).
+- `results/week10/`: derived tables recomputed from the raw records (the notebook's own CSVs on Drive were written once in the first session and cover only VQA-RAD and SLAKE, except the options table).
+- `docs/results_log_section10_imgfirst_complete.md`: results and run checks for week 10.
+- `experiments.csv`: six week-10 rows.
+
 ## 2026-11-06
 - Week-4 code added as the current working copies, REBUILT from the project's text exports (originals not found; details in `notebooks/README.md`):
   - `helpers/mc_utils.py`: v2 + `EXTRA_PROMPTS`/`get_prompt` (image-first prompt), `OPTIONAL_STAGES["E_imgfirst"]`, `holm_family_of`, `target_of`; runner passes `image_first` to the scorer and logs it.
