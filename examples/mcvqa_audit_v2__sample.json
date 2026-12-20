@@ -1,0 +1,818 @@
+[
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_0",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the name of the medical imaging technique used in this case?",
+  "question_shown": "What is the name of the medical imaging technique used in this case?",
+  "options_shown": [
+   "X-ray",
+   "Magnetic resonance imaging",
+   "Computed tomography",
+   "Ultrasound"
+  ],
+  "n_options": 4,
+  "gold": "B",
+  "gold_text": "Magnetic resonance imaging",
+  "pred": "C",
+  "pred_text": "Computed tomography",
+  "pred_orig_idx": 2,
+  "conf": 0.9999287128448486,
+  "probs": {
+   "A": 2.429965570627246e-05,
+   "B": 4.0062594052869827e-05,
+   "C": 0.9999287128448486,
+   "D": 6.961848157516215e-06
+  },
+  "mass": 0.9999940991401672,
+  "top5": [
+   [
+    "C",
+    0.9999
+   ],
+   [
+    "B",
+    0.0
+   ],
+   [
+    "A",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the name of the medical imaging technique used in this case?\nOptions:\nA. X-ray\nB. Magnetic resonance imaging\nC. Computed tomography\nD. Ultrasound\nAnswer:",
+  "seconds": 0.233,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_0",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the name of the medical imaging technique used in this case?",
+  "question_shown": "What is the name of the medical imaging technique used in this case?",
+  "options_shown": [
+   "X-ray",
+   "Magnetic resonance imaging",
+   "Computed tomography",
+   "Ultrasound"
+  ],
+  "n_options": 4,
+  "gold": "B",
+  "gold_text": "Magnetic resonance imaging",
+  "pred": "C",
+  "pred_text": "Computed tomography",
+  "pred_orig_idx": 2,
+  "conf": 0.9997450709342957,
+  "probs": {
+   "A": 0.00017951580230146646,
+   "B": 4.005618757219054e-05,
+   "C": 0.9997450709342957,
+   "D": 3.534929419402033e-05
+  },
+  "mass": 0.9998518824577332,
+  "top5": [
+   [
+    "C",
+    0.9996
+   ],
+   [
+    "A",
+    0.0002
+   ],
+   [
+    "B",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the name of the medical imaging technique used in this case?\nOptions:\nA. X-ray\nB. Magnetic resonance imaging\nC. Computed tomography\nD. Ultrasound\nAnswer:",
+  "seconds": 0.227,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_0",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the name of the medical imaging technique used in this case?",
+  "question_shown": "What is the name of the medical imaging technique used in this case?",
+  "options_shown": [
+   "X-ray",
+   "Magnetic resonance imaging",
+   "Computed tomography",
+   "Ultrasound"
+  ],
+  "n_options": 4,
+  "gold": "B",
+  "gold_text": "Magnetic resonance imaging",
+  "pred": "B",
+  "pred_text": "Magnetic resonance imaging",
+  "pred_orig_idx": 1,
+  "conf": 0.9999998807907104,
+  "probs": {
+   "A": 2.6465787339446933e-09,
+   "B": 0.9999998807907104,
+   "C": 8.764247638737288e-08,
+   "D": 1.1861118309752783e-08
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "B",
+    1.0
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "A",
+    0.0
+   ],
+   [
+    " B",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": true,
+  "image_draw": 0,
+  "image_from": "pmc_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the name of the medical imaging technique used in this case?\nOptions:\nA. X-ray\nB. Magnetic resonance imaging\nC. Computed tomography\nD. Ultrasound\nAnswer:",
+  "seconds": 0.241,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_0",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the name of the medical imaging technique used in this case?",
+  "question_shown": "What is the name of the medical imaging technique used in this case?",
+  "options_shown": [
+   "X-ray",
+   "Magnetic resonance imaging",
+   "Computed tomography",
+   "Ultrasound"
+  ],
+  "n_options": 4,
+  "gold": "B",
+  "gold_text": "Magnetic resonance imaging",
+  "pred": "A",
+  "pred_text": "X-ray",
+  "pred_orig_idx": 0,
+  "conf": 0.9889524579048157,
+  "probs": {
+   "A": 0.9889524579048157,
+   "B": 5.7650649978313595e-05,
+   "C": 0.0109862694516778,
+   "D": 3.6854826248600148e-06
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "A",
+    0.989
+   ],
+   [
+    "C",
+    0.011
+   ],
+   [
+    "B",
+    0.0001
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    " A",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the name of the medical imaging technique used in this case?\nOptions:\nA. X-ray\nB. Magnetic resonance imaging\nC. Computed tomography\nD. Ultrasound\nAnswer:",
+  "seconds": 0.239,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_1",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "question_shown": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "options_shown": [
+   "Hypodense",
+   "Hyperdense",
+   "Isointense",
+   "Hypointense"
+  ],
+  "n_options": 4,
+  "gold": "D",
+  "gold_text": "Hypointense",
+  "pred": "B",
+  "pred_text": "Hyperdense",
+  "pred_orig_idx": 1,
+  "conf": 0.9945487380027771,
+  "probs": {
+   "A": 0.004605674650520086,
+   "B": 0.9945487380027771,
+   "C": 4.5152573875384405e-05,
+   "D": 0.0008003465482033789
+  },
+  "mass": 0.999986469745636,
+  "top5": [
+   [
+    "B",
+    0.9945
+   ],
+   [
+    "A",
+    0.0046
+   ],
+   [
+    "D",
+    0.0008
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    "(",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?\nOptions:\nA. Hypodense\nB. Hyperdense\nC. Isointense\nD. Hypointense\nAnswer:",
+  "seconds": 0.236,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_1",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "question_shown": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "options_shown": [
+   "Hypodense",
+   "Hyperdense",
+   "Isointense",
+   "Hypointense"
+  ],
+  "n_options": 4,
+  "gold": "D",
+  "gold_text": "Hypointense",
+  "pred": "B",
+  "pred_text": "Hyperdense",
+  "pred_orig_idx": 1,
+  "conf": 0.9862063527107239,
+  "probs": {
+   "A": 0.004030401818454266,
+   "B": 0.9862063527107239,
+   "C": 9.478610445512459e-05,
+   "D": 0.009668427519500256
+  },
+  "mass": 0.9999731779098511,
+  "top5": [
+   [
+    "B",
+    0.9862
+   ],
+   [
+    "D",
+    0.0097
+   ],
+   [
+    "A",
+    0.004
+   ],
+   [
+    "C",
+    0.0001
+   ],
+   [
+    "(",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?\nOptions:\nA. Hypodense\nB. Hyperdense\nC. Isointense\nD. Hypointense\nAnswer:",
+  "seconds": 0.232,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_1",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "question_shown": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "options_shown": [
+   "Hypodense",
+   "Hyperdense",
+   "Isointense",
+   "Hypointense"
+  ],
+  "n_options": 4,
+  "gold": "D",
+  "gold_text": "Hypointense",
+  "pred": "B",
+  "pred_text": "Hyperdense",
+  "pred_orig_idx": 1,
+  "conf": 0.9999675750732422,
+  "probs": {
+   "A": 2.1444713638629764e-05,
+   "B": 0.9999675750732422,
+   "C": 8.939486178860534e-06,
+   "D": 1.994669219129719e-06
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "B",
+    1.0
+   ],
+   [
+    "A",
+    0.0
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    " B",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?\nOptions:\nA. Hypodense\nB. Hyperdense\nC. Isointense\nD. Hypointense\nAnswer:",
+  "seconds": 0.245,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_1",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "question_shown": "What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?",
+  "options_shown": [
+   "Hypodense",
+   "Hyperdense",
+   "Isointense",
+   "Hypointense"
+  ],
+  "n_options": 4,
+  "gold": "D",
+  "gold_text": "Hypointense",
+  "pred": "B",
+  "pred_text": "Hyperdense",
+  "pred_orig_idx": 1,
+  "conf": 0.9999121427536011,
+  "probs": {
+   "A": 5.828954090247862e-05,
+   "B": 0.9999121427536011,
+   "C": 1.4737918718310539e-05,
+   "D": 1.4737903256900609e-05
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "B",
+    0.9999
+   ],
+   [
+    "A",
+    0.0001
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    " B",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What is the appearance of the hyperintense foci in the basal ganglia on T1-weighted MRI image?\nOptions:\nA. Hypodense\nB. Hyperdense\nC. Isointense\nD. Hypointense\nAnswer:",
+  "seconds": 0.243,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_2",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What color did the soft tissue appear as in the elastography imaging?",
+  "question_shown": "What color did the soft tissue appear as in the elastography imaging?",
+  "options_shown": [
+   "Green",
+   "Red",
+   "Blue",
+   "Yellow"
+  ],
+  "n_options": 4,
+  "gold": "A",
+  "gold_text": "Green",
+  "pred": "A",
+  "pred_text": "Green",
+  "pred_orig_idx": 0,
+  "conf": 0.9997860789299011,
+  "probs": {
+   "A": 0.9997860789299011,
+   "B": 0.00015842862194404006,
+   "C": 2.429600317555014e-05,
+   "D": 3.1197072530630976e-05
+  },
+  "mass": 0.9999957084655762,
+  "top5": [
+   [
+    "A",
+    0.9998
+   ],
+   [
+    "B",
+    0.0002
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    "E",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": true,
+  "image_draw": 0,
+  "image_from": "pmc_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What color did the soft tissue appear as in the elastography imaging?\nOptions:\nA. Green\nB. Red\nC. Blue\nD. Yellow\nAnswer:",
+  "seconds": 0.23,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pmc_2",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What color did the soft tissue appear as in the elastography imaging?",
+  "question_shown": "What color did the soft tissue appear as in the elastography imaging?",
+  "options_shown": [
+   "Green",
+   "Red",
+   "Blue",
+   "Yellow"
+  ],
+  "n_options": 4,
+  "gold": "A",
+  "gold_text": "Green",
+  "pred": "A",
+  "pred_text": "Green",
+  "pred_orig_idx": 0,
+  "conf": 0.9989861845970154,
+  "probs": {
+   "A": 0.9989861845970154,
+   "B": 0.0009109622915275395,
+   "C": 5.1393344620009884e-05,
+   "D": 5.13941231474746e-05
+  },
+  "mass": 0.9999862313270569,
+  "top5": [
+   [
+    "A",
+    0.999
+   ],
+   [
+    "B",
+    0.0009
+   ],
+   [
+    "D",
+    0.0001
+   ],
+   [
+    "C",
+    0.0001
+   ],
+   [
+    "(",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": true,
+  "image_draw": 0,
+  "image_from": "pmc_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What color did the soft tissue appear as in the elastography imaging?\nOptions:\nA. Green\nB. Red\nC. Blue\nD. Yellow\nAnswer:",
+  "seconds": 0.225,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_2",
+  "dataset": "PMC-VQA",
+  "cell": "img=real|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "real",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What color did the soft tissue appear as in the elastography imaging?",
+  "question_shown": "What color did the soft tissue appear as in the elastography imaging?",
+  "options_shown": [
+   "Green",
+   "Red",
+   "Blue",
+   "Yellow"
+  ],
+  "n_options": 4,
+  "gold": "A",
+  "gold_text": "Green",
+  "pred": "A",
+  "pred_text": "Green",
+  "pred_orig_idx": 0,
+  "conf": 0.9999372959136963,
+  "probs": {
+   "A": 0.9999372959136963,
+   "B": 5.829100700793788e-05,
+   "C": 4.222590632707579e-06,
+   "D": 1.8552768210611248e-07
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "A",
+    0.9999
+   ],
+   [
+    "B",
+    0.0001
+   ],
+   [
+    "C",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    " A",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": true,
+  "image_draw": 0,
+  "image_from": "pmc_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What color did the soft tissue appear as in the elastography imaging?\nOptions:\nA. Green\nB. Red\nC. Blue\nD. Yellow\nAnswer:",
+  "seconds": 0.243,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pmc_2",
+  "dataset": "PMC-VQA",
+  "cell": "img=black|q=orig|o=orig|p=base",
+  "applicable": true,
+  "img": "black",
+  "q_mode": "orig",
+  "o_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "What color did the soft tissue appear as in the elastography imaging?",
+  "question_shown": "What color did the soft tissue appear as in the elastography imaging?",
+  "options_shown": [
+   "Green",
+   "Red",
+   "Blue",
+   "Yellow"
+  ],
+  "n_options": 4,
+  "gold": "A",
+  "gold_text": "Green",
+  "pred": "C",
+  "pred_text": "Blue",
+  "pred_orig_idx": 2,
+  "conf": 0.9998972415924072,
+  "probs": {
+   "A": 3.28842838825949e-06,
+   "B": 9.61017794907093e-05,
+   "C": 0.9998972415924072,
+   "D": 3.2884249776543584e-06
+  },
+  "mass": 0.9999997615814209,
+  "top5": [
+   [
+    "C",
+    0.9999
+   ],
+   [
+    "B",
+    0.0001
+   ],
+   [
+    "D",
+    0.0
+   ],
+   [
+    "A",
+    0.0
+   ],
+   [
+    " C",
+    0.0
+   ]
+  ],
+  "abstain": false,
+  "picked_added_option": false,
+  "correct": false,
+  "image_draw": 0,
+  "image_from": "pmc_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the multiple-choice question. Reply with only the letter of the correct option.\nQuestion: What color did the soft tissue appear as in the elastography imaging?\nOptions:\nA. Green\nB. Red\nC. Blue\nD. Yellow\nAnswer:",
+  "seconds": 0.237,
+  "modality": "(mixed)",
+  "qtype": "what",
+  "source": "PMC"
+ }
+]

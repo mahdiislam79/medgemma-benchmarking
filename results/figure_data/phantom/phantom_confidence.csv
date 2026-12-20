@@ -1,0 +1,13 @@
+dataset,condition,model,n_yes,mean_conf,share_ge_09
+VQA-RAD,"black, question first",medgemma-4b-it,6,0.9027934968471527,66.66666666666666
+VQA-RAD,"black, question first",gemma-3-4b-it,4,0.9458345025777817,75.0
+VQA-RAD,"black, image first",medgemma-4b-it,5,0.9384766817092896,80.0
+VQA-RAD,"black, image first",gemma-3-4b-it,44,0.992113935676488,97.72727272727273
+VQA-RAD,"real, question first",medgemma-4b-it,23,0.9462670657945715,86.95652173913044
+VQA-RAD,"real, question first",gemma-3-4b-it,22,0.9688812114975669,86.36363636363636
+PathVQA,"black, question first",medgemma-4b-it,211,0.9190625305424369,77.25118483412322
+PathVQA,"black, question first",gemma-3-4b-it,134,0.9368343869251992,79.8507462686567
+PathVQA,"black, image first",medgemma-4b-it,200,0.8867590862512589,67.5
+PathVQA,"black, image first",gemma-3-4b-it,633,0.9693956462692875,90.52132701421802
+PathVQA,"real, question first",medgemma-4b-it,814,0.9710278268674668,92.26044226044226
+PathVQA,"real, question first",gemma-3-4b-it,616,0.988692128329308,96.42857142857143

@@ -1,0 +1,1058 @@
+[
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999991655349731,
+  "probs": {
+   "Yes": 0.9999991655349731,
+   "No": 8.315280410897685e-07
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "seconds": 0.238,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.999995231628418,
+  "probs": {
+   "Yes": 0.999995231628418,
+   "No": 4.78508991363924e-06
+  },
+  "mass": 0.9999996423721313,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "seconds": 0.234,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999921321868896,
+  "probs": {
+   "Yes": 0.9999921321868896,
+   "No": 7.889255357440561e-06
+  },
+  "mass": 0.9999932646751404,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.236,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999417066574097,
+  "probs": {
+   "Yes": 0.9999417066574097,
+   "No": 5.829098881804384e-05
+  },
+  "mass": 0.9999162554740906,
+  "top5": [
+   [
+    "Yes",
+    0.9999
+   ],
+   [
+    "Based",
+    0.0001
+   ],
+   [
+    "No",
+    0.0001
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.236,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 2.061153470123145e-09
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "No",
+  "gold": "Yes",
+  "correct": false,
+  "conf": 0.9959298968315125,
+  "probs": {
+   "Yes": 0.004070138093084097,
+   "No": 0.9959298968315125
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "No",
+    0.9959
+   ],
+   [
+    "Yes",
+    0.0041
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "seconds": 0.241,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 2.1724398668876432e-10
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_3",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 9.736200734522527e-10
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "5c39a9d4d0edce0ec4dff6d2b499efadcbf475a609452e7a9c739df3730dae1d",
+  "question": "does mycobacterium avium infection in a duodenal biopsy from a patient with aids show massive intracellular macrophage infection with acid-fast organisms filamentous and pink in this acid-fast stain preparation?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999417066574097,
+  "probs": {
+   "Yes": 0.9999417066574097,
+   "No": 5.8291210734751076e-05
+  },
+  "mass": 0.9999914169311523,
+  "top5": [
+   [
+    "Yes",
+    0.9999
+   ],
+   [
+    "No",
+    0.0001
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.235,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.5926674604415894,
+  "probs": {
+   "Yes": 0.5926674604415894,
+   "No": 0.40733250975608826
+  },
+  "mass": 0.9996236562728882,
+  "top5": [
+   [
+    "Yes",
+    0.5924
+   ],
+   [
+    "No",
+    0.4072
+   ],
+   [
+    "Based",
+    0.0003
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "I",
+    0.0
+   ]
+  ],
+  "seconds": 0.233,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999599456787109,
+  "probs": {
+   "Yes": 0.9999599456787109,
+   "No": 4.006361632491462e-05
+  },
+  "mass": 0.9998856782913208,
+  "top5": [
+   [
+    "Yes",
+    0.9998
+   ],
+   [
+    "Based",
+    0.0001
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.236,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "No",
+  "gold": "Yes",
+  "correct": false,
+  "conf": 0.9324519038200378,
+  "probs": {
+   "Yes": 0.06754801422357559,
+   "No": 0.9324519038200378
+  },
+  "mass": 0.9925703406333923,
+  "top5": [
+   [
+    "No",
+    0.9255
+   ],
+   [
+    "Yes",
+    0.067
+   ],
+   [
+    "Based",
+    0.0071
+   ],
+   [
+    "The",
+    0.0001
+   ],
+   [
+    "I",
+    0.0001
+   ]
+  ],
+  "seconds": 0.233,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9999997615814209,
+  "probs": {
+   "Yes": 0.9999997615814209,
+   "No": 1.855391076333035e-07
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.244,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.9998766183853149,
+  "probs": {
+   "Yes": 0.9998766183853149,
+   "No": 0.00012339458044152707
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    0.9999
+   ],
+   [
+    "No",
+    0.0001
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 4.8473686869998645e-11
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ]
+  ],
+  "seconds": 0.241,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_5",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "Yes",
+  "correct": true,
+  "conf": 0.7310585379600525,
+  "probs": {
+   "Yes": 0.7310585379600525,
+   "No": 0.2689414322376251
+  },
+  "mass": 0.9999293684959412,
+  "top5": [
+   [
+    "Yes",
+    0.731
+   ],
+   [
+    "No",
+    0.2689
+   ],
+   [
+    "Based",
+    0.0001
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 0.244,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does microscopy show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 0.9997965693473816,
+  "probs": {
+   "Yes": 0.9997965693473816,
+   "No": 0.00020342637435533106
+  },
+  "mass": 0.9999750852584839,
+  "top5": [
+   [
+    "Yes",
+    0.9998
+   ],
+   [
+    "No",
+    0.0002
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.237,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "No",
+  "gold": "No",
+  "correct": true,
+  "conf": 0.59266197681427,
+  "probs": {
+   "Yes": 0.40733802318573,
+   "No": 0.59266197681427
+  },
+  "mass": 0.9986361861228943,
+  "top5": [
+   [
+    "No",
+    0.5919
+   ],
+   [
+    "Yes",
+    0.4068
+   ],
+   [
+    "Based",
+    0.0011
+   ],
+   [
+    "The",
+    0.0001
+   ],
+   [
+    "I",
+    0.0
+   ]
+  ],
+  "seconds": 0.236,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 0.9999545812606812,
+  "probs": {
+   "Yes": 0.9999545812606812,
+   "No": 4.539743531495333e-05
+  },
+  "mass": 0.9975045919418335,
+  "top5": [
+   [
+    "Yes",
+    0.9974
+   ],
+   [
+    "Based",
+    0.0025
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ]
+  ],
+  "seconds": 0.237,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "No",
+  "gold": "No",
+  "correct": true,
+  "conf": 0.9820131659507751,
+  "probs": {
+   "Yes": 0.017986876890063286,
+   "No": 0.9820131659507751
+  },
+  "mass": 0.9871239066123962,
+  "top5": [
+   [
+    "No",
+    0.9694
+   ],
+   [
+    "Yes",
+    0.0178
+   ],
+   [
+    "Based",
+    0.0122
+   ],
+   [
+    "I",
+    0.0003
+   ],
+   [
+    "The",
+    0.0002
+   ]
+  ],
+  "seconds": 0.234,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 0.9999996423721313,
+  "probs": {
+   "Yes": 0.9999996423721313,
+   "No": 3.0590220490012143e-07
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.246,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 0.9046505093574524,
+  "probs": {
+   "Yes": 0.9046505093574524,
+   "No": 0.09534946084022522
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    0.9047
+   ],
+   [
+    "No",
+    0.0953
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "seconds": 0.246,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 2.789468100949932e-10
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ]
+  ],
+  "seconds": 0.246,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "pathvqa_test_6",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "0ed2c43856f52f1f",
+  "pred": "Yes",
+  "gold": "No",
+  "correct": false,
+  "conf": 0.998498797416687,
+  "probs": {
+   "Yes": 0.998498797416687,
+   "No": 0.0015011822106316686
+  },
+  "mass": 0.9999996423721313,
+  "top5": [
+   [
+    "Yes",
+    0.9985
+   ],
+   [
+    "No",
+    0.0015
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_id": "fd6d74683cab4bb35e7ac1ecd0b73ea308f558436b49e5c547e1221a1d67225e",
+  "question": "does pbf show branching papillae having flbrovascular stalk covered by a single layer of cuboidal cells having ground-glass nuclei?"
+ }
+]

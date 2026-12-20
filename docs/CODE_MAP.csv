@@ -1,0 +1,45 @@
+new_path,original_name,where_the_original_was,code_cells
+notebooks/01_reproduction/slake_reproduction.ipynb,slake_repro_week5.ipynb,Drive notebook (your copy),19
+notebooks/01_reproduction/medxpertqa_reproduction.ipynb,medxpertqa_repro_week5.ipynb,Drive notebook (your copy),18
+notebooks/02_audit_question_first/vqarad_audit_analysis.ipynb,medgemma_vqarad_audit_v2_week4.ipynb,repo: notebooks/medgemma_vqarad_audit_v2_week4.ipynb,35
+notebooks/02_audit_question_first/mcvqa_audit_analysis.ipynb,medgemma_mcvqa_audit_v2_week4.ipynb,repo: notebooks/medgemma_mcvqa_audit_v2_week4.ipynb,46
+notebooks/02_audit_question_first/slake_audit.ipynb,slake_matrix_week6.ipynb,Drive notebook (your copy),25
+notebooks/02_audit_question_first/medxpertqa_audit.ipynb,medxpertqa_matrix_week6.ipynb,Drive notebook (your copy),27
+notebooks/02_audit_question_first/slake_abstention_and_pairs.ipynb,slake_rq345_week6.ipynb,Drive notebook (your copy),14
+notebooks/02_audit_question_first/pathvqa_audit.ipynb,pathvqa_full_week7.ipynb,Drive notebook (your copy),24
+notebooks/03_prompt_layout/pathvqa_layout_preregistered.ipynb,pathvqa_layout_week7.ipynb,Drive notebook (your copy),14
+notebooks/03_prompt_layout/mcvqa_image_first.ipynb,mcvqa_imgfirst_week6.ipynb,Drive notebook (your copy),18
+notebooks/03_prompt_layout/mcvqa_same_session_control.ipynb,mcvqa_samesession_week7.ipynb,Drive notebook (your copy),12
+notebooks/03_prompt_layout/abstention_image_first.ipynb,abstain_imgfirst_week7.ipynb,Drive notebook (your copy),8
+notebooks/03_prompt_layout/image_first_all_conditions.ipynb,imgfirst_complete_week10.ipynb,repo: notebooks/imgfirst_complete_week10.ipynb,14
+notebooks/04_analysis/cross_run_analyses.ipynb,analysis_week7.ipynb,Drive notebook (your copy),11
+notebooks/04_analysis/appendix_analyses.ipynb,appendix_analyses_week8.ipynb,Drive notebook (your copy),19
+notebooks/04_analysis/qualitative_examples.ipynb,qualitative_examples.ipynb,repo: notebooks/qualitative_examples.ipynb,9
+notebooks/supplementary/yesno_answer_word_order.ipynb,yesno_wordorder_week9.ipynb,Drive notebook (your copy),12
+notebooks/supplementary/main_figures_draft.ipynb,main_figures_week8.ipynb,Drive notebook (your copy),3
+notebooks/supplementary/qualitative_examples_from_records.ipynb,qualitative_examples_week8.ipynb,Drive notebook (your copy),9
+src/exp_utils.py,exp_utils.py,helpers/exp_utils.py (or the Drive folder),
+src/mc_utils.py,mc_utils.py,helpers/mc_utils.py (or the Drive folder),
+src/audit_utils.py,audit_utils.py,helpers/audit_utils.py (or the Drive folder),
+src/week4_utils.py,week4_utils.py,helpers/week4_utils.py (or the Drive folder),
+src/repro_utils.py,repro_utils.py,helpers/repro_utils.py (or the Drive folder),
+src/matrix_utils.py,matrix_utils.py,helpers/matrix_utils.py (or the Drive folder),
+src/week7_utils.py,week7_utils.py,helpers/week7_utils.py (or the Drive folder),
+src/figures_style.py,figures_style.py,helpers/figures_style.py (or the Drive folder),
+scripts/analysis/answer_flips/*.py,results/options_week11/code/*.py,repo,
+scripts/analysis/pathvqa_report_lenient.py,pathvqa_report_lenient_week9.py,local,
+scripts/figures/make_fig1_v18.py,make_fig1_v18.py,local figure folder,
+scripts/figures/make_fig_did_heat_v14.py,make_fig_did_heat_v14.py,local figure folder,
+scripts/figures/make_fig_gap_layout_v7.py,make_fig_gap_layout_v7.py,local figure folder,
+scripts/figures/make_fig_flips_bars2_v15.py,make_fig_flips_bars2_v15.py,local figure folder,
+scripts/figures/make_fig_phantom_v2.py,make_fig_phantom_v2.py,local figure folder,
+scripts/figures/make_fig_phantom_cases.py,make_fig_phantom_cases.py,local figure folder,
+scripts/figures/make_fig_did_groups_v7.py,make_fig_did_groups_v7.py,local figure folder,
+scripts/figures/make_fig_ladder_grid_v15.py,make_fig_ladder_grid_v15.py,local figure folder,
+scripts/figures/make_fig_noevidence_v7.py,make_fig_noevidence_v7.py,local figure folder,
+scripts/figures/make_fig_order_failure_v7.py,make_fig_order_failure_v7.py,local figure folder,
+scripts/figures/fig_common.py,fig_common.py,local figure folder,
+scripts/figures/figures_style.py,figures_style.py,local figure folder,
+results/image_first_complete/,results/week10/,repo,
+results/answer_flips_options/,results/options_week11/,repo,
+(not included),pathvqa_matrix_week7.ipynb,superseded by pathvqa_full_week7 (never run),

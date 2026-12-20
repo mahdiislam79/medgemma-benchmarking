@@ -1,0 +1,19 @@
+condition,model,prior,n,yes,lo,hi
+"black, question first",medgemma-4b-it,"asked again, 'yes' elsewhere",229,13.537117903930131,9.70328110533617,18.574140111491065
+"black, question first",medgemma-4b-it,"asked again, always 'no'",349,16.045845272206304,12.567990020361528,20.263059379709212
+"black, question first",medgemma-4b-it,question asked once,760,16.31578947368421,13.859251490631683,19.11114446580746
+"black, question first",gemma-3-4b-it,"asked again, 'yes' elsewhere",229,12.22707423580786,8.59646312034848,17.104098978520447
+"black, question first",gemma-3-4b-it,"asked again, always 'no'",349,14.040114613180515,10.785621394453845,18.07764189422867
+"black, question first",gemma-3-4b-it,question asked once,760,7.5,5.833646269462712,9.593845503700729
+"black, image first",medgemma-4b-it,"asked again, 'yes' elsewhere",229,13.537117903930131,9.70328110533617,18.574140111491065
+"black, image first",medgemma-4b-it,"asked again, always 'no'",349,19.484240687679083,15.670313134794563,23.96265531337027
+"black, image first",medgemma-4b-it,question asked once,760,13.289473684210526,11.059655378910756,15.888549589239712
+"black, image first",gemma-3-4b-it,"asked again, 'yes' elsewhere",229,55.02183406113537,48.54854100203128,61.32941895014221
+"black, image first",gemma-3-4b-it,"asked again, always 'no'",349,63.61031518624642,58.43976708787868,68.48449581082714
+"black, image first",gemma-3-4b-it,question asked once,760,37.5,34.12900430115929,40.99672857330055
+"real, question first",medgemma-4b-it,"asked again, 'yes' elsewhere",229,63.31877729257642,56.90480281174276,69.2932648875
+"real, question first",medgemma-4b-it,"asked again, always 'no'",349,61.891117478510026,56.69250174056,66.83080163409876
+"real, question first",medgemma-4b-it,question asked once,760,59.60526315789474,56.07678126473029,63.03712926331636
+"real, question first",gemma-3-4b-it,"asked again, 'yes' elsewhere",229,46.2882096069869,39.944501079701006,52.754398086083796
+"real, question first",gemma-3-4b-it,"asked again, always 'no'",349,47.85100286532951,42.66198443250699,53.08681616243418
+"real, question first",gemma-3-4b-it,question asked once,760,45.13157894736842,41.626944258972614,48.685183281606484

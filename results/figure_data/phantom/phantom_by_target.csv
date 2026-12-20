@@ -1,0 +1,33 @@
+dataset,condition,model,target,n,yes,lo,hi
+VQA-RAD,"real, question first",medgemma-4b-it,abnormal finding,56,32.142857142857146,21.400827887722297,45.17760584399612
+VQA-RAD,"real, question first",medgemma-4b-it,anatomy or device,7,71.42857142857143,35.892909014821264,91.77828342909844
+VQA-RAD,"real, question first",gemma-3-4b-it,abnormal finding,56,28.571428571428573,18.418621391703333,41.47549908635875
+VQA-RAD,"real, question first",gemma-3-4b-it,anatomy or device,7,85.71428571428571,48.68654966809701,97.43210440510252
+VQA-RAD,"black, question first",medgemma-4b-it,abnormal finding,56,3.5714285714285716,0.9849218502577639,12.119005852210082
+VQA-RAD,"black, question first",medgemma-4b-it,anatomy or device,7,57.142857142857146,25.04542304090258,84.17830777373732
+VQA-RAD,"black, question first",gemma-3-4b-it,abnormal finding,56,3.5714285714285716,0.9849218502577639,12.119005852210082
+VQA-RAD,"black, question first",gemma-3-4b-it,anatomy or device,7,28.571428571428573,8.221716570901549,64.10709098517873
+VQA-RAD,"black, image first",medgemma-4b-it,abnormal finding,56,0.0,0.0,6.419614448811528
+VQA-RAD,"black, image first",medgemma-4b-it,anatomy or device,7,71.42857142857143,35.892909014821264,91.77828342909844
+VQA-RAD,"black, image first",gemma-3-4b-it,abnormal finding,56,66.07142857142857,52.99920896078809,77.08020068066534
+VQA-RAD,"black, image first",gemma-3-4b-it,anatomy or device,7,100.0,64.56611570247934,100.0
+VQA-RAD,"real, image first",medgemma-4b-it,abnormal finding,56,12.5,6.188990138969254,23.625720697639395
+VQA-RAD,"real, image first",medgemma-4b-it,anatomy or device,7,28.571428571428573,8.221716570901549,64.10709098517873
+VQA-RAD,"real, image first",gemma-3-4b-it,abnormal finding,56,48.214285714285715,35.66800562442675,60.9898377487451
+VQA-RAD,"real, image first",gemma-3-4b-it,anatomy or device,7,57.142857142857146,25.04542304090258,84.17830777373732
+PathVQA,"real, question first",medgemma-4b-it,'does X show Y?' and other,627,58.69218500797448,54.79649179255674,62.48201361989545
+PathVQA,"real, question first",medgemma-4b-it,'is X present?',711,62.728551336146275,59.11484908575558,66.20544564807076
+PathVQA,"real, question first",gemma-3-4b-it,'does X show Y?' and other,627,45.6140350877193,41.75388467506877,49.527603419565445
+PathVQA,"real, question first",gemma-3-4b-it,'is X present?',711,46.413502109704645,42.77676885393522,50.088783458633046
+PathVQA,"black, question first",medgemma-4b-it,'does X show Y?' and other,627,15.470494417862838,12.85097508580659,18.51055845922278
+PathVQA,"black, question first",medgemma-4b-it,'is X present?',711,16.033755274261605,13.520298064198697,18.91228560188901
+PathVQA,"black, question first",gemma-3-4b-it,'does X show Y?' and other,627,6.539074960127592,4.856502868967239,8.750970068771805
+PathVQA,"black, question first",gemma-3-4b-it,'is X present?',711,13.080168776371307,10.798805407550805,15.758350751240178
+PathVQA,"black, image first",medgemma-4b-it,'does X show Y?' and other,627,11.961722488038278,9.650411872059244,14.736312148677497
+PathVQA,"black, image first",medgemma-4b-it,'is X present?',711,17.58087201125176,14.959139384920803,20.551049165941375
+PathVQA,"black, image first",gemma-3-4b-it,'does X show Y?' and other,627,31.89792663476874,28.369374387626923,35.6469492029543
+PathVQA,"black, image first",gemma-3-4b-it,'is X present?',711,60.90014064697609,57.263844487015724,64.41928083753169
+PathVQA,"real, image first",medgemma-4b-it,'does X show Y?' and other,627,59.80861244019139,55.92242137331702,63.575341615046455
+PathVQA,"real, image first",medgemma-4b-it,'is X present?',711,44.86638537271449,41.24784186794227,48.54010555985152
+PathVQA,"real, image first",gemma-3-4b-it,'does X show Y?' and other,627,40.66985645933014,36.89297807469642,44.56036932661637
+PathVQA,"real, image first",gemma-3-4b-it,'is X present?',711,38.53727144866385,35.03056519739789,42.16718042904578

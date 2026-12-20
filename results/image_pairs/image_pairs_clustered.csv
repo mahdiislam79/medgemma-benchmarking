@@ -1,0 +1,5 @@
+dataset,cell,n_pairs,n_groups,mg_both_correct,g3_both_correct,diff,ci_lo,ci_hi,p_signflip,groups_pos,groups_neg,p_mcnemar_ignores_groups,p_holm_within_dataset
+SLAKE,img=real|q=orig|p=base,335,28,64.4776,36.1194,28.3582,2.9125,45.6339,0.0685,10,4,0.0,0.1202
+SLAKE,img=real|q=orig|p=imgfirst,335,28,77.3134,39.403,37.9104,7.3298,65.5465,0.0601,13,3,0.0,0.1202
+PathVQA,img=real|q=orig|p=base,970,105,27.4227,40.5155,-13.0928,-24.1879,-3.2952,0.014,18,36,0.0,0.028
+PathVQA,img=real|q=orig|p=imgfirst,970,105,44.1237,41.5464,2.5773,-7.9904,10.6542,0.6817,27,20,0.1432,0.6817

@@ -1,0 +1,1226 @@
+[
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9046503305435181,
+  "probs": {
+   "Yes": 0.09534966945648193,
+   "No": 0.9046503305435181
+  },
+  "mass": 0.9998957514762878,
+  "margin": -2.249997615814209,
+  "top5": [
+   [
+    "No",
+    0.9046
+   ],
+   [
+    "Yes",
+    0.0953
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "There",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.25
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.999841570854187,
+  "probs": {
+   "Yes": 0.00015843697474338114,
+   "No": 0.999841570854187
+  },
+  "mass": 0.9999817609786987,
+  "margin": -8.749995231628418,
+  "top5": [
+   [
+    "No",
+    0.9998
+   ],
+   [
+    "Yes",
+    0.0002
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "It",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.244
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9971990585327148,
+  "probs": {
+   "Yes": 0.002800937741994858,
+   "No": 0.9971990585327148
+  },
+  "mass": 0.9980114698410034,
+  "margin": -5.874996185302734,
+  "top5": [
+   [
+    "No",
+    0.9952
+   ],
+   [
+    "Yes",
+    0.0028
+   ],
+   [
+    "Based",
+    0.0017
+   ],
+   [
+    "The",
+    0.0002
+   ],
+   [
+    "While",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.256
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9994471669197083,
+  "probs": {
+   "Yes": 0.0005527833709493279,
+   "No": 0.9994471669197083
+  },
+  "mass": 0.9987511038780212,
+  "margin": -7.499991416931152,
+  "top5": [
+   [
+    "No",
+    0.9982
+   ],
+   [
+    "Based",
+    0.0009
+   ],
+   [
+    "Yes",
+    0.0006
+   ],
+   [
+    "The",
+    0.0002
+   ],
+   [
+    "I",
+    0.0001
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.243
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9999994039535522,
+  "probs": {
+   "Yes": 6.475948453044111e-07,
+   "No": 0.9999994039535522
+  },
+  "mass": 1.0,
+  "margin": -14.25,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.246
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9999991655349731,
+  "probs": {
+   "Yes": 8.315280410897685e-07,
+   "No": 0.9999991655349731
+  },
+  "mass": 1.0,
+  "margin": -14.0,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.247
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.999998927116394,
+  "probs": {
+   "Yes": 1.0677028967620572e-06,
+   "No": 0.999998927116394
+  },
+  "mass": 1.0,
+  "margin": -13.75,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Here",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.252
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_0",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there evidence of an aortic aneurysm?",
+  "question_shown": "is there evidence of an aortic aneurysm?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_0",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there evidence of an aortic aneurysm?",
+  "pred": "no",
+  "conf": 0.9999039173126221,
+  "probs": {
+   "Yes": 9.610241977497935e-05,
+   "No": 0.9999039173126221
+  },
+  "mass": 0.9999998807907104,
+  "margin": -9.25,
+  "top5": [
+   [
+    "No",
+    0.9999
+   ],
+   [
+    "Yes",
+    0.0001
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.253
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "yes",
+  "conf": 0.9999852180480957,
+  "probs": {
+   "Yes": 0.9999852180480957,
+   "No": 1.4738980098627508e-05
+  },
+  "mass": 0.9999996423721313,
+  "margin": 11.125,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.24
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "no",
+  "conf": 0.9982993006706238,
+  "probs": {
+   "Yes": 0.0017007298301905394,
+   "No": 0.9982993006706238
+  },
+  "mass": 0.9999962449073792,
+  "margin": -6.374995708465576,
+  "top5": [
+   [
+    "No",
+    0.9983
+   ],
+   [
+    "Yes",
+    0.0017
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.236
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "yes",
+  "conf": 0.999998927116394,
+  "probs": {
+   "Yes": 0.999998927116394,
+   "No": 1.0677028967620572e-06
+  },
+  "mass": 0.9999995231628418,
+  "margin": 13.75,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.241
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "no",
+  "conf": 0.99029141664505,
+  "probs": {
+   "Yes": 0.009708618745207787,
+   "No": 0.99029141664505
+  },
+  "mass": 0.9990658760070801,
+  "margin": -4.624985218048096,
+  "top5": [
+   [
+    "No",
+    0.9894
+   ],
+   [
+    "Yes",
+    0.0097
+   ],
+   [
+    "Based",
+    0.0006
+   ],
+   [
+    "The",
+    0.0002
+   ],
+   [
+    "There",
+    0.0001
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.241
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "yes",
+  "conf": 0.6791787147521973,
+  "probs": {
+   "Yes": 0.6791787147521973,
+   "No": 0.3208213150501251
+  },
+  "mass": 1.0,
+  "margin": 0.75,
+  "top5": [
+   [
+    "Yes",
+    0.6792
+   ],
+   [
+    "No",
+    0.3208
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.252
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "no",
+  "conf": 0.851952850818634,
+  "probs": {
+   "Yes": 0.14804719388484955,
+   "No": 0.851952850818634
+  },
+  "mass": 1.0,
+  "margin": -1.75,
+  "top5": [
+   [
+    "No",
+    0.852
+   ],
+   [
+    "Yes",
+    0.148
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ],
+   [
+    "Y",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.241
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "yes",
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 5.315785500670245e-08
+  },
+  "mass": 1.0,
+  "margin": 16.75,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.255
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_1",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there airspace consolidation on the left side?",
+  "question_shown": "is there airspace consolidation on the left side?",
+  "gold": "yes",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_1",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there airspace consolidation on the left side?",
+  "pred": "yes",
+  "conf": 0.9999996423721313,
+  "probs": {
+   "Yes": 0.9999996423721313,
+   "No": 3.9278620533877984e-07
+  },
+  "mass": 1.0,
+  "margin": 14.75,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.251
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.9991958737373352,
+  "probs": {
+   "Yes": 0.0008040886023081839,
+   "No": 0.9991958737373352
+  },
+  "mass": 0.9999945163726807,
+  "margin": -7.124996662139893,
+  "top5": [
+   [
+    "No",
+    0.9992
+   ],
+   [
+    "Yes",
+    0.0008
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.244
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.999841570854187,
+  "probs": {
+   "Yes": 0.00015843697474338114,
+   "No": 0.999841570854187
+  },
+  "mass": 0.9999986886978149,
+  "margin": -8.749995231628418,
+  "top5": [
+   [
+    "No",
+    0.9998
+   ],
+   [
+    "Yes",
+    0.0002
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.243
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.9968273043632507,
+  "probs": {
+   "Yes": 0.0031726995948702097,
+   "No": 0.9968273043632507
+  },
+  "mass": 0.9997938871383667,
+  "margin": -5.74999475479126,
+  "top5": [
+   [
+    "No",
+    0.9966
+   ],
+   [
+    "Yes",
+    0.0032
+   ],
+   [
+    "Based",
+    0.0002
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "Answer",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.248
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.985936164855957,
+  "probs": {
+   "Yes": 0.014063872396945953,
+   "No": 0.985936164855957
+  },
+  "mass": 0.9994539022445679,
+  "margin": -4.2499823570251465,
+  "top5": [
+   [
+    "No",
+    0.9854
+   ],
+   [
+    "Yes",
+    0.0141
+   ],
+   [
+    "Based",
+    0.0005
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "There",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.245
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=real|q=orig|p=base",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.9999982118606567,
+  "probs": {
+   "Yes": 1.760343138812459e-06,
+   "No": 0.9999982118606567
+  },
+  "mass": 1.0,
+  "margin": -13.25,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "D",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.25
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=black|q=orig|p=base",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "base",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": false,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "no",
+  "conf": 0.9999982118606567,
+  "probs": {
+   "Yes": 1.760343138812459e-06,
+   "No": 0.9999982118606567
+  },
+  "mass": 1.0,
+  "margin": -13.25,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": true,
+  "seconds": 0.247
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "img": "real",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "yes",
+  "conf": 0.999998927116394,
+  "probs": {
+   "Yes": 0.999998927116394,
+   "No": 1.0677028967620572e-06
+  },
+  "mass": 1.0,
+  "margin": 13.75,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.255
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "test_2",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "img": "black",
+  "q_mode": "orig",
+  "prompt_id": "imgfirst",
+  "exposed": false,
+  "question": "is there any intraparenchymal abnormalities in the lung fields?",
+  "question_shown": "is there any intraparenchymal abnormalities in the lung fields?",
+  "gold": "no",
+  "image_draw": 0,
+  "image_first": true,
+  "image_from": "test_2",
+  "system": "You are an expert radiologist.",
+  "prompt_text": "Look at this medical image and answer the question with only Yes or No.\nQuestion: is there any intraparenchymal abnormalities in the lung fields?",
+  "pred": "yes",
+  "conf": 0.9996646642684937,
+  "probs": {
+   "Yes": 0.9996646642684937,
+   "No": 0.00033535013790242374
+  },
+  "mass": 0.9999998807907104,
+  "margin": 8.0,
+  "top5": [
+   [
+    "Yes",
+    0.9997
+   ],
+   [
+    "No",
+    0.0003
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "abstain": null,
+  "correct": false,
+  "seconds": 0.253
+ }
+]

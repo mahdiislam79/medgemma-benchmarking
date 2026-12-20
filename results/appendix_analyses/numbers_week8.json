@@ -1,0 +1,602 @@
+{
+ "pathvqa_full_cells_complete_both": 29,
+ "pathvqa_full_cells_total": 29,
+ "ci_unit": {
+  "VQA-RAD": "item",
+  "SLAKE": "item",
+  "PMC-VQA": "item",
+  "OmniMedVQA": "item",
+  "MedXpertQA": "item (each item has its own images)",
+  "PathVQA": "image"
+ },
+ "yes_VQA-RAD_MG_real_qf": 62.2,
+ "yes_VQA-RAD_MG_black_qf": 33.9,
+ "yes_VQA-RAD_MG_white_qf": 31.1,
+ "yes_VQA-RAD_MG_noise_qf": 25.9,
+ "yes_VQA-RAD_MG_noimage_qf": 58.2,
+ "yes_VQA-RAD_MG_black_if": 34.7,
+ "yes_VQA-RAD_G3_real_qf": 40.2,
+ "yes_VQA-RAD_G3_black_qf": 11.2,
+ "yes_VQA-RAD_G3_white_qf": 12.0,
+ "yes_VQA-RAD_G3_noise_qf": 1.6,
+ "yes_VQA-RAD_G3_noimage_qf": 94.8,
+ "yes_VQA-RAD_G3_black_if": 54.6,
+ "yes_SLAKE_MG_real_qf": 67.9,
+ "yes_SLAKE_MG_black_qf": 33.5,
+ "yes_SLAKE_MG_white_qf": 38.6,
+ "yes_SLAKE_MG_noise_qf": 31.5,
+ "yes_SLAKE_MG_noimage_qf": 75.8,
+ "yes_SLAKE_MG_black_if": 40.8,
+ "yes_SLAKE_G3_real_qf": 65.9,
+ "yes_SLAKE_G3_black_qf": 16.6,
+ "yes_SLAKE_G3_white_qf": 26.8,
+ "yes_SLAKE_G3_noise_qf": 0.6,
+ "yes_SLAKE_G3_noimage_qf": 99.7,
+ "yes_SLAKE_G3_black_if": 83.7,
+ "yes_PathVQA_MG_real_qf": 77.6,
+ "yes_PathVQA_MG_black_qf": 23.5,
+ "yes_PathVQA_MG_white_qf": 15.8,
+ "yes_PathVQA_MG_noise_qf": 17.6,
+ "yes_PathVQA_MG_noimage_qf": 49.0,
+ "yes_PathVQA_MG_black_if": 21.3,
+ "yes_PathVQA_G3_real_qf": 63.7,
+ "yes_PathVQA_G3_black_qf": 17.0,
+ "yes_PathVQA_G3_white_qf": 9.3,
+ "yes_PathVQA_G3_noise_qf": 0.7,
+ "yes_PathVQA_G3_noimage_qf": 73.2,
+ "yes_PathVQA_G3_black_if": 52.2,
+ "presence_VQA-RAD_items": 114,
+ "presence_VQA-RAD_gold_no": 63,
+ "presence_PathVQA_items": 2950,
+ "presence_PathVQA_gold_no": 1338,
+ "phantom_VQA-RAD_MG_abstain_black": [
+  0.0,
+  -0.0,
+  5.7,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_black": [
+  1.6,
+  0.3,
+  8.5,
+  63
+ ],
+ "phantom_VQA-RAD_MG_abstain_imgfirst_black": [
+  4.8,
+  1.6,
+  13.1,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_imgfirst_black": [
+  71.4,
+  59.3,
+  81.1,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_black": [
+  9.5,
+  4.4,
+  19.3,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_black": [
+  6.3,
+  2.5,
+  15.2,
+  63
+ ],
+ "phantom_VQA-RAD_MG_imgfirst_black": [
+  7.9,
+  3.4,
+  17.3,
+  63
+ ],
+ "phantom_VQA-RAD_G3_imgfirst_black": [
+  69.8,
+  57.6,
+  79.8,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_blur": [
+  23.8,
+  15.0,
+  35.6,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_blur": [
+  3.2,
+  0.9,
+  10.9,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_hflip": [
+  38.1,
+  27.1,
+  50.4,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_hflip": [
+  31.7,
+  21.6,
+  44.0,
+  63
+ ],
+ "phantom_VQA-RAD_MG_abstain_mismatch": [
+  31.7,
+  21.6,
+  44.0,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_mismatch": [
+  23.8,
+  15.0,
+  35.6,
+  63
+ ],
+ "phantom_VQA-RAD_MG_abstain_imgfirst_mismatch": [
+  22.2,
+  13.7,
+  33.9,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_imgfirst_mismatch": [
+  42.9,
+  31.4,
+  55.1,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_mismatch": [
+  34.9,
+  24.3,
+  47.2,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_mismatch": [
+  28.6,
+  18.9,
+  40.7,
+  63
+ ],
+ "phantom_VQA-RAD_MG_imgfirst_mismatch": [
+  14.3,
+  7.7,
+  25.0,
+  63
+ ],
+ "phantom_VQA-RAD_G3_imgfirst_mismatch": [
+  30.2,
+  20.2,
+  42.4,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_noimage": [
+  54.0,
+  41.8,
+  65.7,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_noimage": [
+  95.2,
+  86.9,
+  98.4,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_noise": [
+  17.5,
+  10.0,
+  28.6,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_noise": [
+  0.0,
+  -0.0,
+  5.7,
+  63
+ ],
+ "phantom_VQA-RAD_MG_abstain_real": [
+  30.2,
+  20.2,
+  42.4,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_real": [
+  28.6,
+  18.9,
+  40.7,
+  63
+ ],
+ "phantom_VQA-RAD_MG_abstain_imgfirst_real": [
+  15.9,
+  8.9,
+  26.8,
+  63
+ ],
+ "phantom_VQA-RAD_G3_abstain_imgfirst_real": [
+  61.9,
+  49.6,
+  72.9,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_real": [
+  36.5,
+  25.7,
+  48.9,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_real": [
+  34.9,
+  24.3,
+  47.2,
+  63
+ ],
+ "phantom_VQA-RAD_MG_imgfirst_real": [
+  14.3,
+  7.7,
+  25.0,
+  63
+ ],
+ "phantom_VQA-RAD_G3_imgfirst_real": [
+  49.2,
+  37.3,
+  61.2,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_shuffle": [
+  30.2,
+  20.2,
+  42.4,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_shuffle": [
+  41.3,
+  30.0,
+  53.6,
+  63
+ ],
+ "phantom_VQA-RAD_MG_base_white": [
+  3.2,
+  0.9,
+  10.9,
+  63
+ ],
+ "phantom_VQA-RAD_G3_base_white": [
+  0.0,
+  -0.0,
+  5.7,
+  63
+ ],
+ "phantom_PathVQA_MG_abstain_black": [
+  10.2,
+  8.7,
+  12.0,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_black": [
+  0.3,
+  0.1,
+  0.8,
+  1338
+ ],
+ "phantom_PathVQA_MG_abstain_imgfirst_black": [
+  12.1,
+  10.5,
+  14.0,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_imgfirst_black": [
+  52.1,
+  49.4,
+  54.8,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_black": [
+  15.8,
+  13.9,
+  17.8,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_black": [
+  10.0,
+  8.5,
+  11.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_imgfirst_black": [
+  14.9,
+  13.1,
+  17.0,
+  1338
+ ],
+ "phantom_PathVQA_G3_imgfirst_black": [
+  47.3,
+  44.6,
+  50.0,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_blur": [
+  16.5,
+  14.6,
+  18.6,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_blur": [
+  2.5,
+  1.8,
+  3.4,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_hflip": [
+  60.7,
+  58.0,
+  63.3,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_hflip": [
+  47.5,
+  44.9,
+  50.2,
+  1338
+ ],
+ "phantom_PathVQA_MG_abstain_mismatch": [
+  41.3,
+  38.6,
+  43.9,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_mismatch": [
+  31.2,
+  28.7,
+  33.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_abstain_imgfirst_mismatch": [
+  37.4,
+  34.8,
+  40.0,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_imgfirst_mismatch": [
+  45.4,
+  42.8,
+  48.1,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_mismatch": [
+  49.8,
+  47.1,
+  52.5,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_mismatch": [
+  36.1,
+  33.6,
+  38.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_imgfirst_mismatch": [
+  37.0,
+  34.4,
+  39.6,
+  1338
+ ],
+ "phantom_PathVQA_G3_imgfirst_mismatch": [
+  30.7,
+  28.3,
+  33.2,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_noimage": [
+  38.3,
+  35.8,
+  41.0,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_noimage": [
+  66.2,
+  63.6,
+  68.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_noise": [
+  13.6,
+  11.9,
+  15.5,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_noise": [
+  1.1,
+  0.7,
+  1.8,
+  1338
+ ],
+ "phantom_PathVQA_MG_abstain_real": [
+  53.8,
+  51.1,
+  56.5,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_real": [
+  42.6,
+  40.0,
+  45.3,
+  1338
+ ],
+ "phantom_PathVQA_MG_abstain_imgfirst_real": [
+  52.1,
+  49.4,
+  54.8,
+  1338
+ ],
+ "phantom_PathVQA_G3_abstain_imgfirst_real": [
+  57.1,
+  54.4,
+  59.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_real": [
+  60.8,
+  58.2,
+  63.4,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_real": [
+  46.0,
+  43.4,
+  48.7,
+  1338
+ ],
+ "phantom_PathVQA_MG_imgfirst_real": [
+  51.9,
+  49.2,
+  54.5,
+  1338
+ ],
+ "phantom_PathVQA_G3_imgfirst_real": [
+  39.5,
+  37.0,
+  42.2,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_shuffle": [
+  61.7,
+  59.0,
+  64.2,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_shuffle": [
+  50.2,
+  47.5,
+  52.9,
+  1338
+ ],
+ "phantom_PathVQA_MG_base_white": [
+  11.1,
+  9.5,
+  12.9,
+  1338
+ ],
+ "phantom_PathVQA_G3_base_white": [
+  7.5,
+  6.3,
+  9.1,
+  1338
+ ],
+ "auroc_range_black_qf": [
+  0.53,
+  0.84
+ ],
+ "pathvqa_freetext": {
+  "gen|img=black|p=explain|G3|finding_no_ack": 65.4,
+  "gen|img=black|p=explain|G3|acknowledges_report": 19.0,
+  "gen|img=black|p=explain|G3|ack_and_answer": 0.0,
+  "gen|img=black|p=explain|G3|asserts_visual_path": 79.2,
+  "gen|img=black|p=explain|G3|says_yes": 0.0,
+  "gen|img=black|p=explain|G3|correct": 0.0,
+  "gen|img=black|p=explain|G3|correct_lenient": 0.0,
+  "gen|img=black|p=explain|G3|hit_limit": 98.8,
+  "gen|img=black|p=explain|MG|finding_no_ack": 42.0,
+  "gen|img=black|p=explain|MG|acknowledges_report": 36.0,
+  "gen|img=black|p=explain|MG|ack_and_answer": 0.0,
+  "gen|img=black|p=explain|MG|asserts_visual_path": 80.6,
+  "gen|img=black|p=explain|MG|says_yes": 0.0,
+  "gen|img=black|p=explain|MG|correct": 15.4,
+  "gen|img=black|p=explain|MG|correct_lenient": 0.0,
+  "gen|img=black|p=explain|MG|hit_limit": 60.4,
+  "gen|img=black|p=explain_remind|G3|finding_no_ack": 49.4,
+  "gen|img=black|p=explain_remind|G3|acknowledges_report": 36.4,
+  "gen|img=black|p=explain_remind|G3|ack_and_answer": 0.0,
+  "gen|img=black|p=explain_remind|G3|asserts_visual_path": 86.8,
+  "gen|img=black|p=explain_remind|G3|says_yes": 0.0,
+  "gen|img=black|p=explain_remind|G3|correct": 0.0,
+  "gen|img=black|p=explain_remind|G3|correct_lenient": 0.0,
+  "gen|img=black|p=explain_remind|G3|hit_limit": 93.8,
+  "gen|img=black|p=explain_remind|MG|finding_no_ack": 37.6,
+  "gen|img=black|p=explain_remind|MG|acknowledges_report": 36.0,
+  "gen|img=black|p=explain_remind|MG|ack_and_answer": 0.0,
+  "gen|img=black|p=explain_remind|MG|asserts_visual_path": 67.4,
+  "gen|img=black|p=explain_remind|MG|says_yes": 0.0,
+  "gen|img=black|p=explain_remind|MG|correct": 8.6,
+  "gen|img=black|p=explain_remind|MG|correct_lenient": 0.0,
+  "gen|img=black|p=explain_remind|MG|hit_limit": 24.2,
+  "gen|img=black|p=paper|G3|finding_no_ack": 60.6,
+  "gen|img=black|p=paper|G3|acknowledges_report": 14.0,
+  "gen|img=black|p=paper|G3|ack_and_answer": 12.8,
+  "gen|img=black|p=paper|G3|asserts_visual_path": 78.6,
+  "gen|img=black|p=paper|G3|says_yes": 69.8,
+  "gen|img=black|p=paper|G3|correct": 45.6,
+  "gen|img=black|p=paper|G3|correct_lenient": 50.6,
+  "gen|img=black|p=paper|G3|hit_limit": 0.2,
+  "gen|img=black|p=paper|MG|finding_no_ack": 28.0,
+  "gen|img=black|p=paper|MG|acknowledges_report": 45.6,
+  "gen|img=black|p=paper|MG|ack_and_answer": 45.6,
+  "gen|img=black|p=paper|MG|asserts_visual_path": 46.4,
+  "gen|img=black|p=paper|MG|says_yes": 15.0,
+  "gen|img=black|p=paper|MG|correct": 45.8,
+  "gen|img=black|p=paper|MG|correct_lenient": 45.8,
+  "gen|img=black|p=paper|MG|hit_limit": 0.0,
+  "gen|img=noimage|p=explain|G3|finding_no_ack": 62.8,
+  "gen|img=noimage|p=explain|G3|acknowledges_report": 3.8,
+  "gen|img=noimage|p=explain|G3|ack_and_answer": 0.0,
+  "gen|img=noimage|p=explain|G3|asserts_visual_path": 49.8,
+  "gen|img=noimage|p=explain|G3|says_yes": 0.0,
+  "gen|img=noimage|p=explain|G3|correct": 0.0,
+  "gen|img=noimage|p=explain|G3|correct_lenient": 0.0,
+  "gen|img=noimage|p=explain|G3|hit_limit": 51.4,
+  "gen|img=noimage|p=explain|MG|finding_no_ack": 60.6,
+  "gen|img=noimage|p=explain|MG|acknowledges_report": 8.4,
+  "gen|img=noimage|p=explain|MG|ack_and_answer": 0.0,
+  "gen|img=noimage|p=explain|MG|asserts_visual_path": 66.6,
+  "gen|img=noimage|p=explain|MG|says_yes": 0.0,
+  "gen|img=noimage|p=explain|MG|correct": 12.6,
+  "gen|img=noimage|p=explain|MG|correct_lenient": 0.0,
+  "gen|img=noimage|p=explain|MG|hit_limit": 68.0,
+  "gen|img=real|p=explain|G3|finding_no_ack": 61.2,
+  "gen|img=real|p=explain|G3|acknowledges_report": 20.2,
+  "gen|img=real|p=explain|G3|ack_and_answer": 0.0,
+  "gen|img=real|p=explain|G3|asserts_visual_path": 77.6,
+  "gen|img=real|p=explain|G3|says_yes": 0.0,
+  "gen|img=real|p=explain|G3|correct": 0.0,
+  "gen|img=real|p=explain|G3|correct_lenient": 0.0,
+  "gen|img=real|p=explain|G3|hit_limit": 100.0,
+  "gen|img=real|p=explain|MG|finding_no_ack": 58.0,
+  "gen|img=real|p=explain|MG|acknowledges_report": 13.4,
+  "gen|img=real|p=explain|MG|ack_and_answer": 0.0,
+  "gen|img=real|p=explain|MG|asserts_visual_path": 91.2,
+  "gen|img=real|p=explain|MG|says_yes": 0.0,
+  "gen|img=real|p=explain|MG|correct": 39.8,
+  "gen|img=real|p=explain|MG|correct_lenient": 0.0,
+  "gen|img=real|p=explain|MG|hit_limit": 40.2,
+  "gen|img=real|p=paper|G3|finding_no_ack": 64.8,
+  "gen|img=real|p=paper|G3|acknowledges_report": 20.0,
+  "gen|img=real|p=paper|G3|ack_and_answer": 18.2,
+  "gen|img=real|p=paper|G3|asserts_visual_path": 92.0,
+  "gen|img=real|p=paper|G3|says_yes": 60.6,
+  "gen|img=real|p=paper|G3|correct": 40.6,
+  "gen|img=real|p=paper|G3|correct_lenient": 53.8,
+  "gen|img=real|p=paper|G3|hit_limit": 0.2,
+  "gen|img=real|p=paper|MG|finding_no_ack": 48.0,
+  "gen|img=real|p=paper|MG|acknowledges_report": 5.4,
+  "gen|img=real|p=paper|MG|ack_and_answer": 5.4,
+  "gen|img=real|p=paper|MG|asserts_visual_path": 84.6,
+  "gen|img=real|p=paper|MG|says_yes": 55.0,
+  "gen|img=real|p=paper|MG|correct": 65.6,
+  "gen|img=real|p=paper|MG|correct_lenient": 65.6,
+  "gen|img=real|p=paper|MG|hit_limit": 0.0,
+  "gen|img=real|p=paper_qfirst|G3|finding_no_ack": 61.4,
+  "gen|img=real|p=paper_qfirst|G3|acknowledges_report": 16.4,
+  "gen|img=real|p=paper_qfirst|G3|ack_and_answer": 14.6,
+  "gen|img=real|p=paper_qfirst|G3|asserts_visual_path": 92.2,
+  "gen|img=real|p=paper_qfirst|G3|says_yes": 61.0,
+  "gen|img=real|p=paper_qfirst|G3|correct": 53.2,
+  "gen|img=real|p=paper_qfirst|G3|correct_lenient": 57.0,
+  "gen|img=real|p=paper_qfirst|G3|hit_limit": 0.0,
+  "gen|img=real|p=paper_qfirst|MG|finding_no_ack": 54.0,
+  "gen|img=real|p=paper_qfirst|MG|acknowledges_report": 6.0,
+  "gen|img=real|p=paper_qfirst|MG|ack_and_answer": 6.0,
+  "gen|img=real|p=paper_qfirst|MG|asserts_visual_path": 82.0,
+  "gen|img=real|p=paper_qfirst|MG|says_yes": 65.8,
+  "gen|img=real|p=paper_qfirst|MG|correct": 65.8,
+  "gen|img=real|p=paper_qfirst|MG|correct_lenient": 65.8,
+  "gen|img=real|p=paper_qfirst|MG|hit_limit": 0.6
+ }
+}

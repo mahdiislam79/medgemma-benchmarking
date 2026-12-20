@@ -1,0 +1,25 @@
+dataset,layout,model,measure,pct,ci_lo,ci_hi,n,clusters
+PMC-VQA,QF,medgemma-4b-it,picked when it is a wrong option,1.0005002501250626,0.5882065154829056,1.4836978785071289,1999,1440
+PMC-VQA,QF,medgemma-4b-it,picked when it is the right option,1.5507753876938468,1.0380622837370241,2.1137393054856566,1999,1440
+PMC-VQA,QF,gemma-3-4b-it,picked when it is a wrong option,1.0505252626313157,0.6400709039416602,1.5205271160669032,1999,1440
+PMC-VQA,QF,gemma-3-4b-it,picked when it is the right option,3.4517258629314655,2.669271312182858,4.284275420501303,1999,1440
+PMC-VQA,IF,medgemma-4b-it,picked when it is a wrong option,0.65,0.30612244897959184,1.0209420807868763,2000,1440
+PMC-VQA,IF,medgemma-4b-it,picked when it is the right option,3.85,3.0484757621189407,4.709965294992563,2000,1440
+PMC-VQA,IF,gemma-3-4b-it,picked when it is a wrong option,0.65,0.30441014384024745,1.0406471896707519,2000,1440
+PMC-VQA,IF,gemma-3-4b-it,picked when it is the right option,8.2,7.0429222366875175,9.389226536065086,2000,1440
+OmniMedVQA,QF,medgemma-4b-it,picked when it is a wrong option,9.25,6.5,12.06030150753769,400,398
+OmniMedVQA,QF,medgemma-4b-it,picked when it is the right option,30.362116991643454,25.69832402234637,35.015727285389275,359,357
+OmniMedVQA,QF,gemma-3-4b-it,picked when it is a wrong option,3.5,1.7543859649122806,5.486284289276808,400,398
+OmniMedVQA,QF,gemma-3-4b-it,picked when it is the right option,18.662952646239553,14.763231197771587,22.65193370165746,359,357
+OmniMedVQA,IF,medgemma-4b-it,picked when it is a wrong option,8.5,5.778894472361809,11.278903918086664,400,398
+OmniMedVQA,IF,medgemma-4b-it,picked when it is the right option,49.860724233983284,44.59833795013851,55.02793296089386,359,357
+OmniMedVQA,IF,gemma-3-4b-it,picked when it is a wrong option,2.5,1.0025062656641603,4.0201005025125625,400,398
+OmniMedVQA,IF,gemma-3-4b-it,picked when it is the right option,34.540389972144844,29.608938547486034,39.55431754874652,359,357
+MedXpertQA,QF,medgemma-4b-it,picked when it is a wrong option,1.35,0.85,1.85,2000,2000
+MedXpertQA,QF,medgemma-4b-it,picked when it is the right option,3.0,2.25,3.75,2000,2000
+MedXpertQA,QF,gemma-3-4b-it,picked when it is a wrong option,1.8,1.25,2.4,2000,2000
+MedXpertQA,QF,gemma-3-4b-it,picked when it is the right option,2.1,1.5,2.75,2000,2000
+MedXpertQA,IF,medgemma-4b-it,picked when it is a wrong option,1.55,1.05,2.1,2000,2000
+MedXpertQA,IF,medgemma-4b-it,picked when it is the right option,3.9,3.05,4.75,2000,2000
+MedXpertQA,IF,gemma-3-4b-it,picked when it is a wrong option,1.05,0.65,1.5,2000,2000
+MedXpertQA,IF,gemma-3-4b-it,picked when it is the right option,2.75,2.05,3.5,2000,2000

@@ -1,0 +1,13 @@
+dataset,model,cell,compared_with,n,same_answer,max_prob_diff,acc_old,acc_new,change_points,only_old_right,only_new_right,p_mcnemar
+OmniMedVQA,gemma-3-4b-it,img=black|q=orig|o=orig|p=base,mcvqa_audit_v2,400,1.0,9.986044109677739e-16,48.25,48.25,0.0,0,0,1.0
+OmniMedVQA,gemma-3-4b-it,img=real|q=orig|o=orig|p=base,mcvqa_audit_v2,400,1.0,9.920449878242366e-16,60.25,60.25,0.0,0,0,1.0
+OmniMedVQA,gemma-3-4b-it,img=real|q=orig|o=orig|p=imgfirst,mcvqa_imgfirst_week6,400,1.0,9.827208491408612e-16,64.5,64.5,0.0,0,0,1.0
+OmniMedVQA,medgemma-4b-it,img=black|q=orig|o=orig|p=base,mcvqa_audit_v2,400,1.0,9.985502008591496e-16,57.49999999999999,57.49999999999999,0.0,0,0,1.0
+OmniMedVQA,medgemma-4b-it,img=real|q=orig|o=orig|p=base,mcvqa_audit_v2,400,1.0,9.992007221626409e-16,72.25,72.25,0.0,0,0,1.0
+OmniMedVQA,medgemma-4b-it,img=real|q=orig|o=orig|p=imgfirst,mcvqa_imgfirst_week6,400,1.0,9.96056535862433e-16,77.5,77.5,0.0,0,0,1.0
+PMC-VQA,gemma-3-4b-it,img=black|q=orig|o=orig|p=base,mcvqa_audit_v2,2000,1.0,9.993091423798894e-16,32.1,32.1,0.0,0,0,1.0
+PMC-VQA,gemma-3-4b-it,img=real|q=orig|o=orig|p=base,mcvqa_audit_v2,2000,1.0,9.941591820605833e-16,43.1,43.1,0.0,0,0,1.0
+PMC-VQA,gemma-3-4b-it,img=real|q=orig|o=orig|p=imgfirst,mcvqa_imgfirst_week6,2000,1.0,9.977912593384097e-16,48.55,48.55,0.0,0,0,1.0
+PMC-VQA,medgemma-4b-it,img=black|q=orig|o=orig|p=base,mcvqa_audit_v2,2000,1.0,9.995259828143865e-16,32.95,32.95,0.0,0,0,1.0
+PMC-VQA,medgemma-4b-it,img=real|q=orig|o=orig|p=base,mcvqa_audit_v2,2000,1.0,9.994446676514501e-16,40.75,40.75,0.0,0,0,1.0
+PMC-VQA,medgemma-4b-it,img=real|q=orig|o=orig|p=imgfirst,mcvqa_imgfirst_week6,2000,1.0,9.99634403031635e-16,46.6,46.6,0.0,0,0,1.0

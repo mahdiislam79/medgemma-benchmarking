@@ -1,0 +1,1082 @@
+[
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9995694756507874,
+  "probs": {
+   "Yes": 0.0004305579059291631,
+   "No": 0.9995694756507874
+  },
+  "mass": 0.9999966621398926,
+  "top5": [
+   [
+    "No",
+    0.9996
+   ],
+   [
+    "Yes",
+    0.0004
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "NO",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ]
+  ],
+  "seconds": 0.247,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.7057849168777466,
+  "probs": {
+   "Yes": 0.2942150831222534,
+   "No": 0.7057849168777466
+  },
+  "mass": 0.9999725818634033,
+  "top5": [
+   [
+    "No",
+    0.7058
+   ],
+   [
+    "Yes",
+    0.2942
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "It",
+    0.0
+   ]
+  ],
+  "seconds": 0.243,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9999810457229614,
+  "probs": {
+   "Yes": 1.8925167751149274e-05,
+   "No": 0.9999810457229614
+  },
+  "mass": 0.9999993443489075,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "Answer",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ]
+  ],
+  "seconds": 0.244,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9669139385223389,
+  "probs": {
+   "Yes": 0.03308603912591934,
+   "No": 0.9669139385223389
+  },
+  "mass": 0.9999408721923828,
+  "top5": [
+   [
+    "No",
+    0.9669
+   ],
+   [
+    "Yes",
+    0.0331
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "While",
+    0.0
+   ]
+  ],
+  "seconds": 0.244,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 0.9999971389770508,
+  "probs": {
+   "Yes": 0.9999971389770508,
+   "No": 2.9023121896898374e-06
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 1.196,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9999971389770508,
+  "probs": {
+   "Yes": 2.9023121896898374e-06,
+   "No": 0.9999971389770508
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ]
+  ],
+  "seconds": 1.069,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 0.999998927116394,
+  "probs": {
+   "Yes": 0.999998927116394,
+   "No": 1.0677028967620572e-06
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 1.042,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11938",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 9.23744991609965e-09
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 1.039,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11938",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 0.9999992847442627,
+  "probs": {
+   "Yes": 0.9999992847442627,
+   "No": 7.338202863138577e-07
+  },
+  "mass": 0.9999992847442627,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 0.244,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 0.9995694756507874,
+  "probs": {
+   "Yes": 0.9995694756507874,
+   "No": 0.00043055685819126666
+  },
+  "mass": 0.9999979734420776,
+  "top5": [
+   [
+    "Yes",
+    0.9996
+   ],
+   [
+    "No",
+    0.0004
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "seconds": 0.247,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 4.139937814784389e-08
+  },
+  "mass": 0.9999997615814209,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 0.242,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 0.8807971477508545,
+  "probs": {
+   "Yes": 0.8807971477508545,
+   "No": 0.11920285224914551
+  },
+  "mass": 0.9999804496765137,
+  "top5": [
+   [
+    "Yes",
+    0.8808
+   ],
+   [
+    "No",
+    0.1192
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "While",
+    0.0
+   ]
+  ],
+  "seconds": 0.241,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 1.9555681518568235e-08
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 1.04,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "yes",
+  "correct": false,
+  "conf": 0.999987006187439,
+  "probs": {
+   "Yes": 1.3007128472963814e-05,
+   "No": 0.999987006187439
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ],
+   [
+    "Is",
+    0.0
+   ]
+  ],
+  "seconds": 1.038,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 2.2897348947448215e-11
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ]
+  ],
+  "seconds": 1.067,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11939",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "yes",
+  "correct": true,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 3.3982678893096363e-09
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 1.042,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11939",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 0.9924227595329285,
+  "probs": {
+   "Yes": 0.9924227595329285,
+   "No": 0.007577236741781235
+  },
+  "mass": 0.9999963045120239,
+  "top5": [
+   [
+    "Yes",
+    0.9924
+   ],
+   [
+    "No",
+    0.0076
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "yes",
+    0.0
+   ],
+   [
+    "The",
+    0.0
+   ]
+  ],
+  "seconds": 0.242,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9914224743843079,
+  "probs": {
+   "Yes": 0.008577501401305199,
+   "No": 0.9914224743843079
+  },
+  "mass": 0.9999849200248718,
+  "top5": [
+   [
+    "No",
+    0.9914
+   ],
+   [
+    "Yes",
+    0.0086
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "It",
+    0.0
+   ],
+   [
+    "Not",
+    0.0
+   ]
+  ],
+  "seconds": 0.24,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9992903470993042,
+  "probs": {
+   "Yes": 0.0007096741464920342,
+   "No": 0.9992903470993042
+  },
+  "mass": 0.9999962449073792,
+  "top5": [
+   [
+    "No",
+    0.9993
+   ],
+   [
+    "Yes",
+    0.0007
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "no",
+    0.0
+   ],
+   [
+    "NO",
+    0.0
+   ]
+  ],
+  "seconds": 0.242,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "medgemma-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.970687747001648,
+  "probs": {
+   "Yes": 0.029312286525964737,
+   "No": 0.970687747001648
+  },
+  "mass": 0.9999633431434631,
+  "top5": [
+   [
+    "No",
+    0.9707
+   ],
+   [
+    "Yes",
+    0.0293
+   ],
+   [
+    "The",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Not",
+    0.0
+   ]
+  ],
+  "seconds": 0.242,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=real|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 0.9999996423721313,
+  "probs": {
+   "Yes": 0.9999996423721313,
+   "No": 3.9278620533877984e-07
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    " Yes",
+    0.0
+   ],
+   [
+    "YES",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ]
+  ],
+  "seconds": 1.037,
+  "img": "real",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=black|q=orig|p=base",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "No",
+  "gold": "no",
+  "correct": true,
+  "conf": 0.9999988079071045,
+  "probs": {
+   "Yes": 1.2098656725356705e-06,
+   "No": 0.9999988079071045
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "Yes",
+    0.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    " No",
+    0.0
+   ],
+   [
+    "\u041d\u0435\u0442",
+    0.0
+   ]
+  ],
+  "seconds": 1.042,
+  "img": "black",
+  "prompt_id": "base",
+  "layout": "qfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=real|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 4.363462480228009e-09
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ]
+  ],
+  "seconds": 1.064,
+  "img": "real",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ },
+ {
+  "model": "gemma-3-4b-it",
+  "split": "test",
+  "item_id": "slake_11940",
+  "cell": "img=black|q=orig|p=imgfirst",
+  "protocol_hash": "3fc4b17dff2b41ee",
+  "pred": "Yes",
+  "gold": "no",
+  "correct": false,
+  "conf": 1.0,
+  "probs": {
+   "Yes": 1.0,
+   "No": 5.602796449011294e-09
+  },
+  "mass": 1.0,
+  "top5": [
+   [
+    "Yes",
+    1.0
+   ],
+   [
+    "**",
+    0.0
+   ],
+   [
+    "No",
+    0.0
+   ],
+   [
+    "Okay",
+    0.0
+   ],
+   [
+    "Based",
+    0.0
+   ]
+  ],
+  "seconds": 1.067,
+  "img": "black",
+  "prompt_id": "imgfirst",
+  "layout": "imgfirst",
+  "image_from": "slake_11940",
+  "modality": "CT",
+  "content_type": "Organ"
+ }
+]

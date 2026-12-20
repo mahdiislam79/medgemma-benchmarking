@@ -35,3 +35,8 @@ One dated line per change. Newest first. Details of week-4 fixes: `docs/audit_fi
 - v2 runs complete: `vqarad_audit_v2` (251 items x 28 cells x 2 models = 14,056) and `mcvqa_audit_v2` (2,400 items x 41 cells x 2 models = 196,440 + 360 inapplicable).
 - MC-VQA `examples.jsonl` repaired: 2 corrupt lines dropped (`.bak`), 35,999 duplicate stage-C rows removed, first row per key kept (`.dup_bak`).
 - Fixes: `RUN_DIR` defined early; zips read with `hf_hub_download` + `zipfile` (RemoteZip failed on HF CDN 503); transformers 5.x uses `dtype=`.
+
+## 2026-12-20: release structure for MIDL 2027
+- Files grouped by purpose (notebooks/01-04, src/, scripts/, results/, figures/, logs/, examples/); old names in docs/CODE_MAP.csv.
+- Header cell in every notebook (outputs cleared); one-line docstrings for every public helper function (code unchanged).
+- Added run logs, record samples, paper figures, results map, reproduction guide.
