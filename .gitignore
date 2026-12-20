@@ -7,12 +7,14 @@ mc_cache/
 *.bak
 *.dup_bak
 *.zip
-*.png
-*.jpg
-*.jpeg
 *.dcm
 *.nii
 *.nii.gz
+# images: only the paper figures are tracked
+*.png
+*.jpg
+*.jpeg
+!figures/**/*.png
 
 # secrets
 .env
@@ -25,3 +27,4 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .vscode/
+rows.pkl

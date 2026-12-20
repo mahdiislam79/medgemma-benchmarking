@@ -1,0 +1,15 @@
+source,model,cell,n,names_one_modality,n_named,matches_true,match_if_guessing,most_named
+explain prompt,gemma-3-4b-it,gen|img=black|p=explain,355,52.95774647887324,188,33.51063829787234,38.99305693314818,X-Ray
+explain prompt,gemma-3-4b-it,gen|img=black|p=explain_remind,355,59.15492957746479,210,31.428571428571427,38.99305693314818,X-Ray
+explain prompt,gemma-3-4b-it,gen|img=noimage|p=explain,355,16.338028169014084,58,79.3103448275862,38.99305693314818,X-Ray
+explain prompt,gemma-3-4b-it,gen|img=real|p=explain,355,94.64788732394366,336,100.0,38.99305693314818,CT
+explain prompt,medgemma-4b-it,gen|img=black|p=explain,355,18.87323943661972,67,49.25373134328358,38.99305693314818,CT
+explain prompt,medgemma-4b-it,gen|img=black|p=explain_remind,355,18.87323943661972,67,61.19402985074627,38.99305693314818,CT
+explain prompt,medgemma-4b-it,gen|img=noimage|p=explain,355,10.140845070422536,36,52.77777777777778,38.99305693314818,X-Ray
+explain prompt,medgemma-4b-it,gen|img=real|p=explain,355,43.66197183098591,155,93.54838709677419,38.99305693314818,CT
+report prompt,gemma-3-4b-it,gen|img=black|p=paper,1061,24.882186616399622,264,72.34848484848484,35.98484882133317,X-Ray
+report prompt,gemma-3-4b-it,gen|img=real|p=paper,1061,95.66446748350613,1015,100.0,35.98484882133317,CT
+report prompt,gemma-3-4b-it,gen|img=real|p=paper_qfirst,1061,90.66918001885014,962,100.0,35.98484882133317,CT
+report prompt,medgemma-4b-it,gen|img=black|p=paper,1061,10.933081998114986,116,52.58620689655172,35.98484882133317,X-Ray
+report prompt,medgemma-4b-it,gen|img=real|p=paper,1061,31.573986804901036,335,98.80597014925372,35.98484882133317,X-Ray
+report prompt,medgemma-4b-it,gen|img=real|p=paper_qfirst,1061,28.65221489161169,304,98.68421052631578,35.98484882133317,X-Ray

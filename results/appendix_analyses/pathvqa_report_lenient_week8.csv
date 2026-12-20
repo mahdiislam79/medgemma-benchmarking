@@ -1,0 +1,11 @@
+cell,model,n,acc_recorded,acc_lenient,no_yes_no_lenient,final_answer_Y
+gen|img=black|p=paper,gemma-3-4b-it,500,45.6,50.6,10.0,36.0
+gen|img=black|p=paper,medgemma-4b-it,500,45.800000000000004,45.800000000000004,0.4,0.0
+gen|img=real|p=paper,gemma-3-4b-it,500,40.6,53.800000000000004,9.2,99.0
+gen|img=real|p=paper,medgemma-4b-it,500,65.60000000000001,65.60000000000001,0.6,0.0
+gen|img=real|p=paper_qfirst,gemma-3-4b-it,500,53.2,56.99999999999999,10.0,28.0
+gen|img=real|p=paper_qfirst,medgemma-4b-it,500,65.8,65.8,1.4000000000000001,0.0
+first-token img=real|q=orig|p=base,medgemma-4b-it,500,66.8,,,
+first-token img=real|q=orig|p=base,gemma-3-4b-it,500,64.0,,,
+first-token img=real|q=orig|p=imgfirst,medgemma-4b-it,500,63.6,,,
+first-token img=real|q=orig|p=imgfirst,gemma-3-4b-it,500,60.199999999999996,,,

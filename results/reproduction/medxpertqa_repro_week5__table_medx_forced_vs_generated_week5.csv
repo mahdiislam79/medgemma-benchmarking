@@ -1,0 +1,5 @@
+model,forced,generated,n,parse_rate,agreement_parsed,acc_forced,acc_generated,p_mcnemar
+medgemma-4b-it,img=real|q=orig|o=orig|p=imgfirst,gen|img=real|p=direct,2000,1.0,0.9975,0.239,0.2395,1.0
+medgemma-4b-it,img=real|q=orig|o=orig|p=base,gen|img=real|p=direct_qfirst,2000,1.0,0.995,0.2335,0.2335,1.0
+gemma-3-4b-it,img=real|q=orig|o=orig|p=imgfirst,gen|img=real|p=direct,2000,1.0,0.9985,0.199,0.199,1.0
+gemma-3-4b-it,img=real|q=orig|o=orig|p=base,gen|img=real|p=direct_qfirst,2000,1.0,0.998,0.216,0.217,0.5

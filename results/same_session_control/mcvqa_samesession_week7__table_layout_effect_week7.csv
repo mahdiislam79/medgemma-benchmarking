@@ -1,0 +1,5 @@
+model,dataset,experiment,cell,n,n_clusters,acc_base,acc_cell,change_points,ci_lo_points,ci_hi_points,only_base_right,only_cell_right,p_mcnemar,flip_rate,p_holm
+gemma-3-4b-it,OmniMedVQA,layout,img=real|q=orig|o=orig|p=imgfirst,400,398,0.6025,0.645,4.25,0.5,8.25,25,42,0.04980011429472864,0.22,0.04980011429472864
+gemma-3-4b-it,PMC-VQA,layout,img=real|q=orig|o=orig|p=imgfirst,2000,1440,0.431,0.4855,5.45,3.130548830203556,7.596473173992348,201,310,1.6273591697837516e-06,0.3675,4.882077509351255e-06
+medgemma-4b-it,OmniMedVQA,layout,img=real|q=orig|o=orig|p=imgfirst,400,398,0.7225,0.775,5.25,1.246805250555204,9.273182957393484,26,47,0.01861775143319464,0.215,0.03723550286638928
+medgemma-4b-it,PMC-VQA,layout,img=real|q=orig|o=orig|p=imgfirst,2000,1440,0.4075,0.466,5.8500000000000005,3.851998272981547,7.8819544197654965,139,256,4.136625632289002e-09,0.2845,1.6546502529156007e-08

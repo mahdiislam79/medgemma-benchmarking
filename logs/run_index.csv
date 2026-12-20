@@ -1,0 +1,20 @@
+run_name,purpose,cells,records,greedy_generations,used_for,transformers / torch,gpu,notebook,provenance_summary
+vqarad_audit_v2,VQA-RAD audit,28,14056,3012,RQ1-RQ4,"5.20.2, 5.21.0 / 2.11.0",L4,archive/2026-11-05_snapshot/v2/medgemma_vqarad_audit_v2.ipynb,logs/runs/vqarad_audit_v2.json
+mcvqa_audit_v2,"Multiple-choice audit (PMC-VQA, OmniMedVQA)",41,196800,19200,RQ1-RQ4,5.21.0 / 2.11.0,L4 (note iv),archive/2026-11-05_snapshot/v2/medgemma_mcvqa_audit_v2.ipynb,logs/runs/mcvqa_audit_v2.json
+slake_repro_week5,SLAKE reproduction,10,7100,6366,"Repro., RQ2",5.22.2 / 2.14.1,L4,notebooks/01_reproduction/slake_reproduction.ipynb,logs/runs/slake_repro_week5.json
+medxpertqa_repro_week5,MedXpertQA reproduction,11,44000,12000,"Repro., RQ2","5.22.2, 5.23.0 / 2.14.1",L4,notebooks/01_reproduction/medxpertqa_reproduction.ipynb,logs/runs/medxpertqa_repro_week5.json
+mcvqa_imgfirst_week6,Multiple-choice image first,9,43200,4800,"RQ2, RQ4",5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/mcvqa_image_first.ipynb,logs/runs/mcvqa_imgfirst_week6.json
+slake_matrix_week6,SLAKE audit,17,12070,4260,"RQ1, RQ3",5.23.0 / 2.14.1,L4,notebooks/02_audit_question_first/slake_audit.ipynb,logs/runs/slake_matrix_week6.json
+medxpertqa_matrix_week6,MedXpertQA audit,35,140000,12000,"RQ1, RQ3",5.23.0 / 2.14.1,L4,notebooks/02_audit_question_first/medxpertqa_audit.ipynb,logs/runs/medxpertqa_matrix_week6.json
+slake_rq345_week6,"SLAKE abstention, explanations, pairs",7,4970,2840,RQ4,5.23.0 / 2.14.1,see Table S4 note b,notebooks/02_audit_question_first/slake_abstention_and_pairs.ipynb,logs/runs/slake_rq345_week6.json
+pathvqa_layout_week7,PathVQA layout (pre-registered),6,40344,1200,RQ2,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/pathvqa_layout_preregistered.ipynb,logs/runs/pathvqa_layout_week7.json
+pathvqa_full_week7,PathVQA audit,29,194996,3000,"RQ1, RQ3, RQ4",5.22.1 / 2.14.1,L4,notebooks/02_audit_question_first/pathvqa_audit.ipynb,logs/runs/pathvqa_full_week7.json
+medxpertqa_abstain_imgfirst_week7,"MedXpertQA abstention, image first",3,12000,0,RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/abstention_image_first.ipynb,logs/runs/medxpertqa_abstain_imgfirst_week7.json
+vqarad_abstain_imgfirst_week7,"VQA-RAD abstention, image first",3,1506,0,RQ4,5.22.1 / 2.14.1,T4,notebooks/03_prompt_layout/abstention_image_first.ipynb,logs/runs/vqarad_abstain_imgfirst_week7.json
+mcvqa_samesession_week7,Multiple-choice same-session control,3,14400,0,RQ2 (control),5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/mcvqa_same_session_control.ipynb,logs/runs/mcvqa_samesession_week7.json
+vqarad_imgfirst_week10,"VQA-RAD image first, all cells",12,6024,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,
+slake_imgfirst_week10,"SLAKE image first, all cells",10,7100,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,
+pathvqa_imgfirst_week10,"PathVQA image first, all cells",10,67240,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,
+pmcvqa_imgfirst_week10,"PMC-VQA image first, all cells",24,96000,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,
+omnimedvqa_imgfirst_week10,"OmniMedVQA image first, all cells",24,18840,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,
+medxpertqa_imgfirst_week10,"MedXpertQA image first, all cells",24,96000,0,RQ1-RQ4,5.22.1 / 2.14.1,L4,notebooks/03_prompt_layout/image_first_all_conditions.ipynb,

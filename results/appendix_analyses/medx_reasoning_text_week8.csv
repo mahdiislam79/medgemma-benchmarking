@@ -1,0 +1,7 @@
+model,cell,n,refers_to_image,says_cannot_see_image,acc_when_refers,acc_when_not,mean_new_tokens
+gemma-3-4b-it,gen|img=real|p=direct,2000,0.0,0.0,,19.900000000000002,2.0005
+gemma-3-4b-it,gen|img=real|p=direct_qfirst,2000,0.0,0.0,,21.7,2.0
+gemma-3-4b-it,gen|img=real|p=paper,2000,67.35,0.0,21.603563474387528,23.889739663093415,465.523
+medgemma-4b-it,gen|img=real|p=direct,2000,0.0,0.0,,23.95,3.0
+medgemma-4b-it,gen|img=real|p=direct_qfirst,2000,0.0,0.0,,23.35,3.0
+medgemma-4b-it,gen|img=real|p=paper,2000,45.35,0.0,21.940463065049613,25.89204025617566,335.6155

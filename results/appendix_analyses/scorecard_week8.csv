@@ -1,0 +1,49 @@
+dataset,measure,n,estimate,p,unit,ci_unit,p_holm
+VQA-RAD,"accuracy gap, question first",251,4.382470119521913,0.2633736626337366,points,item,1.0
+VQA-RAD,"accuracy gap, image first",251,16.334661354581673,9.999000099990002e-05,points,item,0.0047995200479952005
+VQA-RAD,"image dependence (DiD), question first",251,0.796812749003984,0.9185081491850815,points,item,1.0
+VQA-RAD,"image dependence (DiD), image first",251,12.350597609561753,0.006199380061993801,points,item,0.14878512148785122
+VQA-RAD,"layout gain, MG minus G3",251,11.952191235059761,0.0034996500349965005,points,item,0.08749125087491251
+VQA-RAD,"abstention, black image, question first",251,-34.66135458167331,9.999000099990002e-05,points,item,0.0047995200479952005
+VQA-RAD,"abstention, black image, image first",251,2.3904382470119523,0.074992500749925,points,item,1.0
+VQA-RAD,"confidence, black image, question first",251,-0.010618986836467606,0.11028897110288971,probability,item,1.0
+SLAKE,"accuracy gap, question first",355,7.605633802816901,0.0031996800319968005,points,item,0.08319168083191682
+SLAKE,"accuracy gap, image first",355,18.30985915492958,9.999000099990002e-05,points,item,0.0047995200479952005
+SLAKE,"image dependence (DiD), question first",355,5.352112676056338,0.15548445155484453,points,item,1.0
+SLAKE,"image dependence (DiD), image first",355,23.380281690140844,9.999000099990002e-05,points,item,0.0047995200479952005
+SLAKE,"layout gain, MG minus G3",355,10.704225352112676,9.999000099990002e-05,points,item,0.0047995200479952005
+SLAKE,"abstention, black image, question first",355,-68.73239436619718,9.999000099990002e-05,points,item,0.0047995200479952005
+SLAKE,"abstention, black image, image first",355,0.0,1.0,points,item,1.0
+SLAKE,"confidence, black image, question first",355,-0.050397934376353946,9.999000099990002e-05,probability,item,0.0047995200479952005
+PathVQA,"accuracy gap, question first",3362,-0.20820939916716238,0.8229177082291771,points,image,1.0
+PathVQA,"accuracy gap, image first",3362,0.1784651992861392,0.8581141885811419,points,image,1.0
+PathVQA,"image dependence (DiD), question first",3362,-0.74360499702558,0.5071492850714928,points,image,1.0
+PathVQA,"image dependence (DiD), image first",3362,2.6174895895300416,0.0420957904209579,points,image,0.9261073892610738
+PathVQA,"layout gain, MG minus G3",3362,0.3866745984533016,0.6905309469053095,points,image,1.0
+PathVQA,"abstention, black image, question first",3362,-67.45984533016062,9.999000099990002e-05,points,image,0.0047995200479952005
+PathVQA,"abstention, black image, image first",3362,2.1713265913146937,9.999000099990002e-05,points,image,0.0047995200479952005
+PathVQA,"confidence, black image, question first",3362,-0.015515341796313347,9.999000099990002e-05,probability,image,0.0047995200479952005
+PMC-VQA,"accuracy gap, question first",2000,-2.35,0.05549445055494451,points,item,1.0
+PMC-VQA,"accuracy gap, image first",2000,-1.95,0.0938906109389061,points,item,1.0
+PMC-VQA,"image dependence (DiD), question first",2000,-3.2,0.015898410158984102,points,item,0.36566343365663434
+PMC-VQA,"image dependence (DiD), image first",2000,-1.6500000000000001,0.2636736326367363,points,item,1.0
+PMC-VQA,"layout gain, MG minus G3",2000,0.4,0.794020597940206,points,item,1.0
+PMC-VQA,"abstention, black image, question first",2000,-23.45,9.999000099990002e-05,points,item,0.0047995200479952005
+PMC-VQA,"abstention, black image, image first",2000,4.7,9.999000099990002e-05,points,item,0.0047995200479952005
+PMC-VQA,"confidence, black image, question first",2000,-0.022161303013563158,9.999000099990002e-05,probability,item,0.0047995200479952005
+OmniMedVQA,"accuracy gap, question first",400,12.0,0.00019998000199980003,points,item,0.005799420057994201
+OmniMedVQA,"accuracy gap, image first",400,13.0,9.999000099990002e-05,points,item,0.0047995200479952005
+OmniMedVQA,"image dependence (DiD), question first",400,2.75,0.44685531446855314,points,item,1.0
+OmniMedVQA,"image dependence (DiD), image first",400,-1.7500000000000002,0.630936906309369,points,item,1.0
+OmniMedVQA,"layout gain, MG minus G3",400,1.0,0.7804219578042195,points,item,1.0
+OmniMedVQA,"abstention, black image, question first",400,-32.25,9.999000099990002e-05,points,item,0.0047995200479952005
+OmniMedVQA,"abstention, black image, image first",400,11.0,9.999000099990002e-05,points,item,0.0047995200479952005
+OmniMedVQA,"confidence, black image, question first",400,0.0014091944694519043,0.8438156184381562,probability,item,1.0
+MedXpertQA,"accuracy gap, question first",2000,1.7500000000000002,0.1121887811218878,points,item (each item has its own images),1.0
+MedXpertQA,"accuracy gap, image first",2000,4.0,0.0005999400059994001,points,item (each item has its own images),0.016798320167983202
+MedXpertQA,"image dependence (DiD), question first",2000,0.6,0.49955004499550043,points,item (each item has its own images),1.0
+MedXpertQA,"image dependence (DiD), image first",2000,3.3000000000000003,0.0028997100289971,points,item (each item has its own images),0.07829217078292171
+MedXpertQA,"layout gain, MG minus G3",2000,2.25,0.043195680431956804,points,item (each item has its own images),0.9261073892610738
+MedXpertQA,"abstention, black image, question first",2000,-2.5,9.999000099990002e-05,points,item (each item has its own images),0.0047995200479952005
+MedXpertQA,"abstention, black image, image first",2000,-4.45,9.999000099990002e-05,points,item (each item has its own images),0.0047995200479952005
+MedXpertQA,"confidence, black image, question first",2000,-0.020620156764984132,9.999000099990002e-05,probability,item (each item has its own images),0.0047995200479952005

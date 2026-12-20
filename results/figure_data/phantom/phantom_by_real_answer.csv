@@ -1,0 +1,17 @@
+dataset,layout,model,real_answer,n,yes,lo,hi
+VQA-RAD,question first,medgemma-4b-it,yes with real,23,26.08695652173913,12.548445889248969,46.47039054375056
+VQA-RAD,question first,medgemma-4b-it,no with real,40,0.0,0.0,8.762453925039232
+VQA-RAD,question first,gemma-3-4b-it,yes with real,22,18.181818181818183,7.306766024105121,38.517021976637864
+VQA-RAD,question first,gemma-3-4b-it,no with real,41,0.0,0.0,8.567044886890745
+VQA-RAD,image first,medgemma-4b-it,yes with real,9,11.11111111111111,1.9890371327130536,43.50062147680601
+VQA-RAD,image first,medgemma-4b-it,no with real,54,7.407407407407407,2.9181055323684175,17.554357193420632
+VQA-RAD,image first,gemma-3-4b-it,yes with real,31,77.41935483870968,60.187239941302614,88.60500840550121
+VQA-RAD,image first,gemma-3-4b-it,no with real,32,62.5,45.25410058952512,77.06633153404078
+PathVQA,question first,medgemma-4b-it,yes with real,814,24.201474201474202,21.38471885491503,27.260593391368353
+PathVQA,question first,medgemma-4b-it,no with real,524,2.6717557251908395,1.5980459247300725,4.434369860611591
+PathVQA,question first,gemma-3-4b-it,yes with real,616,13.14935064935065,10.707509451450932,16.047971303632306
+PathVQA,question first,gemma-3-4b-it,no with real,722,7.340720221606648,5.655756592626219,9.477242122244904
+PathVQA,image first,medgemma-4b-it,yes with real,694,20.461095100864554,17.626118711617252,23.62129330853173
+PathVQA,image first,medgemma-4b-it,no with real,644,9.006211180124224,7.031494143568005,11.467101809516823
+PathVQA,image first,gemma-3-4b-it,yes with real,529,64.27221172022685,60.09916304863114,68.2394651665833
+PathVQA,image first,gemma-3-4b-it,no with real,809,36.21755253399258,32.97787167538954,39.5875088366315

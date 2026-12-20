@@ -1,0 +1,5 @@
+model,cell,n,parse_rate,agreement,acc_generated,acc_first_token
+gemma-3-4b-it,gen|img=real|p=base,300,1.0,0.9966666666666667,66.33333333333333,66.66666666666666
+gemma-3-4b-it,gen|img=real|p=imgfirst,300,1.0,0.9966666666666667,67.0,66.66666666666666
+medgemma-4b-it,gen|img=real|p=base,300,1.0,1.0,65.0,65.0
+medgemma-4b-it,gen|img=real|p=imgfirst,300,0.9966666666666667,0.9966666666666667,61.0,61.0

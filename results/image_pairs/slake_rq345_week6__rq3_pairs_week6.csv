@@ -1,0 +1,336 @@
+pair_id,item_yes,item_no,image_yes,image_no,group
+pair_0,slake_12586,slake_12925,xmlab427/source.jpg,xmlab622/source.jpg,are there organs in picture that can deliver food|CT
+pair_1,slake_12547,slake_12820,xmlab401/source.jpg,xmlab554/source.jpg,are there some organs controlling heartbeat and breathing in this image|CT
+pair_2,slake_12468,slake_12453,xmlab374/source.jpg,xmlab367/source.jpg,can pneumonia be observed on upper right lung in this picture|X-Ray
+pair_3,slake_12423,slake_12273,xmlab357/source.jpg,xmlab299/source.jpg,can pneumothorax be observed on lower left lung in this picture|X-Ray
+pair_4,slake_12803,slake_12562,xmlab543/source.jpg,xmlab405/source.jpg,do any of organs in picture belong to digestive system|CT
+pair_5,slake_12936,slake_12562,xmlab629/source.jpg,xmlab405/source.jpg,do any of organs in picture belong to digestive system|CT
+pair_6,slake_12536,slake_12580,xmlab401/source.jpg,xmlab427/source.jpg,do organs in image exist in head|CT
+pair_7,slake_12565,slake_12580,xmlab407/source.jpg,xmlab427/source.jpg,do organs in image exist in head|CT
+pair_8,slake_12700,slake_12771,xmlab49/source.jpg,xmlab53/source.jpg,does brain look abnormal|MRI
+pair_9,slake_12555,slake_12593,xmlab405/source.jpg,xmlab428/source.jpg,does ears exist in this picture|CT
+pair_10,slake_12570,slake_12903,xmlab407/source.jpg,xmlab604/source.jpg,does parotid appear in image|CT
+pair_11,slake_12902,slake_12556,xmlab604/source.jpg,xmlab405/source.jpg,does picture contain bladder|CT
+pair_12,slake_12902,slake_12797,xmlab604/source.jpg,xmlab543/source.jpg,does picture contain bladder|CT
+pair_13,slake_12915,slake_12556,xmlab605/source.jpg,xmlab405/source.jpg,does picture contain bladder|CT
+pair_14,slake_12915,slake_12797,xmlab605/source.jpg,xmlab543/source.jpg,does picture contain bladder|CT
+pair_15,slake_12923,slake_12815,xmlab622/source.jpg,xmlab554/source.jpg,does picture contain colon|CT
+pair_16,slake_12923,slake_12836,xmlab622/source.jpg,xmlab561/source.jpg,does picture contain colon|CT
+pair_17,slake_12099,slake_11940,xmlab219/source.jpg,xmlab102/source.jpg,does picture contain heart|CT
+pair_18,slake_12099,slake_11961,xmlab219/source.jpg,xmlab105/source.jpg,does picture contain heart|CT
+pair_19,slake_12099,slake_12082,xmlab219/source.jpg,xmlab208/source.jpg,does picture contain heart|CT
+pair_20,slake_12099,slake_12113,xmlab219/source.jpg,xmlab224/source.jpg,does picture contain heart|CT
+pair_21,slake_12099,slake_12134,xmlab219/source.jpg,xmlab234/source.jpg,does picture contain heart|CT
+pair_22,slake_12099,slake_12149,xmlab219/source.jpg,xmlab235/source.jpg,does picture contain heart|CT
+pair_23,slake_12099,slake_12198,xmlab219/source.jpg,xmlab252/source.jpg,does picture contain heart|CT
+pair_24,slake_12099,slake_12215,xmlab219/source.jpg,xmlab253/source.jpg,does picture contain heart|CT
+pair_25,slake_12099,slake_12228,xmlab219/source.jpg,xmlab264/source.jpg,does picture contain heart|CT
+pair_26,slake_12099,slake_12242,xmlab219/source.jpg,xmlab269/source.jpg,does picture contain heart|CT
+pair_27,slake_12099,slake_12256,xmlab219/source.jpg,xmlab274/source.jpg,does picture contain heart|CT
+pair_28,slake_12099,slake_12825,xmlab219/source.jpg,xmlab557/source.jpg,does picture contain heart|CT
+pair_29,slake_12099,slake_12977,xmlab219/source.jpg,xmlab85/source.jpg,does picture contain heart|CT
+pair_30,slake_12099,slake_12994,xmlab219/source.jpg,xmlab93/source.jpg,does picture contain heart|CT
+pair_31,slake_12178,slake_11940,xmlab250/source.jpg,xmlab102/source.jpg,does picture contain heart|CT
+pair_32,slake_12178,slake_11961,xmlab250/source.jpg,xmlab105/source.jpg,does picture contain heart|CT
+pair_33,slake_12178,slake_12082,xmlab250/source.jpg,xmlab208/source.jpg,does picture contain heart|CT
+pair_34,slake_12178,slake_12113,xmlab250/source.jpg,xmlab224/source.jpg,does picture contain heart|CT
+pair_35,slake_12178,slake_12134,xmlab250/source.jpg,xmlab234/source.jpg,does picture contain heart|CT
+pair_36,slake_12178,slake_12149,xmlab250/source.jpg,xmlab235/source.jpg,does picture contain heart|CT
+pair_37,slake_12178,slake_12198,xmlab250/source.jpg,xmlab252/source.jpg,does picture contain heart|CT
+pair_38,slake_12178,slake_12215,xmlab250/source.jpg,xmlab253/source.jpg,does picture contain heart|CT
+pair_39,slake_12178,slake_12228,xmlab250/source.jpg,xmlab264/source.jpg,does picture contain heart|CT
+pair_40,slake_12178,slake_12242,xmlab250/source.jpg,xmlab269/source.jpg,does picture contain heart|CT
+pair_41,slake_12178,slake_12256,xmlab250/source.jpg,xmlab274/source.jpg,does picture contain heart|CT
+pair_42,slake_12178,slake_12825,xmlab250/source.jpg,xmlab557/source.jpg,does picture contain heart|CT
+pair_43,slake_12178,slake_12977,xmlab250/source.jpg,xmlab85/source.jpg,does picture contain heart|CT
+pair_44,slake_12178,slake_12994,xmlab250/source.jpg,xmlab93/source.jpg,does picture contain heart|CT
+pair_45,slake_12880,slake_11940,xmlab580/source.jpg,xmlab102/source.jpg,does picture contain heart|CT
+pair_46,slake_12880,slake_11961,xmlab580/source.jpg,xmlab105/source.jpg,does picture contain heart|CT
+pair_47,slake_12880,slake_12082,xmlab580/source.jpg,xmlab208/source.jpg,does picture contain heart|CT
+pair_48,slake_12880,slake_12113,xmlab580/source.jpg,xmlab224/source.jpg,does picture contain heart|CT
+pair_49,slake_12880,slake_12134,xmlab580/source.jpg,xmlab234/source.jpg,does picture contain heart|CT
+pair_50,slake_12880,slake_12149,xmlab580/source.jpg,xmlab235/source.jpg,does picture contain heart|CT
+pair_51,slake_12880,slake_12198,xmlab580/source.jpg,xmlab252/source.jpg,does picture contain heart|CT
+pair_52,slake_12880,slake_12215,xmlab580/source.jpg,xmlab253/source.jpg,does picture contain heart|CT
+pair_53,slake_12880,slake_12228,xmlab580/source.jpg,xmlab264/source.jpg,does picture contain heart|CT
+pair_54,slake_12880,slake_12242,xmlab580/source.jpg,xmlab269/source.jpg,does picture contain heart|CT
+pair_55,slake_12880,slake_12256,xmlab580/source.jpg,xmlab274/source.jpg,does picture contain heart|CT
+pair_56,slake_12880,slake_12825,xmlab580/source.jpg,xmlab557/source.jpg,does picture contain heart|CT
+pair_57,slake_12880,slake_12977,xmlab580/source.jpg,xmlab85/source.jpg,does picture contain heart|CT
+pair_58,slake_12880,slake_12994,xmlab580/source.jpg,xmlab93/source.jpg,does picture contain heart|CT
+pair_59,slake_12967,slake_11940,xmlab82/source.jpg,xmlab102/source.jpg,does picture contain heart|CT
+pair_60,slake_12967,slake_11961,xmlab82/source.jpg,xmlab105/source.jpg,does picture contain heart|CT
+pair_61,slake_12967,slake_12082,xmlab82/source.jpg,xmlab208/source.jpg,does picture contain heart|CT
+pair_62,slake_12967,slake_12113,xmlab82/source.jpg,xmlab224/source.jpg,does picture contain heart|CT
+pair_63,slake_12967,slake_12134,xmlab82/source.jpg,xmlab234/source.jpg,does picture contain heart|CT
+pair_64,slake_12967,slake_12149,xmlab82/source.jpg,xmlab235/source.jpg,does picture contain heart|CT
+pair_65,slake_12967,slake_12198,xmlab82/source.jpg,xmlab252/source.jpg,does picture contain heart|CT
+pair_66,slake_12967,slake_12215,xmlab82/source.jpg,xmlab253/source.jpg,does picture contain heart|CT
+pair_67,slake_12967,slake_12228,xmlab82/source.jpg,xmlab264/source.jpg,does picture contain heart|CT
+pair_68,slake_12967,slake_12242,xmlab82/source.jpg,xmlab269/source.jpg,does picture contain heart|CT
+pair_69,slake_12967,slake_12256,xmlab82/source.jpg,xmlab274/source.jpg,does picture contain heart|CT
+pair_70,slake_12967,slake_12825,xmlab82/source.jpg,xmlab557/source.jpg,does picture contain heart|CT
+pair_71,slake_12967,slake_12977,xmlab82/source.jpg,xmlab85/source.jpg,does picture contain heart|CT
+pair_72,slake_12967,slake_12994,xmlab82/source.jpg,xmlab93/source.jpg,does picture contain heart|CT
+pair_73,slake_12986,slake_11940,xmlab90/source.jpg,xmlab102/source.jpg,does picture contain heart|CT
+pair_74,slake_12986,slake_11961,xmlab90/source.jpg,xmlab105/source.jpg,does picture contain heart|CT
+pair_75,slake_12986,slake_12082,xmlab90/source.jpg,xmlab208/source.jpg,does picture contain heart|CT
+pair_76,slake_12986,slake_12113,xmlab90/source.jpg,xmlab224/source.jpg,does picture contain heart|CT
+pair_77,slake_12986,slake_12134,xmlab90/source.jpg,xmlab234/source.jpg,does picture contain heart|CT
+pair_78,slake_12986,slake_12149,xmlab90/source.jpg,xmlab235/source.jpg,does picture contain heart|CT
+pair_79,slake_12986,slake_12198,xmlab90/source.jpg,xmlab252/source.jpg,does picture contain heart|CT
+pair_80,slake_12986,slake_12215,xmlab90/source.jpg,xmlab253/source.jpg,does picture contain heart|CT
+pair_81,slake_12986,slake_12228,xmlab90/source.jpg,xmlab264/source.jpg,does picture contain heart|CT
+pair_82,slake_12986,slake_12242,xmlab90/source.jpg,xmlab269/source.jpg,does picture contain heart|CT
+pair_83,slake_12986,slake_12256,xmlab90/source.jpg,xmlab274/source.jpg,does picture contain heart|CT
+pair_84,slake_12986,slake_12825,xmlab90/source.jpg,xmlab557/source.jpg,does picture contain heart|CT
+pair_85,slake_12986,slake_12977,xmlab90/source.jpg,xmlab85/source.jpg,does picture contain heart|CT
+pair_86,slake_12986,slake_12994,xmlab90/source.jpg,xmlab93/source.jpg,does picture contain heart|CT
+pair_87,slake_12079,slake_12096,xmlab208/source.jpg,xmlab219/source.jpg,does picture contain kidney|CT
+pair_88,slake_12079,slake_12110,xmlab208/source.jpg,xmlab224/source.jpg,does picture contain kidney|CT
+pair_89,slake_12079,slake_12124,xmlab208/source.jpg,xmlab234/source.jpg,does picture contain kidney|CT
+pair_90,slake_12079,slake_12142,xmlab208/source.jpg,xmlab235/source.jpg,does picture contain kidney|CT
+pair_91,slake_12079,slake_12175,xmlab208/source.jpg,xmlab250/source.jpg,does picture contain kidney|CT
+pair_92,slake_12079,slake_12212,xmlab208/source.jpg,xmlab253/source.jpg,does picture contain kidney|CT
+pair_93,slake_12079,slake_12239,xmlab208/source.jpg,xmlab269/source.jpg,does picture contain kidney|CT
+pair_94,slake_12079,slake_12253,xmlab208/source.jpg,xmlab274/source.jpg,does picture contain kidney|CT
+pair_95,slake_12195,slake_12096,xmlab252/source.jpg,xmlab219/source.jpg,does picture contain kidney|CT
+pair_96,slake_12195,slake_12110,xmlab252/source.jpg,xmlab224/source.jpg,does picture contain kidney|CT
+pair_97,slake_12195,slake_12124,xmlab252/source.jpg,xmlab234/source.jpg,does picture contain kidney|CT
+pair_98,slake_12195,slake_12142,xmlab252/source.jpg,xmlab235/source.jpg,does picture contain kidney|CT
+pair_99,slake_12195,slake_12175,xmlab252/source.jpg,xmlab250/source.jpg,does picture contain kidney|CT
+pair_100,slake_12195,slake_12212,xmlab252/source.jpg,xmlab253/source.jpg,does picture contain kidney|CT
+pair_101,slake_12195,slake_12239,xmlab252/source.jpg,xmlab269/source.jpg,does picture contain kidney|CT
+pair_102,slake_12195,slake_12253,xmlab252/source.jpg,xmlab274/source.jpg,does picture contain kidney|CT
+pair_103,slake_12225,slake_12096,xmlab264/source.jpg,xmlab219/source.jpg,does picture contain kidney|CT
+pair_104,slake_12225,slake_12110,xmlab264/source.jpg,xmlab224/source.jpg,does picture contain kidney|CT
+pair_105,slake_12225,slake_12124,xmlab264/source.jpg,xmlab234/source.jpg,does picture contain kidney|CT
+pair_106,slake_12225,slake_12142,xmlab264/source.jpg,xmlab235/source.jpg,does picture contain kidney|CT
+pair_107,slake_12225,slake_12175,xmlab264/source.jpg,xmlab250/source.jpg,does picture contain kidney|CT
+pair_108,slake_12225,slake_12212,xmlab264/source.jpg,xmlab253/source.jpg,does picture contain kidney|CT
+pair_109,slake_12225,slake_12239,xmlab264/source.jpg,xmlab269/source.jpg,does picture contain kidney|CT
+pair_110,slake_12225,slake_12253,xmlab264/source.jpg,xmlab274/source.jpg,does picture contain kidney|CT
+pair_111,slake_12061,slake_11978,xmlab18/source.jpg,xmlab13/source.jpg,does picture contain kidney|MRI
+pair_112,slake_12061,slake_12159,xmlab18/source.jpg,xmlab24/source.jpg,does picture contain kidney|MRI
+pair_113,slake_12061,slake_12165,xmlab18/source.jpg,xmlab25/source.jpg,does picture contain kidney|MRI
+pair_114,slake_12078,slake_11938,xmlab208/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_115,slake_12078,slake_11949,xmlab208/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_116,slake_12078,slake_11959,xmlab208/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_117,slake_12078,slake_12224,xmlab208/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_118,slake_12078,slake_12965,xmlab208/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_119,slake_12078,slake_12984,xmlab208/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_120,slake_12078,slake_12992,xmlab208/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_121,slake_12095,slake_11938,xmlab219/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_122,slake_12095,slake_11949,xmlab219/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_123,slake_12095,slake_11959,xmlab219/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_124,slake_12095,slake_12224,xmlab219/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_125,slake_12095,slake_12965,xmlab219/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_126,slake_12095,slake_12984,xmlab219/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_127,slake_12095,slake_12992,xmlab219/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_128,slake_12109,slake_11938,xmlab224/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_129,slake_12109,slake_11949,xmlab224/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_130,slake_12109,slake_11959,xmlab224/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_131,slake_12109,slake_12224,xmlab224/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_132,slake_12109,slake_12965,xmlab224/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_133,slake_12109,slake_12984,xmlab224/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_134,slake_12109,slake_12992,xmlab224/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_135,slake_12123,slake_11938,xmlab234/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_136,slake_12123,slake_11949,xmlab234/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_137,slake_12123,slake_11959,xmlab234/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_138,slake_12123,slake_12224,xmlab234/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_139,slake_12123,slake_12965,xmlab234/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_140,slake_12123,slake_12984,xmlab234/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_141,slake_12123,slake_12992,xmlab234/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_142,slake_12141,slake_11938,xmlab235/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_143,slake_12141,slake_11949,xmlab235/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_144,slake_12141,slake_11959,xmlab235/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_145,slake_12141,slake_12224,xmlab235/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_146,slake_12141,slake_12965,xmlab235/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_147,slake_12141,slake_12984,xmlab235/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_148,slake_12141,slake_12992,xmlab235/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_149,slake_12174,slake_11938,xmlab250/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_150,slake_12174,slake_11949,xmlab250/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_151,slake_12174,slake_11959,xmlab250/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_152,slake_12174,slake_12224,xmlab250/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_153,slake_12174,slake_12965,xmlab250/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_154,slake_12174,slake_12984,xmlab250/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_155,slake_12174,slake_12992,xmlab250/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_156,slake_12194,slake_11938,xmlab252/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_157,slake_12194,slake_11949,xmlab252/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_158,slake_12194,slake_11959,xmlab252/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_159,slake_12194,slake_12224,xmlab252/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_160,slake_12194,slake_12965,xmlab252/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_161,slake_12194,slake_12984,xmlab252/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_162,slake_12194,slake_12992,xmlab252/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_163,slake_12211,slake_11938,xmlab253/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_164,slake_12211,slake_11949,xmlab253/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_165,slake_12211,slake_11959,xmlab253/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_166,slake_12211,slake_12224,xmlab253/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_167,slake_12211,slake_12965,xmlab253/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_168,slake_12211,slake_12984,xmlab253/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_169,slake_12211,slake_12992,xmlab253/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_170,slake_12238,slake_11938,xmlab269/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_171,slake_12238,slake_11949,xmlab269/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_172,slake_12238,slake_11959,xmlab269/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_173,slake_12238,slake_12224,xmlab269/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_174,slake_12238,slake_12965,xmlab269/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_175,slake_12238,slake_12984,xmlab269/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_176,slake_12238,slake_12992,xmlab269/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_177,slake_12252,slake_11938,xmlab274/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_178,slake_12252,slake_11949,xmlab274/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_179,slake_12252,slake_11959,xmlab274/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_180,slake_12252,slake_12224,xmlab274/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_181,slake_12252,slake_12965,xmlab274/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_182,slake_12252,slake_12984,xmlab274/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_183,slake_12252,slake_12992,xmlab274/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_184,slake_12975,slake_11938,xmlab85/source.jpg,xmlab102/source.jpg,does picture contain liver|CT
+pair_185,slake_12975,slake_11949,xmlab85/source.jpg,xmlab103/source.jpg,does picture contain liver|CT
+pair_186,slake_12975,slake_11959,xmlab85/source.jpg,xmlab105/source.jpg,does picture contain liver|CT
+pair_187,slake_12975,slake_12224,xmlab85/source.jpg,xmlab264/source.jpg,does picture contain liver|CT
+pair_188,slake_12975,slake_12965,xmlab85/source.jpg,xmlab82/source.jpg,does picture contain liver|CT
+pair_189,slake_12975,slake_12984,xmlab85/source.jpg,xmlab90/source.jpg,does picture contain liver|CT
+pair_190,slake_12975,slake_12992,xmlab85/source.jpg,xmlab93/source.jpg,does picture contain liver|CT
+pair_191,slake_11977,slake_12164,xmlab13/source.jpg,xmlab25/source.jpg,does picture contain liver|MRI
+pair_192,slake_12060,slake_12164,xmlab18/source.jpg,xmlab25/source.jpg,does picture contain liver|MRI
+pair_193,slake_12158,slake_12164,xmlab24/source.jpg,xmlab25/source.jpg,does picture contain liver|MRI
+pair_194,slake_11939,slake_12081,xmlab102/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_195,slake_11939,slake_12133,xmlab102/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_196,slake_11939,slake_12197,xmlab102/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_197,slake_11939,slake_12227,xmlab102/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_198,slake_11939,slake_12993,xmlab102/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_199,slake_11950,slake_12081,xmlab103/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_200,slake_11950,slake_12133,xmlab103/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_201,slake_11950,slake_12197,xmlab103/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_202,slake_11950,slake_12227,xmlab103/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_203,slake_11950,slake_12993,xmlab103/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_204,slake_11960,slake_12081,xmlab105/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_205,slake_11960,slake_12133,xmlab105/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_206,slake_11960,slake_12197,xmlab105/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_207,slake_11960,slake_12227,xmlab105/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_208,slake_11960,slake_12993,xmlab105/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_209,slake_12098,slake_12081,xmlab219/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_210,slake_12098,slake_12133,xmlab219/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_211,slake_12098,slake_12197,xmlab219/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_212,slake_12098,slake_12227,xmlab219/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_213,slake_12098,slake_12993,xmlab219/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_214,slake_12112,slake_12081,xmlab224/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_215,slake_12112,slake_12133,xmlab224/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_216,slake_12112,slake_12197,xmlab224/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_217,slake_12112,slake_12227,xmlab224/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_218,slake_12112,slake_12993,xmlab224/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_219,slake_12148,slake_12081,xmlab235/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_220,slake_12148,slake_12133,xmlab235/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_221,slake_12148,slake_12197,xmlab235/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_222,slake_12148,slake_12227,xmlab235/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_223,slake_12148,slake_12993,xmlab235/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_224,slake_12177,slake_12081,xmlab250/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_225,slake_12177,slake_12133,xmlab250/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_226,slake_12177,slake_12197,xmlab250/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_227,slake_12177,slake_12227,xmlab250/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_228,slake_12177,slake_12993,xmlab250/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_229,slake_12214,slake_12081,xmlab253/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_230,slake_12214,slake_12133,xmlab253/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_231,slake_12214,slake_12197,xmlab253/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_232,slake_12214,slake_12227,xmlab253/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_233,slake_12214,slake_12993,xmlab253/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_234,slake_12241,slake_12081,xmlab269/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_235,slake_12241,slake_12133,xmlab269/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_236,slake_12241,slake_12197,xmlab269/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_237,slake_12241,slake_12227,xmlab269/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_238,slake_12241,slake_12993,xmlab269/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_239,slake_12255,slake_12081,xmlab274/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_240,slake_12255,slake_12133,xmlab274/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_241,slake_12255,slake_12197,xmlab274/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_242,slake_12255,slake_12227,xmlab274/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_243,slake_12255,slake_12993,xmlab274/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_244,slake_12966,slake_12081,xmlab82/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_245,slake_12966,slake_12133,xmlab82/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_246,slake_12966,slake_12197,xmlab82/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_247,slake_12966,slake_12227,xmlab82/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_248,slake_12966,slake_12993,xmlab82/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_249,slake_12976,slake_12081,xmlab85/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_250,slake_12976,slake_12133,xmlab85/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_251,slake_12976,slake_12197,xmlab85/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_252,slake_12976,slake_12227,xmlab85/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_253,slake_12976,slake_12993,xmlab85/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_254,slake_12985,slake_12081,xmlab90/source.jpg,xmlab208/source.jpg,does picture contain lung|CT
+pair_255,slake_12985,slake_12133,xmlab90/source.jpg,xmlab234/source.jpg,does picture contain lung|CT
+pair_256,slake_12985,slake_12197,xmlab90/source.jpg,xmlab252/source.jpg,does picture contain lung|CT
+pair_257,slake_12985,slake_12227,xmlab90/source.jpg,xmlab264/source.jpg,does picture contain lung|CT
+pair_258,slake_12985,slake_12993,xmlab90/source.jpg,xmlab93/source.jpg,does picture contain lung|CT
+pair_259,slake_12833,slake_12802,xmlab557/source.jpg,xmlab543/source.jpg,does picture contain organ that could be used for secreting enzymes|CT
+pair_260,slake_12812,slake_12920,xmlab548/source.jpg,xmlab605/source.jpg,does picture contain organ which has effect of detoxicating|CT
+pair_261,slake_12791,slake_12611,xmlab538/source.jpg,xmlab429/source.jpg,does picture contain organ which has effect of discharging waste|CT
+pair_262,slake_12791,slake_12908,xmlab538/source.jpg,xmlab604/source.jpg,does picture contain organ which has effect of discharging waste|CT
+pair_263,slake_12587,slake_12857,xmlab427/source.jpg,xmlab573/source.jpg,does picture contain organ which has effect of gas delivery|CT
+pair_264,slake_12587,slake_12886,xmlab427/source.jpg,xmlab580/source.jpg,does picture contain organ which has effect of gas delivery|CT
+pair_265,slake_12111,slake_12080,xmlab224/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_266,slake_12111,slake_12097,xmlab224/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_267,slake_12111,slake_12176,xmlab224/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_268,slake_12111,slake_12213,xmlab224/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_269,slake_12111,slake_12226,xmlab224/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_270,slake_12111,slake_12540,xmlab224/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_271,slake_12125,slake_12080,xmlab234/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_272,slake_12125,slake_12097,xmlab234/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_273,slake_12125,slake_12176,xmlab234/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_274,slake_12125,slake_12213,xmlab234/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_275,slake_12125,slake_12226,xmlab234/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_276,slake_12125,slake_12540,xmlab234/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_277,slake_12143,slake_12080,xmlab235/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_278,slake_12143,slake_12097,xmlab235/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_279,slake_12143,slake_12176,xmlab235/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_280,slake_12143,slake_12213,xmlab235/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_281,slake_12143,slake_12226,xmlab235/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_282,slake_12143,slake_12540,xmlab235/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_283,slake_12196,slake_12080,xmlab252/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_284,slake_12196,slake_12097,xmlab252/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_285,slake_12196,slake_12176,xmlab252/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_286,slake_12196,slake_12213,xmlab252/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_287,slake_12196,slake_12226,xmlab252/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_288,slake_12196,slake_12540,xmlab252/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_289,slake_12240,slake_12080,xmlab269/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_290,slake_12240,slake_12097,xmlab269/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_291,slake_12240,slake_12176,xmlab269/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_292,slake_12240,slake_12213,xmlab269/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_293,slake_12240,slake_12226,xmlab269/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_294,slake_12240,slake_12540,xmlab269/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_295,slake_12254,slake_12080,xmlab274/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_296,slake_12254,slake_12097,xmlab274/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_297,slake_12254,slake_12176,xmlab274/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_298,slake_12254,slake_12213,xmlab274/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_299,slake_12254,slake_12226,xmlab274/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_300,slake_12254,slake_12540,xmlab274/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_301,slake_12784,slake_12080,xmlab538/source.jpg,xmlab208/source.jpg,does picture contain spleen|CT
+pair_302,slake_12784,slake_12097,xmlab538/source.jpg,xmlab219/source.jpg,does picture contain spleen|CT
+pair_303,slake_12784,slake_12176,xmlab538/source.jpg,xmlab250/source.jpg,does picture contain spleen|CT
+pair_304,slake_12784,slake_12213,xmlab538/source.jpg,xmlab253/source.jpg,does picture contain spleen|CT
+pair_305,slake_12784,slake_12226,xmlab538/source.jpg,xmlab264/source.jpg,does picture contain spleen|CT
+pair_306,slake_12784,slake_12540,xmlab538/source.jpg,xmlab401/source.jpg,does picture contain spleen|CT
+pair_307,slake_11979,slake_12166,xmlab13/source.jpg,xmlab25/source.jpg,does picture contain spleen|MRI
+pair_308,slake_12062,slake_12166,xmlab18/source.jpg,xmlab25/source.jpg,does picture contain spleen|MRI
+pair_309,slake_12160,slake_12166,xmlab24/source.jpg,xmlab25/source.jpg,does picture contain spleen|MRI
+pair_310,slake_12092,slake_12132,xmlab219/source.jpg,xmlab234/source.jpg,does this image look normal|CT
+pair_311,slake_12092,slake_12147,xmlab219/source.jpg,xmlab235/source.jpg,does this image look normal|CT
+pair_312,slake_12092,slake_12172,xmlab219/source.jpg,xmlab250/source.jpg,does this image look normal|CT
+pair_313,slake_12092,slake_12192,xmlab219/source.jpg,xmlab252/source.jpg,does this image look normal|CT
+pair_314,slake_12209,slake_12132,xmlab253/source.jpg,xmlab234/source.jpg,does this image look normal|CT
+pair_315,slake_12209,slake_12147,xmlab253/source.jpg,xmlab235/source.jpg,does this image look normal|CT
+pair_316,slake_12209,slake_12172,xmlab253/source.jpg,xmlab250/source.jpg,does this image look normal|CT
+pair_317,slake_12209,slake_12192,xmlab253/source.jpg,xmlab252/source.jpg,does this image look normal|CT
+pair_318,slake_12952,slake_12628,xmlab71/source.jpg,xmlab442/source.jpg,is brain healthy|MRI
+pair_319,slake_12952,slake_12875,xmlab71/source.jpg,xmlab58/source.jpg,is brain healthy|MRI
+pair_320,slake_12960,slake_12628,xmlab77/source.jpg,xmlab442/source.jpg,is brain healthy|MRI
+pair_321,slake_12960,slake_12875,xmlab77/source.jpg,xmlab58/source.jpg,is brain healthy|MRI
+pair_322,slake_12969,slake_11942,xmlab82/source.jpg,xmlab102/source.jpg,is lung healthy|CT
+pair_323,slake_12969,slake_11952,xmlab82/source.jpg,xmlab103/source.jpg,is lung healthy|CT
+pair_324,slake_12969,slake_11963,xmlab82/source.jpg,xmlab105/source.jpg,is lung healthy|CT
+pair_325,slake_12987,slake_11942,xmlab90/source.jpg,xmlab102/source.jpg,is lung healthy|CT
+pair_326,slake_12987,slake_11952,xmlab90/source.jpg,xmlab103/source.jpg,is lung healthy|CT
+pair_327,slake_12987,slake_11963,xmlab90/source.jpg,xmlab105/source.jpg,is lung healthy|CT
+pair_328,slake_12748,slake_12738,xmlab525/source.jpg,xmlab513/source.jpg,is this mri image with t2 weighted|MRI
+pair_329,slake_12795,slake_12539,xmlab543/source.jpg,xmlab401/source.jpg,is this study of abdomen|CT
+pair_330,slake_12795,slake_12567,xmlab543/source.jpg,xmlab407/source.jpg,is this study of abdomen|CT
+pair_331,slake_12835,slake_12539,xmlab561/source.jpg,xmlab401/source.jpg,is this study of abdomen|CT
+pair_332,slake_12835,slake_12567,xmlab561/source.jpg,xmlab407/source.jpg,is this study of abdomen|CT
+pair_333,slake_12879,slake_12539,xmlab580/source.jpg,xmlab401/source.jpg,is this study of abdomen|CT
+pair_334,slake_12879,slake_12567,xmlab580/source.jpg,xmlab407/source.jpg,is this study of abdomen|CT

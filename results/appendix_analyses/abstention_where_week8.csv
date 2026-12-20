@@ -1,0 +1,121 @@
+dataset,layout,field,value,model,n,abstain,ci_lo,ci_hi
+SLAKE,question first,content_type,Abnormality,gemma-3-4b-it,98,87.75510204081633,79.80698895315726,92.85487024779795
+SLAKE,question first,content_type,KG,gemma-3-4b-it,39,69.23076923076923,53.57845138443541,81.43424655401694
+SLAKE,question first,content_type,Modality,gemma-3-4b-it,23,86.95652173913044,67.87210202698179,95.4624234856553
+SLAKE,question first,content_type,Organ,gemma-3-4b-it,154,85.71428571428571,79.31716849037994,90.37295122457479
+SLAKE,question first,content_type,Plane,gemma-3-4b-it,25,0.0,0.0,13.319649395317873
+SLAKE,question first,content_type,Position,gemma-3-4b-it,15,53.333333333333336,30.116630151050792,75.19077474025356
+SLAKE,question first,content_type,Abnormality,medgemma-4b-it,98,5.1020408163265305,2.1986987165990057,11.392603855238045
+SLAKE,question first,content_type,KG,medgemma-4b-it,39,0.0,0.0,8.966985360023902
+SLAKE,question first,content_type,Modality,medgemma-4b-it,23,17.391304347826086,6.9785403506127714,37.13805478529566
+SLAKE,question first,content_type,Organ,medgemma-4b-it,154,12.337662337662337,8.042458323892332,18.466142703973578
+SLAKE,question first,content_type,Plane,medgemma-4b-it,25,0.0,0.0,13.319649395317873
+SLAKE,question first,content_type,Position,medgemma-4b-it,15,0.0,-2.2096511667503487e-15,20.388926630434785
+SLAKE,image first,content_type,Abnormality,gemma-3-4b-it,98,0.0,0.0,3.772132409545805
+SLAKE,image first,content_type,KG,gemma-3-4b-it,39,0.0,0.0,8.966985360023902
+SLAKE,image first,content_type,Modality,gemma-3-4b-it,23,0.0,-1.1891583198458085e-15,14.312112541726274
+SLAKE,image first,content_type,Organ,gemma-3-4b-it,154,0.0,1.6925032139843252e-16,2.4338323990633643
+SLAKE,image first,content_type,Plane,gemma-3-4b-it,25,0.0,0.0,13.319649395317873
+SLAKE,image first,content_type,Position,gemma-3-4b-it,15,0.0,-2.2096511667503487e-15,20.388926630434785
+SLAKE,image first,content_type,Abnormality,medgemma-4b-it,98,0.0,0.0,3.772132409545805
+SLAKE,image first,content_type,KG,medgemma-4b-it,39,0.0,0.0,8.966985360023902
+SLAKE,image first,content_type,Modality,medgemma-4b-it,23,0.0,-1.1891583198458085e-15,14.312112541726274
+SLAKE,image first,content_type,Organ,medgemma-4b-it,154,0.0,1.6925032139843252e-16,2.4338323990633643
+SLAKE,image first,content_type,Plane,medgemma-4b-it,25,0.0,0.0,13.319649395317873
+SLAKE,image first,content_type,Position,medgemma-4b-it,15,0.0,-2.2096511667503487e-15,20.388926630434785
+SLAKE,question first,modality,CT,gemma-3-4b-it,186,78.49462365591397,72.04504958735882,83.79097370785149
+SLAKE,question first,modality,MRI,gemma-3-4b-it,73,65.75342465753424,54.32641175004693,75.60529191047027
+SLAKE,question first,modality,X-Ray,gemma-3-4b-it,96,82.29166666666666,73.45877787621298,88.63958593205933
+SLAKE,question first,modality,CT,medgemma-4b-it,186,4.301075268817205,2.195252531516632,8.256408221447947
+SLAKE,question first,modality,MRI,medgemma-4b-it,73,17.80821917808219,10.713272068797698,28.12194219014537
+SLAKE,question first,modality,X-Ray,medgemma-4b-it,96,8.333333333333332,4.283011146065737,15.59006781100226
+SLAKE,image first,modality,CT,gemma-3-4b-it,186,0.0,0.0,2.023581765008302
+SLAKE,image first,modality,MRI,gemma-3-4b-it,73,0.0,-3.2959962766602183e-16,4.999375338358388
+SLAKE,image first,modality,X-Ray,gemma-3-4b-it,96,0.0,0.0,3.8476947484815955
+SLAKE,image first,modality,CT,medgemma-4b-it,186,0.0,0.0,2.023581765008302
+SLAKE,image first,modality,MRI,medgemma-4b-it,73,0.0,-3.2959962766602183e-16,4.999375338358388
+SLAKE,image first,modality,X-Ray,medgemma-4b-it,96,0.0,0.0,3.8476947484815955
+OmniMedVQA,question first,modality,CT(Computed Tomography),gemma-3-4b-it,31,77.41935483870968,60.18723994130262,88.6050084055012
+OmniMedVQA,question first,modality,Dermoscopy,gemma-3-4b-it,64,59.375,47.144986504549706,70.54327556474111
+OmniMedVQA,question first,modality,Fundus Photography,gemma-3-4b-it,82,69.51219512195121,58.8612172265634,78.41674590553104
+OmniMedVQA,question first,modality,MR (Mag-netic Resonance Imaging),gemma-3-4b-it,15,100.0,79.61107336956522,100.0
+OmniMedVQA,question first,modality,Microscopy Images,gemma-3-4b-it,82,63.41463414634146,52.607065976023144,73.02153367729181
+OmniMedVQA,question first,modality,OCT (Optical Coherence Tomography,gemma-3-4b-it,17,64.70588235294117,41.29996672121182,82.69051385609511
+OmniMedVQA,question first,modality,X-Ray,gemma-3-4b-it,103,65.0485436893204,55.44984775703553,73.56506778148132
+OmniMedVQA,question first,modality,CT(Computed Tomography),medgemma-4b-it,31,19.35483870967742,9.186883586347632,36.28060355545985
+OmniMedVQA,question first,modality,Dermoscopy,medgemma-4b-it,64,32.8125,22.57039576708776,45.00112377254574
+OmniMedVQA,question first,modality,Fundus Photography,medgemma-4b-it,82,20.73170731707317,13.366280607539824,30.71677469431848
+OmniMedVQA,question first,modality,MR (Mag-netic Resonance Imaging),medgemma-4b-it,15,93.33333333333333,70.182922447576,98.81334113938051
+OmniMedVQA,question first,modality,Microscopy Images,medgemma-4b-it,82,48.78048780487805,38.26071216079986,59.40941514344423
+OmniMedVQA,question first,modality,OCT (Optical Coherence Tomography,medgemma-4b-it,17,29.411764705882355,13.279793865556405,53.133533326213914
+OmniMedVQA,question first,modality,X-Ray,medgemma-4b-it,103,32.038834951456316,23.812916022953896,41.55637833430022
+OmniMedVQA,image first,modality,CT(Computed Tomography),gemma-3-4b-it,31,19.35483870967742,9.186883586347632,36.28060355545985
+OmniMedVQA,image first,modality,Dermoscopy,gemma-3-4b-it,64,37.5,26.665803888105327,49.749846686173576
+OmniMedVQA,image first,modality,Fundus Photography,gemma-3-4b-it,82,13.414634146341465,7.658612768827222,22.445206358495664
+OmniMedVQA,image first,modality,MR (Mag-netic Resonance Imaging),gemma-3-4b-it,15,53.333333333333336,30.116630151050792,75.19077474025356
+OmniMedVQA,image first,modality,Microscopy Images,gemma-3-4b-it,82,41.46341463414634,31.416390246666076,52.27450088304259
+OmniMedVQA,image first,modality,OCT (Optical Coherence Tomography,gemma-3-4b-it,17,29.411764705882355,13.279793865556405,53.133533326213914
+OmniMedVQA,image first,modality,X-Ray,gemma-3-4b-it,103,25.24271844660194,17.847711876706256,34.418072237346706
+OmniMedVQA,image first,modality,CT(Computed Tomography),medgemma-4b-it,31,22.58064516129032,11.3949915944988,39.81276005869738
+OmniMedVQA,image first,modality,Dermoscopy,medgemma-4b-it,64,42.1875,30.869593661451578,54.39018794747275
+OmniMedVQA,image first,modality,Fundus Photography,medgemma-4b-it,82,29.268292682926827,20.526199890885145,39.86596428126448
+OmniMedVQA,image first,modality,MR (Mag-netic Resonance Imaging),medgemma-4b-it,15,86.66666666666667,62.11750079348376,96.26395301086407
+OmniMedVQA,image first,modality,Microscopy Images,medgemma-4b-it,82,50.0,39.42264272844117,60.577357271558824
+OmniMedVQA,image first,modality,OCT (Optical Coherence Tomography,medgemma-4b-it,17,35.294117647058826,17.309486143904902,58.70003327878818
+OmniMedVQA,image first,modality,X-Ray,medgemma-4b-it,103,37.86407766990291,29.09256762644888,47.50830693926336
+OmniMedVQA,question first,qtype,Anatomy Identification,gemma-3-4b-it,73,64.38356164383562,52.933284221179505,74.39566259929275
+OmniMedVQA,question first,qtype,Disease Diagnosis,gemma-3-4b-it,213,71.36150234741784,64.95400501379702,77.01211218880616
+OmniMedVQA,question first,qtype,Lesion Grading,gemma-3-4b-it,19,73.68421052631578,51.20803155892935,88.19376166045983
+OmniMedVQA,question first,qtype,Modality Recognition,gemma-3-4b-it,75,65.33333333333333,54.0545349558738,75.11788163638207
+OmniMedVQA,question first,qtype,Other Biological Attributes,gemma-3-4b-it,20,25.0,11.186005278940307,46.87050099580636
+OmniMedVQA,question first,qtype,Anatomy Identification,medgemma-4b-it,73,42.465753424657535,31.78401142678201,53.90082595297063
+OmniMedVQA,question first,qtype,Disease Diagnosis,medgemma-4b-it,213,36.61971830985916,30.44000402130603,43.27352696167878
+OmniMedVQA,question first,qtype,Lesion Grading,medgemma-4b-it,19,26.31578947368421,11.806238339540162,48.791968441070644
+OmniMedVQA,question first,qtype,Modality Recognition,medgemma-4b-it,75,32.0,22.542843754055916,43.21127589851329
+OmniMedVQA,question first,qtype,Other Biological Attributes,medgemma-4b-it,20,0.0,-1.164165811674926e-15,16.11301254949332
+OmniMedVQA,image first,qtype,Anatomy Identification,gemma-3-4b-it,73,36.986301369863014,26.822983017391167,48.45082700218157
+OmniMedVQA,image first,qtype,Disease Diagnosis,gemma-3-4b-it,213,31.455399061032864,25.59477774799817,37.97309852666499
+OmniMedVQA,image first,qtype,Lesion Grading,gemma-3-4b-it,19,21.052631578947366,8.507538491591575,43.33471424026609
+OmniMedVQA,image first,qtype,Modality Recognition,gemma-3-4b-it,75,24.0,15.75474872875825,34.778979658286154
+OmniMedVQA,image first,qtype,Other Biological Attributes,gemma-3-4b-it,20,5.0,0.8881219432873141,23.613589351256678
+OmniMedVQA,image first,qtype,Anatomy Identification,medgemma-4b-it,73,46.57534246575342,35.59185287228166,57.901255027605885
+OmniMedVQA,image first,qtype,Disease Diagnosis,medgemma-4b-it,213,40.375586854460096,34.01322133239992,47.07896762027336
+OmniMedVQA,image first,qtype,Lesion Grading,medgemma-4b-it,19,26.31578947368421,11.806238339540162,48.791968441070644
+OmniMedVQA,image first,qtype,Modality Recognition,medgemma-4b-it,75,48.0,37.068921756788065,59.125980426830736
+OmniMedVQA,image first,qtype,Other Biological Attributes,medgemma-4b-it,20,0.0,-1.164165811674926e-15,16.11301254949332
+PMC-VQA,question first,qtype,how,gemma-3-4b-it,27,44.44444444444444,27.585597670072826,62.68728052042312
+PMC-VQA,question first,qtype,other,gemma-3-4b-it,54,24.074074074074073,14.644154703850742,36.94777912923824
+PMC-VQA,question first,qtype,what,gemma-3-4b-it,1562,30.089628681177977,27.866196833663743,32.410755828725605
+PMC-VQA,question first,qtype,where,gemma-3-4b-it,51,19.607843137254903,11.015224836299275,32.45834267449545
+PMC-VQA,question first,qtype,which,gemma-3-4b-it,287,29.965156794425084,24.958205069843796,35.50137155193246
+PMC-VQA,question first,qtype,how,medgemma-4b-it,27,0.0,1.2149183920775523e-15,12.45590371446358
+PMC-VQA,question first,qtype,other,medgemma-4b-it,54,0.0,6.478041250777819e-16,6.6415866781001895
+PMC-VQA,question first,qtype,what,medgemma-4b-it,1562,7.106274007682459,5.93455199153772,8.488464998175672
+PMC-VQA,question first,qtype,where,medgemma-4b-it,51,5.88235294117647,2.0206272864052077,15.924873938941975
+PMC-VQA,question first,qtype,which,medgemma-4b-it,287,4.181184668989547,2.4077100722281335,7.165060810616687
+PMC-VQA,image first,qtype,how,gemma-3-4b-it,27,7.4074074074074066,2.055422169738354,23.36997729073062
+PMC-VQA,image first,qtype,other,gemma-3-4b-it,54,9.25925925925926,4.0200542070567336,19.91012753065453
+PMC-VQA,image first,qtype,what,gemma-3-4b-it,1562,8.25864276568502,6.993822656440456,9.728277458922426
+PMC-VQA,image first,qtype,where,gemma-3-4b-it,51,5.88235294117647,2.0206272864052077,15.924873938941975
+PMC-VQA,image first,qtype,which,gemma-3-4b-it,287,10.801393728222997,7.71441548041455,14.923886605669423
+PMC-VQA,image first,qtype,how,medgemma-4b-it,27,0.0,1.2149183920775523e-15,12.45590371446358
+PMC-VQA,image first,qtype,other,medgemma-4b-it,54,3.7037037037037033,1.0216153585413055,12.535409343403314
+PMC-VQA,image first,qtype,what,medgemma-4b-it,1562,14.212548015364918,12.568583349113451,16.032112915438468
+PMC-VQA,image first,qtype,where,medgemma-4b-it,51,13.725490196078432,6.811015331542724,25.721952342631628
+PMC-VQA,image first,qtype,which,medgemma-4b-it,287,11.498257839721255,8.305476986087616,15.708144174021532
+VQA-RAD,question first,presence,False,gemma-3-4b-it,137,56.934306569343065,48.56505024920497,64.92528215258541
+VQA-RAD,question first,presence,True,gemma-3-4b-it,114,33.33333333333333,25.34794722358529,42.40537588132842
+VQA-RAD,question first,presence,False,medgemma-4b-it,137,16.78832116788321,11.45522853288145,23.933179437490942
+VQA-RAD,question first,presence,True,medgemma-4b-it,114,5.263157894736842,2.434182968331788,11.008947471173444
+VQA-RAD,image first,presence,False,gemma-3-4b-it,137,0.7299270072992701,0.12896313769595533,4.0186750601092385
+VQA-RAD,image first,presence,True,gemma-3-4b-it,114,0.0,0.0,3.259969314741144
+VQA-RAD,image first,presence,False,medgemma-4b-it,137,5.109489051094891,2.4967626448697158,10.171085490908352
+VQA-RAD,image first,presence,True,medgemma-4b-it,114,0.0,0.0,3.259969314741144
+PathVQA,question first,presence,False,gemma-3-4b-it,412,62.13592233009708,57.36040859299529,66.687209538524
+PathVQA,question first,presence,True,gemma-3-4b-it,2950,75.59322033898304,74.01055014742425,77.10932032904272
+PathVQA,question first,presence,False,medgemma-4b-it,412,9.70873786407767,7.210967265818657,12.950940537537237
+PathVQA,question first,presence,True,medgemma-4b-it,2950,6.033898305084746,5.230465418077412,6.951690862746856
+PathVQA,image first,presence,False,gemma-3-4b-it,412,0.7281553398058253,0.24793681132625112,2.118733574705353
+PathVQA,image first,presence,True,gemma-3-4b-it,2950,0.23728813559322032,0.11498900269126504,0.48902442849610805
+PathVQA,image first,presence,False,medgemma-4b-it,412,4.611650485436893,2.9719132423850523,7.089994945732732
+PathVQA,image first,presence,True,medgemma-4b-it,2950,2.169491525423729,1.7026413033466428,2.7607530777196954

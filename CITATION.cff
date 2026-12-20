@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Does MedGemma See What It Says? Auditing Visual Grounding and Reliability in Medical Question Answering"
+authors:
+  - family-names: Islam
+    given-names: Mahdi
+  - family-names: Banerjee
+    given-names: Tania
+  - family-names: Rahman
+    given-names: Md Mostafijur
+repository-code: "https://github.com/mahdiislam79/medgemma-benchmarking"
+preferred-citation:
+  type: conference-paper
+  title: "Does MedGemma See What It Says? Auditing Visual Grounding and Reliability in Medical Question Answering"
+  authors:
+    - family-names: Islam
+      given-names: Mahdi
+    - family-names: Banerjee
+      given-names: Tania
+    - family-names: Rahman
+      given-names: Md Mostafijur
+  collection-title: "Medical Imaging with Deep Learning (MIDL)"
+  year: 2027
+  notes: "Under review"
