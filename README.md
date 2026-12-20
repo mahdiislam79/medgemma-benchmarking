@@ -9,7 +9,7 @@ base **Gemma 3 4B** (`google/gemma-3-4b-it`) comes from. Both models answer the 
 same image, question, option and prompt-layout interventions, after we reproduce the published MedGemma scores.
 The study is **inference only**: no model is trained or fine-tuned.
 
-![Study design](figures/main/fig1_study_design.png)
+[![Study design](figures/main/fig1_study_design.png)](figures/main/fig1_study_design.pdf)
 
 ## Main findings
 
